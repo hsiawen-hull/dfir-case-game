@@ -1,90 +1,97 @@
 {
  "ticket": "HV-2603-0287",
  "folder": "tickets/HV-2603-0287_mass-download-alerts-two-accounts",
- "title": "\"Mass download by a single user\" on two staff accounts this week",
+ "title": "\"Mass download by a single user\" alerts on two staff accounts",
  "sources": [
   {
    "id": "cloud-app-events",
    "name": "Defender for Cloud Apps activity and alerts",
+   "plain": "Alerts and activity from Microsoft's cloud-app monitoring (Defender for Cloud Apps).",
    "files": [
     "logs/mdca-alerts.csv"
    ],
-   "here": "Two 'Mass download by a single user' alerts (03-10 and 03-12): account, count, activity window, IP addresses the alert attributed. Start here for the claim; check its maths in the audit log."
+   "here": "The two 'Mass download by a single user' alerts, from 03-10 and 03-12: the account, how many downloads were counted, when the activity started and ended, and the addresses the alert named. This is the claim to test."
   },
   {
    "id": "team-notes",
    "name": "Notes from the people involved",
+   "plain": "Notes from the people involved: app owners, IT, the reporter.",
    "files": [
     "logs/notes-from-it-service-desk.md"
    ],
-   "here": "The service desk's notes for the week: one hardware-refresh ticket and a line about the other account. Times in the notes are local."
+   "here": "The IT service desk's notes for the week: one laptop-replacement ticket and a line about the other account. Times in the notes are local (Pacific), not UTC."
   },
   {
    "id": "unified-audit",
    "name": "Microsoft Purview unified audit log",
+   "plain": "What people did in email, SharePoint, OneDrive and Teams after signing in.",
    "files": [
     "logs/unified-audit-log.jsonl"
    ],
-   "here": "About 3,244 SharePoint/OneDrive audit records for all staff, 03-09 → 03-12. Filter on UserId, then group by Operation, UserAgent, ClientIP and AppAccessContext.AADSessionId. CreationTime is when it happened; TimeGenerated is when it arrived."
+   "here": "About 3,244 records of actions on SharePoint and OneDrive files, all staff, 03-09 → 03-12. Filter on UserId (the person), then group by Operation (the action), UserAgent (the browser or tool), ClientIP (the address) and AppAccessContext.AADSessionId (the sign-in session). CreationTime is when the action happened; TimeGenerated is when the record reached the log."
   },
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "Interactive staff sign-ins, 03-09 → 03-12, with SessionId, AuthenticationDetails and DeviceDetail."
+   "here": "Staff sign-ins where a person typed a password or approved a prompt, 03-09 → 03-12. SessionId names the session; AuthenticationDetails lists each sign-in step; DeviceDetail says which device it was, if known."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
+   "plain": "Apps quietly keeping someone signed in after they've signed in once.",
    "files": [
     "logs/entra-signins-noninteractive.csv"
    ],
-   "here": "Token refreshes and app sign-ins for the same staff and period. Join to the interactive file and to the audit log on the full SessionId."
+   "here": "Background sign-ins that apps and browsers make on their own to keep a session going, for the same staff and dates, with the same SessionId and DeviceDetail columns."
   },
   {
    "id": "intune-devices",
    "name": "Intune device inventory",
+   "plain": "The list of company-managed devices (Intune).",
    "files": [
     "logs/intune-devices.csv"
    ],
-   "here": "15 managed staff devices: owner, enrolment date, last check-in, compliance and the Entra device ID to match against DeviceDetail.deviceId."
+   "here": "15 company laptops managed by Intune: owner, set-up (enrolment) date, last check-in, whether it meets the rules (compliance), and its device ID (Azure AD Device ID)."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv"
    ],
-   "here": "Owner, ASN and type for every address in the ticket, plus Tier 1's reputation lookups."
+   "here": "Who owns every address in the ticket, and what kind of address it is (company, home, VPN, hosting, Microsoft), plus the first-line analyst's reputation lookups."
   }
  ],
  "not_collected": [
   {
    "id": "graph-activity",
    "name": "Microsoft Graph activity logs",
-   "why": "Microsoft Graph activity logs were never switched on in this tenant, so there is no record of API calls a token may have made outside SharePoint's own audit."
+   "why": "The Microsoft Graph activity log (a record of every request apps make to Microsoft 365 behind the scenes) was never switched on here. So there's no record of requests a session may have made outside SharePoint's own audit log."
   },
   {
    "id": "mde-file",
    "name": "Defender for Endpoint: file events",
-   "why": "The machine behind the 03-12 downloads is not a managed device: no Intune record, no Defender for Endpoint sensor, so no file events show where the downloads landed."
+   "why": "The computer behind the 03-12 downloads isn't a company device: it has no Intune record and no Defender for Endpoint (the security agent on company computers). So no file records show where the downloads were saved."
   },
   {
    "id": "mde-network",
    "name": "Defender for Endpoint: network events",
-   "why": "Same reason: no endpoint telemetry exists for an unmanaged device. A's new laptop is onboarded, but its sync traffic is ordinary HTTPS to Microsoft and wasn't pulled."
+   "why": "Same reason: there are no device records for a computer the company doesn't manage. The first account's new laptop does have the agent, but its sync traffic is ordinary web traffic to Microsoft and wasn't pulled."
   },
   {
    "id": "idp-federated",
    "name": "Federated IdP authentication log (third-party identity provider)",
-   "why": "Staff accounts authenticate directly against Entra (password hash sync). There is no third-party identity provider log for them; Entra's sign-in logs are the record."
+   "why": "Staff sign in directly with Microsoft (Entra ID). No other sign-in service sits in front of it, so Entra's sign-in logs are the only sign-in record."
   },
   {
    "id": "firewall-traffic",
    "name": "Firewall traffic log",
-   "why": "The 03-12 activity never crossed the organisation's network, so the perimeter firewall has nothing to add."
+   "why": "The 03-12 activity never crossed Harborview's own network, so the firewall has nothing to add."
   }
  ]
 }

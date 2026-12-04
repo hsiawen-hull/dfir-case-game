@@ -1,67 +1,75 @@
 {
  "ticket": "HV-2603-0239",
  "folder": "tickets/HV-2603-0239_finger-exe-edr-alert",
- "title": "EDR alert: finger.exe network connection on HVI-LAB-114",
+ "title": "Security alert: finger.exe made a network connection on HVI-LAB-114",
  "sources": [
   {
    "id": "mde-process",
    "name": "Defender for Endpoint: process events",
+   "plain": "Programs that started on a monitored computer, and what started them. What gets recorded depends on the computer's settings.",
    "files": [
     "logs/defender/DeviceProcessEvents.csv"
    ],
-   "here": "62 process creations on HVI-LAB-114, 03-10 21:20 to 00:00 UTC. Follow ProcessId and InitiatingProcessId to build the tree around finger.exe."
+   "here": "63 programs started on HVI-LAB-114, 03-10 21:20 to 00:00 UTC. Each row has the program's own number (ProcessId) and its parent's number (InitiatingProcessId). Match them to build the family tree of programs (the process tree) around finger.exe."
   },
   {
    "id": "mde-network",
    "name": "Defender for Endpoint: network events",
+   "plain": "Connections a monitored computer's programs made.",
    "files": [
     "logs/defender/DeviceNetworkEvents.csv"
    ],
-   "here": "80 outbound connections from the device in the same window: RemoteIP, RemotePort, RemoteUrl and the initiating process."
+   "here": "80 connections from the PC to other computers in the same window: the address (RemoteIP), the port (RemotePort), the website name (RemoteUrl) and the program that made each one."
   },
   {
    "id": "mde-file",
    "name": "Defender for Endpoint: file events",
+   "plain": "Files created, changed, renamed or deleted on a computer.",
    "files": [
     "logs/defender/DeviceFileEvents.csv"
    ],
-   "here": "15 file creations with path, SHA256, size and the process that wrote them."
+   "here": "15 files written, with the folder, a fingerprint of the content (SHA256 hash), the size and the program that wrote each one."
   },
   {
    "id": "mde-registry",
    "name": "Defender for Endpoint: registry events",
+   "plain": "Changes to Windows settings (the registry).",
    "files": [
     "logs/defender/DeviceRegistryEvents.csv"
    ],
-   "here": "1 registry value change in the window."
+   "here": "1 change to the Windows registry (the settings store, which includes the list of programs to start at sign-in) in the window."
   },
   {
    "id": "mde-device-events",
    "name": "Defender for Endpoint: other device events",
+   "plain": "Other security events on a computer, including antivirus actions.",
    "files": [
     "logs/defender/DeviceEvents.csv"
    ],
-   "here": "2 other device events (clipboard access and an antivirus action), with AdditionalFields."
+   "here": "2 other events on the PC: a program reading the clipboard, and an antivirus action. The details are in AdditionalFields."
   },
   {
    "id": "dns-queries",
    "name": "DNS query log",
+   "plain": "Which computer looked up which website name.",
    "files": [
     "logs/dns-queries.csv"
    ],
-   "here": "306 lookups from the lab VLAN's resolver, 21:20 to 23:59 UTC. Filter on client = the device's address."
+   "here": "306 website-name lookups made through the lab's DNS server (which turns names into addresses), 21:20 to 23:59 UTC. Filter on client = this PC's address, 10.40.12.114."
   },
   {
    "id": "firewall-traffic",
    "name": "Firewall traffic log",
+   "plain": "The network firewall's log of connections it allowed or blocked.",
    "files": [
     "logs/fortigate-traffic.log"
    ],
-   "here": "442 perimeter sessions for the lab VLAN, 21:21 to 23:59 UTC, with bytes each way. Filter on srcip and dstport."
+   "here": "442 connections out of the lab network through the firewall, 21:21 to 23:59 UTC, with the bytes sent each way. Filter on srcip (the PC's address) and dstport (the destination port)."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -77,19 +85,19 @@
     "../../enrichment/virustotal-file.csv",
     "../../enrichment/sandbox-reports.csv"
    ],
-   "here": "Tier 1's lookups at 03-10 22:27 UTC: 14 addresses, 6 domains, 2 URLs and 10 file hashes. Filter on ticket = HV-2603-0239."
+   "here": "The first-line analyst's (Tier 1) lookups at 03-10 22:27 UTC: 14 addresses, 6 website names, 2 links and 10 files (by hash). Keep only the rows where ticket is HV-2603-0239."
   }
  ],
  "not_collected": [
   {
    "id": "sysmon",
    "name": "Sysmon (System Monitor) events",
-   "why": "Open-lab PCs don't run Sysmon; Defender for Endpoint is the only endpoint telemetry."
+   "why": "Open-lab PCs don't run Sysmon (a free Windows tool that keeps a more detailed record of programs and connections). Defender is the only record from the PC itself."
   },
   {
    "id": "defender-incident",
    "name": "Defender XDR incident / alert export",
-   "why": "The alert auto-resolved as 'remediated' and only its summary was copied into the ticket; the full incident wasn't exported."
+   "why": "The alert closed itself as 'remediated', and only its summary was copied into the ticket. The full incident record wasn't exported."
   }
  ]
 }

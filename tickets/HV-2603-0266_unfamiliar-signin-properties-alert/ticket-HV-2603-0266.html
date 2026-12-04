@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0266 &nbsp;·&nbsp; HV-2603-0266_unfamiliar-signin-properties-alert</div>
+<div class="num">HV-2603-0266</div>
 <h1>Unfamiliar sign-in properties, two learner accounts</h1>
 <div class="badges"><span class="p2">Priority 2 - High</span><span class="st">State: Assigned</span></div>
 <dl>
@@ -31,21 +31,24 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <dt>Opened</dt><dd>2026-03-11 06:02 UTC</dd>
 <dt>Reported by</dt><dd>Identity protection (automated) (Alert)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>myardley17@learn.harborview.example</code>, <code>ldelacroix21@learn.harborview.example</code>, <code>HV-2603-0266</code></dd>
+<dt>Involved</dt><dd><code>myardley17@learn.harborview.example</code>, <code>ldelacroix21@learn.harborview.example</code></dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> identity-protection alert, 2026-03-11 06:02 UTC. <strong>Assigned to:</strong> you.</p>
-<p>Identity protection raised "unfamiliar sign-in properties" for two learner accounts in the same week: <code>myardley17@learn.harborview.example</code> and <code>ldelacroix21@learn.harborview.example</code>. The service desk revoked sessions and reset the password on the first account at 07:18 UTC as a precaution, before anyone had looked at the logs.</p>
-<p>Learner accounts sign in through the GateKeep identity provider, which then hands the user to the cloud tenant.</p>
-<h2>Data provided</h2>
-<ul><li><a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>: tenant sign-ins for the cohort, 2026-03-02 → 03-15</li><li><a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>: GateKeep authentication log for the same cohort and window</li><li><a href="logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a>: directory audit events for the two accounts</li></ul>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-11 06:38 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0266</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 3 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 3 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 3 rows</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 4 rows</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>For each account: compromised, benign, or undetermined? Give the evidence for each call.</li><li>If an account was compromised, how did the attacker get in, and when did their access start and end?</li><li>Did the 07:18 response work? Show the events that prove it either way.</li><li>What would you do next, and what would you NOT block?</li></ol>
+<h2>What happened</h2>
+<p>At 06:02 UTC on 2026-03-11, identity protection (Microsoft's automatic sign-in risk checks) raised an alert: "unfamiliar sign-in properties". It named two learner accounts in the same week: <code>myardley17@learn.harborview.example</code> and <code>ldelacroix21@learn.harborview.example</code>. The alert means a sign-in looked different from the account's usual pattern, for example a new place, device or network.</p>
+<p>At 07:18 UTC the service desk acted on the first account as a precaution. They ended all its signed-in sessions and reset its password. They did this before anyone had looked at the logs.</p>
+<p>Learner accounts log in at GateKeep, Harborview's identity provider (a separate login service). GateKeep checks the password and the second sign-in step, then passes the person on to Microsoft 365.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>For each account: did someone other than the owner use it, was it the owner, or can't you tell yet? Give the evidence for each answer.</li><li>If someone else got in: how did they get in, and when did their access start and end?</li><li>Did the 07:18 response work? Cite the records that support your answer either way, and say what they can't show.</li><li>What would you do next? What would you NOT block, and why?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>Microsoft sign-ins</strong>: <a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, one row per sign-in where someone signed in, and <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>, one row per background sign-in (an app quietly renewing access within a session it already has). Both cover this group of learner accounts, 2026-03-02 → 03-15 (account, time, address, app, browser, result code <code>ResultType</code>, risk rating, and <code>SessionId</code>: an ID that stays the same for one signed-in session).</li><li><strong>GateKeep logins</strong>: <a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>, one row per GateKeep event for the same accounts and dates (logins, one-time codes sent, and how each login was checked).</li><li><strong>Account changes</strong>: <a href="logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a>, one record per change made to the two accounts in the directory (Harborview's list of accounts), with who made it.</li></ul>
+<h2>Before you start</h2>
+<ul><li>GateKeep records times in Harborview's local time (US Pacific), not UTC (Coordinated Universal Time, which the Microsoft logs use). Convert them before you line events up, or matching events will look hours apart. Check whether daylight saving time (clocks moving forward one hour in spring) applies on each date you convert.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 06:38 UTC on 2026-03-11. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0266</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Browsers and tools seen (user agents): <a href="../../enrichment/useragent-parse.csv"><code>useragent-parse.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-11 06:38 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-11 06:38 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

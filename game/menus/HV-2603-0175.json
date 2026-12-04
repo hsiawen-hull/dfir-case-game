@@ -6,38 +6,43 @@
   {
    "id": "risk-report",
    "name": "Scheduled hunt or risk report",
+   "plain": "Someone else's report that flagged accounts.",
    "files": [
     "logs/weekly-multicountry-report.csv"
    ],
-   "here": "The weekly hunt that started the ticket: 2 groups keyed on an 8-character SessionId prefix, with accounts, countries, row counts and the analyst's note."
+   "here": "The weekly hunt that started this ticket: 2 groups, each keyed on the first 8 characters of a SessionId, with the accounts, countries, row counts and the analyst's note."
   },
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "272 interactive sign-ins for a 14-account cohort, 03-02 to 03-15. Group on the full SessionId; LocationDetails holds country and city."
+   "here": "272 sign-ins where someone signed in, for 14 learner accounts, 03-02 to 03-15. SessionId is an ID that stays the same for one signed-in session. LocationDetails holds the country and city."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
+   "plain": "Apps quietly keeping someone signed in after they've signed in once.",
    "files": [
     "logs/entra-signins-noninteractive.csv"
    ],
-   "here": "533 non-interactive sign-ins (token refreshes) for the same cohort and window. Same columns."
+   "here": "533 background sign-ins (an app quietly renewing access within a session it already has) for the same accounts and dates. Same columns."
   },
   {
    "id": "idp-federated",
    "name": "Federated IdP authentication log (third-party identity provider)",
+   "plain": "The sign-in log of the separate login service that checks passwords before Microsoft sees anything (here: GateKeep).",
    "files": [
     "logs/gatekeep-auth.csv"
    ],
-   "here": "272 GateKeep logins for the cohort, server local time (America/Los_Angeles). Match on Username and Client IP, then convert the time."
+   "here": "272 logins at GateKeep (the login service learners pass through before Microsoft 365), in local Pacific time (America/Los_Angeles). Filter on Username and Client IP. Convert the times to UTC before you compare them with other files."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -45,19 +50,19 @@
     "../../enrichment/virustotal-ip.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-15 17:24 UTC: 3 external addresses and 4 user agents. Filter on ticket = HV-2603-0175."
+   "here": "The first-line analyst's lookups at 17:24 UTC on 03-15: 3 outside addresses and 4 user agents (the browser or tool that made a request). Keep only the rows where ticket is HV-2603-0175."
   }
  ],
  "not_collected": [
   {
    "id": "intune-devices",
    "name": "Intune device inventory",
-   "why": "Learner devices are personal and not enrolled, so there's no device inventory to tie a session to a machine."
+   "why": "Learners use their own devices, which aren't enrolled in device management, so there's no device list to tie a session to a machine."
   },
   {
    "id": "mde-process",
    "name": "Defender for Endpoint: process events",
-   "why": "No endpoint telemetry exists for personal devices; finding the infected machine means talking to the learner."
+   "why": "Personal devices have no endpoint security software (EDR, which records what runs on a device). Finding out what ran on one means talking to the learner."
   }
  ]
 }

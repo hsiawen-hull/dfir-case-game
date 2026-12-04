@@ -1,131 +1,131 @@
 {
  "ticket": "HV-2603-0181",
  "folder": "tickets/HV-2603-0181_unexpected-aspx-files-on-web-server",
- "verdict": "FRAPP-01 is compromised: an anonymous attachment upload planted an executable page, which ran commands, reached SYSTEM, took a copy of the database and turned the server against web-04.",
- "summary": "From 198.18.2.147 (a public-cloud tenant address), someone used the anonymous request form to upload note.aspx and relay.aspx into the attachments folder, where IIS executes them. Commands ran as the app pool, a dropped ep.exe ran as SYSTEM, the SAM hive save failed, but a 48 MB zip of the database and a staff contact export left. FRAPP-01 then tried 180 logins on web-04, and that kept going after internet access was cut.",
+ "verdict": "FRAPP-01 was taken over. Someone used the public attachment upload to plant a page that runs commands, gained the highest access level (SYSTEM) and took a copy of the app's database. Then it used the server to guess passwords on web-04. None of those guesses worked.",
+ "summary": "From 198.18.2.147 (an address any customer of a big cloud provider could be using), someone used the request form, which needs no sign-in, to upload note.aspx and relay.aspx into the attachments folder. The web server (IIS) runs .aspx files as programs, so these became a remote control panel. Commands ran as the app's own service account. A program they dropped, ep.exe, ran as SYSTEM. Saving the password store (the SAM hive) failed, but a 48 MB zip of the database and a staff contact list left the server. FRAPP-01 then tried 180 logins on web-04, and that kept going after the internet access was cut.",
  "timeline": [
   {
    "t": "2021-05-01T09:08:00Z",
-   "what": "Older log: frdb_backup.zip downloaded from the web root by 198.18.19.208. A separate, pre-existing exposure.",
+   "what": "In the older 2021 log, 198.18.19.208 downloads frdb_backup.zip from the website. A separate problem that was already there.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex210501.log",
    "lane": "context"
   },
   {
    "t": "2026-03-11T02:00:03Z",
-   "what": "The authorized weekly scan from 10.30.0.250 starts (700 requests in an hour, mostly 404).",
+   "what": "The approved weekly security scan from 10.30.0.250 starts: 700 requests in an hour, mostly 'not found' (404).",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260311.log",
    "lane": "decoy"
   },
   {
    "t": "2026-03-12T18:41:10Z",
-   "what": "198.18.2.147 requests /FacReq/, then the anonymous Request/Create.aspx.",
+   "what": "198.18.2.147 opens /FacReq/, then the request form Request/Create.aspx, which needs no sign-in.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:42:20Z",
-   "what": "POST to AddAttachment.aspx?req=41207.",
+   "what": "It sends (POSTs) an attachment for request 41207 to AddAttachment.aspx.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:42:21Z",
-   "what": "w3wp.exe writes Attachments\\41207\\note.aspx: the upload stored an executable page.",
+   "what": "The web server program (w3wp.exe) saves Attachments\\41207\\note.aspx: the upload stored a page the server will run.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:42:28Z",
-   "what": "GET note.aspx returns 200: the page runs.",
+   "what": "Opening note.aspx returns 200 (OK): the page works.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:44:11Z",
-   "what": "w3wp.exe starts cmd.exe /c whoami as IIS APPPOOL\\FacReqAppPool; ipconfig, dir and type web.config follow at two-minute intervals.",
+   "what": "w3wp.exe starts 'cmd.exe /c whoami' as the app's account, IIS APPPOOL\\FacReqAppPool. ipconfig, dir and 'type web.config' (the app's settings file) follow two minutes apart.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:51:10Z",
-   "what": "w3wp.exe writes C:\\Windows\\Temp\\ep.exe.",
+   "what": "w3wp.exe saves a new program, C:\\Windows\\Temp\\ep.exe.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:52:12Z",
-   "what": "ep.exe -c whoami runs as NT AUTHORITY\\SYSTEM (integrity System).",
+   "what": "'ep.exe -c whoami' runs as NT AUTHORITY\\SYSTEM, the highest access level on the server.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:54:12Z",
-   "what": "reg save HKLM\\SAM under SYSTEM fails: ExitCode 1, 'Access is denied'.",
+   "what": "As SYSTEM, 'reg save HKLM\\SAM' tries to save the local password store to a file. It fails: ExitCode 1, 'Access is denied'.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T18:58:10Z",
-   "what": "d.zip (Compress-Archive of App_Data\\frdb.mdf) written to the attachments folder.",
+   "what": "d.zip appears in the attachments folder: a zip of the app's database file, App_Data\\frdb.mdf.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T19:00:10Z",
-   "what": "GET s.hiv returns 404: the hive never existed to take.",
+   "what": "A request for s.hiv (the password-store copy) gets 404. Sysmon records no s.hiv being written, so there was nothing to take.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T19:02:10Z",
-   "what": "GET d.zip returns 200 with 48,311,902 bytes.",
+   "what": "A request for d.zip gets 200 and 48,311,902 bytes: the database copy is downloaded.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T19:03:10Z",
-   "what": "GET /FacReq/Exports/Staff-Contacts.xlsx, 19,204 bytes.",
+   "what": "/FacReq/Exports/Staff-Contacts.xlsx is downloaded: 19,204 bytes.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T19:05:10Z",
-   "what": "POSTs to relay.aspx every 20 s begin (60 until 19:24:50): the HTTP-to-TCP tunnel in use.",
+   "what": "POSTs to relay.aspx start, one every 20 seconds (60 of them, until 19:24:50). The name and the steady rhythm suggest relay.aspx passes other traffic through the web server, like a tunnel. The logs don't show what it carried.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T19:10:25Z",
-   "what": "First failed web-04 login from FRAPP-01's address 10.30.8.21.",
+   "what": "First failed web-04 login from FRAPP-01's own address, 10.30.8.21.",
    "source": "app-auth-log",
    "file": "logs/web-04/app-auth.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T19:11:10Z",
-   "what": "Sysmon: w3wp.exe connects to web-04 (10.30.8.44:443).",
+   "what": "Sysmon: w3wp.exe connects to web-04 (10.30.8.44, port 443).",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T20:41:00Z",
-   "what": "Firewall team cuts the server's internet access (the notes give the minute only).",
+   "what": "The firewall team cuts the server's internet access (the notes give the minute only).",
    "source": "team-notes",
    "file": "logs/notes-from-web-team.md",
    "lane": "org",
@@ -133,7 +133,7 @@
   },
   {
    "t": "2026-03-13T00:04:48Z",
-   "what": "Last failed web-04 login from 10.30.8.21: 130 of the 180 came after the cut.",
+   "what": "Last failed web-04 login from 10.30.8.21. 130 of the 180 came after the internet was cut.",
    "source": "app-auth-log",
    "file": "logs/web-04/app-auth.jsonl",
    "lane": "actor"
@@ -141,116 +141,116 @@
  ],
  "evidence": [
   {
-   "claim": "An anonymous POST wrote an .aspx page into a folder IIS executes.",
+   "claim": "A POST from someone who wasn't signed in saved an .aspx page into a folder the web server runs pages from.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
-   "how": "EventID 11 with Image w3wp.exe and TargetFilename under \\Attachments\\; pair with the POST one second earlier in IIS.",
-   "proves": "The upload path stores executable content."
+   "how": "Look for EventID 11 (file created) with Image w3wp.exe and a TargetFilename under \\Attachments\\. Match it with the POST one second earlier in the IIS log.",
+   "proves": "The upload feature stores files that the server will run."
   },
   {
-   "claim": "Commands ran as the app pool: cmd.exe children of w3wp.exe for whoami, ipconfig, dir and type web.config.",
+   "claim": "Commands ran as the app's account: cmd.exe, started by w3wp.exe, ran whoami, ipconfig, dir and 'type web.config'.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
-   "how": "EventID 1, ParentImage = w3wp.exe.",
-   "proves": "Code execution through note.aspx, and the database connection string was read."
+   "how": "EventID 1 (program started) with ParentImage w3wp.exe.",
+   "proves": "note.aspx let someone run commands, and they read web.config, which holds the password the app uses for its database."
   },
   {
-   "claim": "ep.exe ran as NT AUTHORITY\\SYSTEM; its reg save HKLM\\SAM exited 1 with 'Access is denied'.",
+   "claim": "ep.exe ran as NT AUTHORITY\\SYSTEM. Its 'reg save HKLM\\SAM' exited with code 1 and 'Access is denied'.",
    "source": "sysmon",
    "file": "logs/frapp-01/sysmon.jsonl",
-   "how": "EventID 1 for Image ep.exe and reg.exe; read User, ExitCode, Result.",
-   "proves": "SYSTEM was reached, but the hive save failed."
+   "how": "EventID 1 rows for ep.exe and reg.exe; read User, ExitCode and Result.",
+   "proves": "They reached SYSTEM, but saving the password store failed."
   },
   {
-   "claim": "s.hiv is 404; d.zip is 200 with 48,311,902 bytes; Staff-Contacts.xlsx is 200 with 19,204 bytes.",
+   "claim": "s.hiv got 404; d.zip got 200 with 48,311,902 bytes; Staff-Contacts.xlsx got 200 with 19,204 bytes.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260312.log",
-   "how": "c-ip = 198.18.2.147; read sc-status and sc-bytes.",
+   "how": "Filter c-ip to 198.18.2.147; read sc-status (the answer code) and sc-bytes (bytes sent).",
    "proves": "What left the server and what didn't."
   },
   {
    "claim": "180 failed web-04 logins from 10.30.8.21, 19:10:25 to 00:04:48, for lucian.thornbury, webteam, frdbuser, thaddeus.merriweather, svc_reports and admin.",
    "source": "app-auth-log",
    "file": "logs/web-04/app-auth.jsonl",
-   "how": "source_ip = 10.30.8.21; count by username and result.",
-   "proves": "Lateral password guessing with harvested names (frdbuser is the database account); all failed, and it outlived the 20:41 cut."
+   "how": "Filter source_ip to 10.30.8.21; count by username and result.",
+   "proves": "The server was used to guess passwords on another internal system, most likely with names it had read (frdbuser is the database account). All failed, and the guessing kept going after the 20:41 cut."
   },
   {
-   "claim": "198.18.52.30 signs in as 'webteam'; 10.30.0.250 uses the HVI-VulnScan agent on 03-11 02:00-03:00.",
+   "claim": "198.18.52.30 signs in as 'webteam'; 10.30.0.250 uses the HVI-VulnScan tool on 03-11 between 02:00 and 03:00.",
    "source": "iis-logs",
    "file": "logs/frapp-01/iis/u_ex260311.log",
-   "how": "Filter c-ip; read cs-username and cs(User-Agent).",
-   "proves": "Both match the team's notes and never touch the attachment pages."
+   "how": "Filter on c-ip; read cs-username and cs(User-Agent).",
+   "proves": "Both match the web team's notes, and neither ever touches the attachment pages."
   },
   {
-   "claim": "198.18.2.147 is a public-cloud tenant address.",
+   "claim": "198.18.2.147 is an address at a public cloud provider that any of its customers could be using.",
    "source": "tier1-enrichment",
    "file": "../../enrichment/ip-intel.csv",
    "how": "Look up the address.",
-   "proves": "Block and report the /32, not the provider range."
+   "proves": "Block and report that one address, not the provider's whole range."
   }
  ],
  "reasoning": [
   {
    "question": "How did the .aspx files get there?",
    "looked_at": "iis-logs",
-   "found": "198.18.2.147 opened the anonymous request form, POSTed attachments for req 41207 and 41210, then requested note.aspx (200).",
-   "so": "An anonymous upload stored a page that IIS runs. Confirm on the host."
+   "found": "198.18.2.147 opened the request form, which needs no sign-in, POSTed attachments for requests 41207 and 41210, then opened note.aspx and got 200 (OK).",
+   "so": "An upload with no sign-in stored a page the server runs. Next, confirm it on the server itself."
   },
   {
-   "question": "Did the server write it, and what ran through it?",
+   "question": "Did the server save it, and what ran through it?",
    "looked_at": "sysmon",
-   "found": "w3wp.exe wrote note.aspx and relay.aspx; cmd.exe children of w3wp.exe ran recon and read web.config as FacReqAppPool.",
-   "so": "Code execution as the app pool. Did it go higher?"
+   "found": "w3wp.exe saved note.aspx and relay.aspx. Then cmd.exe, started by w3wp.exe, looked around the server and read web.config, running as FacReqAppPool.",
+   "so": "Someone could run commands as the app's account. Did they get higher access?"
   },
   {
-   "question": "Did anything run as SYSTEM, and was a hive taken?",
+   "question": "Did anything run as SYSTEM, and was the password store taken?",
    "looked_at": "sysmon",
-   "found": "ep.exe ran as SYSTEM at 18:52:12; reg save HKLM\\SAM failed with exit code 1.",
-   "so": "SYSTEM yes, hive no, unless it was fetched another way. Check the downloads."
+   "found": "ep.exe ran as SYSTEM at 18:52:12. 'reg save HKLM\\SAM' failed with exit code 1.",
+   "so": "SYSTEM: yes. Password store: no, unless it left some other way. Check the downloads."
   },
   {
    "question": "What left the server?",
    "looked_at": "iis-logs",
-   "found": "s.hiv 404; d.zip 48 MB and Staff-Contacts.xlsx 19 KB both 200.",
-   "so": "Assume the database and the staff contacts are out. Did it reach other systems?"
+   "found": "s.hiv got 404. d.zip (48 MB) and Staff-Contacts.xlsx (19 KB) both got 200.",
+   "so": "Treat the database and the staff contact list as gone. Did it reach other systems?"
   },
   {
-   "question": "Is there activity from FRAPP-01 towards other systems?",
+   "question": "Did FRAPP-01 reach out to other systems?",
    "looked_at": "app-auth-log",
-   "found": "180 failed web-04 logins from 10.30.8.21, with harvested names and the database account.",
-   "so": "The server was used for lateral guessing; nothing succeeded. Separate the expected traffic next."
+   "found": "180 failed web-04 logins from 10.30.8.21, using names that fit what it had read, including the database account.",
+   "so": "The server was used to guess passwords inside the network, and none worked. Next, set aside the traffic that's expected."
   },
   {
    "question": "Which traffic is known and expected?",
    "looked_at": "team-notes",
-   "found": "198.18.52.30 is the team lead (user 'webteam'); 10.30.0.250 is the Wednesday scan; the 2021 file shows frdb_backup.zip taken from the web root.",
-   "so": "Exclude the first two; report the 2021 exposure separately. Parse each file's #Fields."
+   "found": "198.18.52.30 is the team lead (user 'webteam'); 10.30.0.250 is the Wednesday scan. The 2021 file shows frdb_backup.zip being downloaded from the website.",
+   "so": "Leave out the first two, and report the 2021 download separately. Read each file's #Fields line, because the 2021 file's columns differ. Last: did the cut hold?"
   },
   {
-   "question": "Was containment complete at 20:41?",
+   "question": "Did cutting internet access at 20:41 stop everything?",
    "looked_at": "app-auth-log",
-   "found": "130 web-04 failures after 20:41, the last at 00:04:48; w3wp.exe still connects to web-04; IIS still serves internet clients after 20:41.",
-   "so": "Only outbound internet was cut. Isolate the host and block east-west traffic now."
+   "found": "130 web-04 failures came after 20:41, the last at 00:04:48, and w3wp.exe still connects to web-04 at 20:51 and 21:16. The IIS log shows no internet visitors after 20:40.",
+   "so": "The IIS log fits the internet cut holding (the firewall log, not yet exported, would confirm it). But something already running on the server kept attacking inside the network. Isolate the server completely now."
   }
  ],
  "decoy": {
-  "what": "The team lead's home traffic, the authorized Wednesday scan, and the 2021 log.",
-  "why_misleading": "Each is an external or scanner-like source in the same logs; the 2021 file even shows a database backup leaving.",
-  "how_ruled_out": "The lead and scan match the notes, user and agent, and never touch the attachment pages. The 2021 download is five years older than this activity: a real but separate exposure."
+  "what": "The team lead's home traffic, the approved Wednesday scan, and the 2021 log.",
+  "why_misleading": "Each one is an outside or scanner-like source in the same logs. The 2021 file even shows a database backup being downloaded.",
+  "how_ruled_out": "The team lead and the scan match the web team's notes, the user name and the tool name, and they never touch the attachment pages. The 2021 download is five years older than this activity: a real problem, but a separate one."
  },
  "traps": [
-  "The 2021 log has a different #Fields line with no sc-bytes column; parse each header.",
-  "'Ran as SYSTEM' isn't 'took the hive': reg save failed and s.hiv is 404.",
-  "Cutting internet access didn't stop the server attacking inward; web-04 guessing continued to 00:04.",
-  "198.18.2.147 is a cloud tenant address: block the /32 and report it, don't block the provider."
+  "The 2021 log has a different #Fields line, with no sc-bytes column. Read each file's own header before you read its columns.",
+  "'Ran as SYSTEM' doesn't mean 'took the password store': reg save failed and s.hiv got 404.",
+  "Cutting internet access didn't stop the server attacking inward: the web-04 password guessing went on until 00:04.",
+  "198.18.2.147 is a shared cloud address: block that one address and report it, don't block the whole provider."
  ],
- "lesson": "An upload feature that stores files in an executable folder is a door. Prove each step on the host (Sysmon) and prove each loss in the web log's status and bytes.",
+ "lesson": "An upload feature that saves files into a folder the server runs pages from is an open door. Back each step with the server's own record (Sysmon), and each loss with the answer code and byte count in the web log.",
  "next_steps": [
-  "Isolate FRAPP-01 fully (internal and inbound), then image it before any rebuild.",
-  "Rotate the database credential from web.config and every account named in the web-04 attempts.",
-  "Request firewall logs for FRAPP-01 before and after 20:41 and for 198.18.2.147.",
-  "Hunt other hosts for ep.exe and for logons from 10.30.8.21.",
-  "Fix the upload path (no execution in Attachments, extension allow-list) and remove frdb_backup.zip exposure; report the 2021 download separately."
+  "Cut FRAPP-01 off completely (from the internal network and from incoming traffic), then take a full copy of its disk before any rebuild.",
+  "Change the database password from web.config, and the password of every account named in the web-04 attempts.",
+  "Ask for the firewall logs for FRAPP-01 before and after 20:41, and for 198.18.2.147.",
+  "Search other machines for ep.exe and for logins coming from 10.30.8.21.",
+  "Fix the upload feature (never run files in Attachments, allow only safe file types) and remove frdb_backup.zip from the website. Report the 2021 download separately."
  ]
 }

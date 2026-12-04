@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0196 &nbsp;·&nbsp; HV-2603-0196_defender-aitm-incident</div>
+<div class="num">HV-2603-0196</div>
 <h1>Defender incident 41733: &quot;Possible AiTM attack&quot; on a staff account</h1>
 <div class="badges"><span class="p1">Priority 1 - Critical</span><span class="st">State: Assigned</span></div>
 <dl>
@@ -31,20 +31,22 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <dt>Opened</dt><dd>2026-03-13 09:48 UTC</dd>
 <dt>Reported by</dt><dd>Defender XDR (automated) (Alert)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>silas.winterbourne@harborview.example</code>, <code>HV-2603-0196</code></dd>
+<dt>Involved</dt><dd><code>silas.winterbourne@harborview.example</code></dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> Defender XDR incident (attached), High, opened 2026-03-13. Account: <code>silas.winterbourne@harborview.example</code>. Management wants to know whether the account was taken over and whether the "suspicious Azure CLI app" means someone granted an application access.</p>
-<h2>Data provided</h2>
-<ul><li><a href="logs/defender-incident.json"><code>logs/defender-incident.json</code></a></li><li><a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>: <strong>all staff</strong>, 03-02 → 03-15</li><li><a href="logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a>: directory audit, all staff</li></ul>
-<p>Staff accounts use password-hash-sync cloud authentication (no external IdP).</p>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-13 10:19 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0196</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 62 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 62 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 62 rows</li><li><a href="../../enrichment/shodan-host.csv"><code>../../enrichment/shodan-host.csv</code></a>: Shodan, 1 row</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 6 rows</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Was <code>silas.winterbourne@harborview.example</code> taken over? What is the activity, really?</li><li>What is the "suspicious Azure CLI app"? Is there any evidence of a consent grant?</li><li>Is anyone else's account at risk? Read the result codes carefully.</li><li>Which Azure CLI activity is legitimate?</li><li>What can you block, and what must you not block?</li></ol>
+<h2>What happened</h2>
+<p>On 2026-03-13, Microsoft Defender XDR (Harborview's security alert system) opened incident 41733, severity High: "Possible adversary-in-the-middle (AiTM) attack detected". AiTM means a fake sign-in page that passes everything through to the real one, so it can capture the password, the second sign-in step and the signed-in session. The account named is <code>silas.winterbourne@harborview.example</code>. The incident export is attached.</p>
+<p>The incident also lists "Microsoft Azure CLI" as a "suspicious cloud app". Azure CLI is Microsoft's command-line tool for managing Azure. Management wants to know whether the account was taken over, and whether that "app" means someone approved an application's access to Harborview data.</p>
+<p>Staff accounts sign in directly at Microsoft, which checks the password itself. There's no separate login service in front of it, as there is for learners.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Was <code>silas.winterbourne@harborview.example</code> taken over? What is this activity, really?</li><li>What is the "suspicious Azure CLI app"? Is there any sign of a consent grant (someone approving an app's access to Harborview data)?</li><li>Is anyone else's account at risk? Read the result codes carefully.</li><li>Which Azure CLI activity is normal work?</li><li>What can you block, and what must you not block?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>The incident</strong>: <a href="logs/defender-incident.json"><code>logs/defender-incident.json</code></a>, as exported from Defender (title, severity, first and last activity, and the account, app and addresses it names).</li><li><strong>Microsoft sign-ins</strong>: <a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, one row per sign-in attempt where a password was entered, and <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>, one row per background sign-in (an app using or renewing access it already has). Both cover <strong>all staff</strong>, 03-02 → 03-15. <code>ResultType</code> is the outcome code: 0 means success, and any other number is the reason it stopped, explained in words in <code>ResultDescription</code>. The other key columns are the app, the user agent (the browser or tool that sent the request) and <code>AuthenticationDetails</code> (each sign-in step and whether it passed).</li><li><strong>Directory changes</strong>: <a href="logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a>, one record per change in the directory (Harborview's list of accounts and apps), for all staff, with who made it.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 10:19 UTC on 2026-03-13. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0196</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a>, <a href="../../enrichment/shodan-host.csv"><code>shodan-host.csv</code></a></li><li>Browsers and tools seen (user agents): <a href="../../enrichment/useragent-parse.csv"><code>useragent-parse.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-13 10:19 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-13 10:19 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

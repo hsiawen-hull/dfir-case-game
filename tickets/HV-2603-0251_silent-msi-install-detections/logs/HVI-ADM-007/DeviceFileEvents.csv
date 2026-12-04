@@ -1,6 +1,6 @@
 Timestamp,DeviceName,ActionType,FileName,FolderPath,SHA256,FileSize,InitiatingProcessFileName,InitiatingProcessId,InitiatingProcessCommandLine
-2026-03-13T14:40:43.629Z,HVI-ADM-007,FileCreated,TextPad-Pro-9.4.1-x64.msi,C:\Windows\ccmcache\4f\TextPad-Pro-9.4.1-x64.msi,2836f8ab39a8ed4e03b9d5e1575773ef0fa9891b8fedaf7259688494ddc0fb46,14680064,CcmExec.exe,3120,
-2026-03-13T14:41:33.629Z,HVI-ADM-007,FileCreated,TextPad.exe,C:\Program Files\TextPad 9\TextPad.exe,c9c87f146cb3271c5df57c0d056ee6b9980981486058f3550006e2a03d987772,298122,msiexec.exe,9904,
+2026-03-13T14:40:43.629Z,HVI-ADM-007,FileCreated,NotePane-Pro-9.4.1-x64.msi,C:\Windows\ccmcache\4f\NotePane-Pro-9.4.1-x64.msi,fece112cce0ff5b29700562018ea4bfceae20fde1e2bd2568f69e0da43f16527,14680064,CcmExec.exe,3120,
+2026-03-13T14:41:33.629Z,HVI-ADM-007,FileCreated,NotePane.exe,C:\Program Files\NotePane 9\NotePane.exe,d32a83dca70c6a0ef1248e1282313ab7cb338ba5cd82d2df5bba4fbeb0a952f1,298122,msiexec.exe,9904,
 2026-03-13T14:49:18.156Z,HVI-ADM-007,FileCreated,f_41fe9a,C:\Users\sunita.vasquezreyes\AppData\Local\Google\Chrome\User Data\Default\Cache\Cache_Data\f_41fe9a,daa9b9077ff156acf9ca0055735143b75f2659e41a37d2b00fcb700e0df03c54,72078,chrome.exe,6120,
 2026-03-13T14:55:37.156Z,HVI-ADM-007,FileCreated,f_184112,C:\Users\sunita.vasquezreyes\AppData\Local\Google\Chrome\User Data\Default\Cache\Cache_Data\f_184112,0d3c786342e462ebb9a8152b14eebbac59cb40567b8a97d1c097b112ea000b59,717926,chrome.exe,6120,
 2026-03-13T15:06:27.156Z,HVI-ADM-007,FileCreated,f_b7742b,C:\Users\sunita.vasquezreyes\AppData\Local\Google\Chrome\User Data\Default\Cache\Cache_Data\f_b7742b,a28dac36609f370be8079106438beb2a9a94e5a85834aa4cb31336bf8aa45e2a,795437,chrome.exe,6120,

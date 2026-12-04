@@ -1,35 +1,39 @@
 {
  "ticket": "HV-2603-0203",
  "folder": "tickets/HV-2603-0203_possible-token-theft-escalation",
- "title": "Escalation: possible token theft on `amoreau41@learn.harborview.example`",
+ "title": "Escalation: possible token theft on a learner account",
  "sources": [
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "27 interactive sign-ins for amoreau41, 03-02 to 03-15. Read AuthenticationRequirement, AuthenticationDetails, IncomingTokenType and SessionId."
+   "here": "27 sign-ins where amoreau41 signed in, 03-02 to 03-15. Read AuthenticationRequirement (how many sign-in steps Microsoft recorded), AuthenticationDetails (each step and its result), IncomingTokenType (the kind of pass received from another login service) and SessionId (an ID that stays the same for one signed-in session)."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
+   "plain": "Apps quietly keeping someone signed in after they've signed in once.",
    "files": [
     "logs/entra-signins-noninteractive.csv"
    ],
-   "here": "33 non-interactive sign-ins for the same user and window."
+   "here": "33 background sign-ins (an app quietly renewing access within a session it already has) for the same user and dates."
   },
   {
    "id": "idp-federated",
    "name": "Federated IdP authentication log (third-party identity provider)",
+   "plain": "The sign-in log of the separate login service that checks passwords before Microsoft sees anything (here: GateKeep).",
    "files": [
     "logs/gatekeep-auth.csv"
    ],
-   "here": "27 GateKeep logins for amoreau41, server local time (America/Los_Angeles). Method shows how each login was authenticated."
+   "here": "27 GateKeep logins for amoreau41, in local Pacific time (America/Los_Angeles). GateKeep is the login service learners pass through before Microsoft 365. Method shows how each login was checked."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -37,19 +41,19 @@
     "../../enrichment/virustotal-ip.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-09 18:27 UTC: 1 external address and 1 user agent. Filter on ticket = HV-2603-0203."
+   "here": "The first-line analyst's lookups at 18:27 UTC on 03-09: 1 outside address and 1 user agent (the browser or tool that made a request). Keep only the rows where ticket is HV-2603-0203."
   }
  ],
  "not_collected": [
   {
    "id": "mfa-sms-gateway",
    "name": "SMS / voice MFA delivery log",
-   "why": "The SMS provider's delivery log wasn't requested; GateKeep's own Method column records how each login was satisfied."
+   "why": "The text-message provider's delivery log wasn't requested. GateKeep's own Method column records how each login was checked."
   },
   {
    "id": "intune-devices",
    "name": "Intune device inventory",
-   "why": "Learner devices are personal and not enrolled, so there's no device record to compare."
+   "why": "Learners use their own devices, which aren't enrolled in device management, so there's no device record to compare."
   }
  ]
 }

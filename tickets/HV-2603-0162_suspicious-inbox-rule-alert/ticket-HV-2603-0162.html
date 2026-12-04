@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0162 &nbsp;·&nbsp; HV-2603-0162_suspicious-inbox-rule-alert</div>
+<div class="num">HV-2603-0162</div>
 <h1>Suspicious inbox rule created on a learner account</h1>
 <div class="badges"><span class="p2">Priority 2 - High</span><span class="st">State: Assigned</span></div>
 <dl>
@@ -31,19 +31,24 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <dt>Opened</dt><dd>2026-03-12 21:07 UTC</dd>
 <dt>Reported by</dt><dd>Mail security (automated) (Alert)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>roakhurst38@learn.harborview.example</code>, <code>HV-2603-0162</code></dd>
+<dt>Involved</dt><dd><code>roakhurst38@learn.harborview.example</code></dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> mail-security alert "Suspicious inbox manipulation rule", 2026-03-12 21:07 UTC. Service desk disabled <code>roakhurst38@learn.harborview.example</code> at 21:15 UTC. The learner hasn't been reached yet.</p>
-<h2>Data provided</h2>
-<ul><li><a href="logs/unified-audit.jsonl"><code>logs/unified-audit.jsonl</code></a>: mailbox and OneDrive audit records (several accounts)</li><li><code>logs/entra-signins-*.csv</code>, <a href="logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a></li><li><a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>: GateKeep authentication log (local time)</li><li><a href="logs/sms-gateway.csv"><code>logs/sms-gateway.csv</code></a>: the SMS provider's delivery log for GateKeep one-time codes (UTC)</li><li><a href="logs/account-roster.csv"><code>logs/account-roster.csv</code></a>: directory snapshot for the accounts in scope</li></ul>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-12 21:34 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0162</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 2 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 2 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 2 rows</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 5 rows</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Was this account used by anyone other than the learner? Build a timeline of the account's activity on 03-12 and say, for each step, whose action it was and how you know.</li><li>How was the second factor satisfied at each sign-in? What would that mean for "just reset the password"?</li><li>Is there anything that would let access continue after the account is disabled? Does disabling remove it?</li><li>Which audit records here can't be pinned on a particular person by their IP address, and why?</li></ol>
+<h2>What happened</h2>
+<p>At 21:07 UTC on 2026-03-12, mail security raised an alert: "Suspicious inbox manipulation rule". An inbox rule (a setting that moves or deletes incoming email automatically) had been created on the learner account <code>roakhurst38@learn.harborview.example</code>.</p>
+<p>The service desk disabled the account at 21:15 UTC. Nobody has reached the learner yet.</p>
+<p>Learner accounts log in at GateKeep, Harborview's identity provider (a separate login service). GateKeep checks the password and the second sign-in step, then passes the person on to Microsoft 365.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Did anyone other than the learner use this account? Build a timeline of the account's activity on 03-12. For each step, say whose action it was and how you know.</li><li>How was the second sign-in step (MFA, for example a code sent by text message) passed at each sign-in?</li><li>Given that, would "just reset the password" be enough? Why or why not?</li><li>Could anything let someone keep access after the account is disabled? If so, does disabling the account remove it?</li><li>Which audit records here can't be tied to a particular person by their IP address, and why?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>Mailbox and OneDrive activity</strong>: <a href="logs/unified-audit.jsonl"><code>logs/unified-audit.jsonl</code></a>, one record per action, for several learner accounts (what was done, from which IP address, and the settings of any inbox rule).</li><li><strong>Microsoft sign-ins</strong>: <a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, one row per sign-in where someone signed in, and <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>, one row per background sign-in (an app quietly renewing access within a session it already has). Both cover the same accounts, 03-02 → 03-15 (time, address, app, result code <code>ResultType</code>, and <code>SessionId</code>: an ID that stays the same for one signed-in session).</li><li><strong>Account changes</strong>: <a href="logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a>, one record per change made to the account in the directory (Harborview's list of accounts), with who or what made it.</li><li><strong>GateKeep logins</strong>: <a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>, one row per GateKeep event: logins, one-time codes sent, password changes and remembered browsers, with how each login was checked.</li><li><strong>Text-message codes</strong>: <a href="logs/sms-gateway.csv"><code>logs/sms-gateway.csv</code></a>, one row per one-time code the text-message provider sent for GateKeep, in UTC (when, and to which phone number; the codes are masked).</li><li><strong>Account details</strong>: <a href="logs/account-roster.csv"><code>logs/account-roster.csv</code></a>, a snapshot of the accounts in this ticket (whether enabled, last sign-in, when the password was set, registered phone, recovery email, and stronger sign-in methods such as an authenticator app).</li></ul>
+<h2>Before you start</h2>
+<ul><li>GateKeep records times in Harborview's local time (US Pacific), not UTC (Coordinated Universal Time, which the other logs use). Convert them before you build the timeline, or the steps will land in the wrong order. Check whether daylight saving time (clocks moving forward one hour in spring) applies on the date you convert.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 21:34 UTC on 2026-03-12. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0162</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Browsers and tools seen (user agents): <a href="../../enrichment/useragent-parse.csv"><code>useragent-parse.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-12 21:34 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-12 21:34 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

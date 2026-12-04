@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HV-2603-0203 · Escalation: possible token theft on `amoreau41@learn.harborview.example`</title><style>
+<title>HV-2603-0203 · Escalation: possible token theft on a learner account</title><style>
 :root{--bg:#f3f4f6;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bar:#1e3a5f;--accent:#2563eb;--code:#f1f5f9}
 @media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202b;--ink:#e5e7eb;--muted:#9ca3af;--line:#2a3442;--bar:#0b1d33;--accent:#60a5fa;--code:#222c3a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,28 +23,33 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0203 &nbsp;·&nbsp; HV-2603-0203_possible-token-theft-escalation</div>
-<h1>Escalation: possible token theft on `amoreau41@learn.harborview.example`</h1>
+<div class="num">HV-2603-0203</div>
+<h1>Escalation: possible token theft on a learner account</h1>
 <div class="badges"><span class="p2">Priority 2 - High</span><span class="st">State: Assigned</span></div>
 <dl>
 <dt>Category</dt><dd>Security / Identity</dd>
 <dt>Opened</dt><dd>2026-03-09 18:02 UTC</dd>
 <dt>Reported by</dt><dd>Tier 1 analyst (Escalation)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>amoreau41@learn.harborview.example</code>, <code>HV-2603-0203</code></dd>
+<dt>Involved</dt><dd><code>amoreau41@learn.harborview.example</code></dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> escalation from tier 1, 2026-03-09.</p>
+<h2>What happened</h2>
+<p>On 2026-03-09, a first-line analyst (Tier 1) escalated a Microsoft sign-in by the learner account <code>amoreau41@learn.harborview.example</code>. They think someone stole the account's token (the pass Microsoft hands out after a successful sign-in; whoever holds it can use the account without signing in again) and is reusing it. Their note:</p>
 <blockquote>"The 17:14 UTC sign-in for this user shows <strong>single-factor authentication</strong>, the auth detail says<br><strong>'First factor requirement satisfied by claim in the token'</strong>, and token protection is <strong>unbound</strong>.<br>No MFA was recorded. That looks like a stolen token being replayed. Recommend disabling the account."</blockquote>
-<h2>Data provided</h2>
-<ul><li><a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>: this user, 03-02 → 03-15</li><li><a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>: GateKeep authentication log (local time)</li></ul>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-09 18:27 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0203</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 1 row</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 1 row</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 1 row</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 1 row</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Is the escalation right? What decides it?</li><li>Which fields in the sign-in log can't distinguish theft from normal use in this tenant, and why?</li><li>Write the two-line reply to tier 1.</li></ol>
+<p>In plain words: Microsoft recorded only one sign-in step, and no MFA (the second sign-in step, like a code sent by text message). "Token protection unbound" means the token wasn't locked to one device.</p>
+<p>Learner accounts log in at GateKeep, Harborview's identity provider (a separate login service). GateKeep checks the password and the second step, then passes the person on to Microsoft 365.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Is the escalation right? What decides it?</li><li>Which fields in the Microsoft sign-in log can't tell theft apart from normal use for learner accounts, and why?</li><li>Write the two-line reply to Tier 1.</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>Microsoft sign-ins</strong>: <a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, one row per sign-in where the user signed in, and <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>, one row per background sign-in (an app quietly renewing access within a session it already has). Both cover this one user, 03-02 → 03-15 (time, address, app, the sign-in step details, and <code>SessionId</code>: an ID that stays the same for one signed-in session).</li><li><strong>GateKeep logins</strong>: <a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>, one row per GateKeep login for this user and dates (when, from which address, and how the login was checked).</li></ul>
+<h2>Before you start</h2>
+<ul><li>GateKeep records times in Harborview's local time (US Pacific), not UTC (Coordinated Universal Time, which the Microsoft logs use). Convert them before you compare, or a matching login can look missing. Check whether daylight saving time (clocks moving forward one hour in spring) applies on each date you convert.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 18:27 UTC on 2026-03-09. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0203</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Browsers and tools seen (user agents): <a href="../../enrichment/useragent-parse.csv"><code>useragent-parse.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-09 18:27 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-09 18:27 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

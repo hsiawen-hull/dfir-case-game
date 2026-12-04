@@ -183,8 +183,8 @@ HV-2603-0266,2026-03-11T06:38:22Z,198.18.248.77,false,false,,,,,IP not observed 
 HV-2603-0281,2026-03-14T02:43:58Z,198.18.13.84,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
 HV-2603-0281,2026-03-14T02:43:58Z,198.18.179.201,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
 HV-2603-0281,2026-03-14T02:43:58Z,198.18.66.57,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
-HV-2603-0287,2026-03-12T10:34:32Z,198.18.170.41,true,false,unknown,unknown,VPN,2026-03-10,IP not observed scanning the internet or contained in RIOT data set.
-HV-2603-0287,2026-03-12T10:34:32Z,198.18.177.214,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
+HV-2603-0287,2026-03-12T10:51:44Z,198.18.170.41,true,false,unknown,unknown,VPN,2026-03-10,IP not observed scanning the internet or contained in RIOT data set.
+HV-2603-0287,2026-03-12T10:51:44Z,198.18.177.214,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
 HV-2603-0293,2026-03-13T18:16:05Z,198.18.160.38,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
 HV-2603-0293,2026-03-13T18:16:05Z,198.18.103.191,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.
 HV-2603-0306,2026-03-11T05:50:43Z,198.18.17.88,false,false,,,,,IP not observed scanning the internet or contained in RIOT data set.

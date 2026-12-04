@@ -1,130 +1,146 @@
 # dfir-training-logs
 
-Synthetic incident data for practising digital forensics and incident response (DFIR) triage. There
-are fifteen tickets, each with the alert or request that started it, the logs an analyst would be
-handed, Tier 1's enrichment lookups, and the analysis the SOC lead wants back. Work them on your own,
-or play them as a **guided game with an AI agent** that teaches where each log lives in the Microsoft
-stack and shows how an analyst reasons through the case.
+Practice cases for learning to investigate security incidents (digital forensics and incident response,
+or DFIR). There are fifteen tickets from a made-up organisation, Harborview Institute. Each one has the
+alert or request that started it, the logs an analyst would be given, the lookups a first-line analyst
+already did, and the questions the security team lead wants answered.
 
-The tickets themselves are written as live work items: nothing inside a ticket says it's practice. This
-README is where that's stated.
+Nothing tells you the answer up front. Some tickets turn out to be real attacks, some are harmless, and
+some are in between. Several include something that looks bad but isn't (or looks fine but isn't). Your
+job is to decide which, and to back it up with the log rows that prove it.
 
-**Nothing is labelled.** Some tickets are compromises, some are benign, and some are something in
-between. Several contain look-alikes that fooled real analysts. Deciding which is which, and proving
-it from the logs, is the exercise. Each ticket's debrief in `game/debriefs/` has the answer, so
-don't open it until you've made your call.
+The tickets read like real work: nothing inside them says they're practice. This README is the only place
+that does.
 
-## Play it as a guided game
+## Start here
+
+There are two ways to work a ticket.
+
+### With an AI agent, as a guided game
 
 Open this folder with an AI coding agent that reads `AGENTS.md` (or loads `skills/`), and say
 **"let's play a case"**. The agent follows `skills/dfir-case-game/SKILL.md`:
 
-1. **Pick a ticket** and read the briefing.
-2. **Choose what to pull** from a menu of Microsoft-stack log sources. For each one it tells you where it
-   lives (portal path and Sentinel / Defender table), what a row holds, and why you'd use it. Ask for
-   something that wasn't collected and it tells you why it's missing.
-3. **Work the evidence** with coaching and hints on request. Nobody keeps score.
-4. **Make your call**, then open the visual debrief (`game/debriefs/<ticket>.html`): the reasoning path
-   step by step, the timeline by lane, the evidence map, the look-alike and the traps.
+1. **Pick a ticket** and read what happened.
+2. **Choose which logs to look at** from a menu. For each one, the agent explains what it is, when it
+   helps, and where you'd find it at work. Ask for something that wasn't collected and it tells you why
+   it's missing.
+3. **Work through the evidence.** The agent coaches you and gives hints if you ask. Nobody keeps score.
+4. **Make your call**, then open the visual debrief (`game/debriefs/<ticket>.html`). It shows how an
+   analyst works through the case step by step, with a timeline, the evidence, what could mislead you, and
+   the easy mistakes.
 
-`game/log-sources.html` is the log-source reference on its own, with no spoilers.
+### On your own
 
-## What's inside
+1. Open the ticket folder's `README.md`, then its `ticket-*.html` in a browser. Before opening any logs,
+   write down what you'd need to answer each question.
+2. Build a timeline in UTC (universal time). Write down every time-zone conversion you make.
+3. For each account, computer or address involved, decide: harmed, not harmed, or can't tell yet. Back
+   each call with the specific rows.
+4. Say what you would block, what you would NOT block, and why.
+5. Write a short reply (two paragraphs) to the person who opened the ticket.
+6. Compare with the debrief in `game/debriefs/`. It has the answer, so open it only after you've decided.
+
+### First time working with logs?
+
+- **A log is a list of things that happened, one per row.** In a `.csv` file each line is one row, and the first
+  line names the columns. A `.jsonl` file is the same idea with one record per line, written as `name: value`
+  pairs. Text logs (web servers, the firewall) are one event per line too.
+- **Open them in a spreadsheet or a text editor.** Excel, LibreOffice or Google Sheets open `.csv` files directly;
+  use a text editor for `.jsonl` and `.log`. Opening a log file is safe. The files you shouldn't open normally are
+  the PDF and the emails under `artifacts/`; read those as text.
+- **Start from one question.** For example: "Did this sign-in work?" Then pick the log that would record it (the
+  ticket's "What you have" section says what each file holds), and search for the account name or the time from
+  the ticket. Note the file, the time and the columns that answer your question.
+- **Say how sure you are.** A row shows what was recorded, nothing more. If something isn't in the logs, it may
+  not have happened, or it may not have been recorded. Say which, and what you'd ask for to find out.
+- **Stuck on a word?** `game/log-sources.html` explains every kind of log here in plain language.
+
+`game/log-sources.html` explains every kind of log in plain language, with no spoilers. It's a good
+place to start if the log names are new to you.
+
+## What's in a ticket
 
 ```
 tickets/HV-2603-xxxx_<what-was-reported>/
-  README.md        the incident at a glance: priority, reporter, affected users or hosts, what was
-                   reported, and a pointer to the ticket
+  README.md        the ticket at a glance: what happened and what you need to find out
   ticket-HV-2603-xxxx.html
-                   the full trouble ticket: details, attachments (linked), Tier 1's enrichment
-                   and the analysis requested. Open it in a browser
-  logs/            the exports for that ticket
-  artifacts/       messages, documents, letters (some tickets)
+                   the full ticket: what happened, the questions, what you have, how to handle
+                   it safely, and the lookups already done. Open it in a browser
+  logs/            the log exports for this ticket
+  artifacts/       emails, documents or letters, as received (some tickets)
 game/
-  log-sources.html where each Microsoft-stack log source lives and what it's for (no spoilers)
-  menus/           each ticket's menu of log sources to pull (no spoilers)
-  debriefs/        each ticket's reasoning, timeline and evidence map (SPOILERS)
+  log-sources.html what each kind of log is, and when it helps (no spoilers)
+  menus/           each ticket's menu of logs to look at (no spoilers)
+  debriefs/        each ticket's answer, reasoning, timeline and evidence (SPOILERS)
 skills/dfir-case-game/
-  SKILL.md         the guided-game instructions an agent follows
+  SKILL.md         the instructions the AI agent follows
 enrichment/
-  README.md        what each export holds and how to read it
-  ip-intel.csv     owner, ASN, country and type for every address in every ticket
-  *.csv            Tier 1's lookups, one file per source (reputation, passive DNS, WHOIS,
-                   certificates, URL and file lookups, sandbox reports, user agents). Every row
-                   has a `ticket` column: filter on yours
+  README.md        what each lookup file holds and how to read it
+  ip-intel.csv     who owns each address, for every address in every ticket
+  *.csv            the first-line analyst's lookups (reputation, website age and history, link
+                   and file checks). Every row has a `ticket` column: keep the rows for yours
 ```
 
-The folder name says what was **reported** ("suspicious inbox rule alert", "spam PDFs in search
+A ticket folder's name says what was **reported** ("suspicious inbox rule alert", "spam PDFs in search
 results"), never what turned out to be true.
 
-The fictional organisation is **Harborview Institute** (`harborview.example`): staff accounts, plus
-learner accounts that sign in through a third-party identity provider called **GateKeep**. Everything
-covers two weeks, 2026-03-02 → 03-15.
+## Rules for handling the data
+
+- **Check the time zone before you trust a time.** Most files use UTC, but not all. Each file's header or
+  description says which.
+- **Treat every file as evidence, and some of it as dangerous.** Don't open PDFs in a PDF reader and don't
+  visit any web address in the data. Read documents as plain text or with a parsing tool.
+- **The people, organisation, websites, codes and phone numbers are invented.** The websites weren't
+  registered when the data was made. If one exists by the time you read this, someone else registered it
+  later, and it has nothing to do with these cases.
+- **The IP addresses aren't real.** Every public-looking address comes from ranges set aside for
+  testing and documentation (`198.18.0.0/15` and `2001:db8::/32`), so no real network has ever used them.
+  The owner, ASN (network number) and location given for each address in `enrichment/` are part of the
+  story: real companies and internet providers are named so the patterns look the way they do at work,
+  but none of them is involved in anything. Use `enrichment/` as the source of truth; looking these
+  addresses up online won't tell you anything useful.
+- **The lookups look like real services, but none of it came from them.** The files are laid out like
+  AbuseIPDB, GreyNoise, VirusTotal, Shodan, crt.sh, urlscan.io, WHOIS, passive-DNS and sandbox results so
+  the work feels real. Every score, count, detection, date and verdict in them was made up for these cases.
+  They say nothing about any real address, website, file or company.
+- **Missing data is part of the job.** If you need evidence that isn't here, say what you'd ask for and why.
+
+## About Harborview and the data
+
+Harborview Institute (`harborview.example`) has staff accounts, plus learner accounts that sign in through
+a separate login service called **GateKeep**. Everything covers two weeks, 2026-03-02 → 03-15.
+
+The logs are simplified copies of the real thing. Column names follow the real products closely, so what
+you learn here carries over to work.
 
 | Kind of data | Format | Modelled on |
 |---|---|---|
-| Cloud sign-ins (interactive and non-interactive) | CSV | `SigninLogs` / `AADNonInteractiveUserSignInLogs` |
-| Directory audit | JSONL | `AuditLogs` |
-| Mailbox and file audit | JSONL | unified audit log / `OfficeActivity` |
-| Mail, URL info and clicks | CSV | `EmailEvents`, `EmailUrlInfo`, `UrlClickEvents` |
-| Endpoint process, network, file, registry and other events | CSV | Defender `Device*Events` |
-| PowerShell script blocks | JSONL | event 4104 |
-| Host events | JSONL | Sysmon (1, 3, 11) |
+| Microsoft 365 sign-ins (typed in, and in the background) | CSV | `SigninLogs` / `AADNonInteractiveUserSignInLogs` |
+| Changes to accounts and apps | JSONL | `AuditLogs` |
+| Actions in email and files | JSONL | unified audit log / `OfficeActivity` |
+| Emails, links in emails, clicks | CSV | `EmailEvents`, `EmailUrlInfo`, `UrlClickEvents` |
+| Programs, connections, files and settings on computers | CSV | Defender `Device*Events` |
+| PowerShell scripts that ran | JSONL | event 4104 |
+| Windows activity on servers | JSONL | Sysmon (1, 3, 11) |
 | Web servers | text | IIS W3C, Apache combined |
-| Firewall, VPN portal | text | FortiGate key=value |
-| DNS | CSV | resolver query log |
-| Identity provider, SMS gateway | CSV | vendor exports |
-| App sign-ins as themselves, Graph API requests | JSONL | `AADServicePrincipalSignInLogs`, `MicrosoftGraphActivityLogs` |
-| Azure App Service requests, file changes, console | CSV | `AppServiceHTTPLogs`, `AppServiceFileAuditLogs`, `AppServiceConsoleLogs` |
-| Front Door WAF, MySQL audit, Azure control plane | CSV | `AzureDiagnostics`, `AzureActivity` |
-| Cloud alerts, cloud-app alerts, managed devices | CSV | Defender for Cloud / Defender for Cloud Apps alerts, Intune |
-| Email, documents | `.eml`, `.pdf`, `.md` | as received |
+| Firewall, VPN logins | text | FortiGate key=value |
+| Website-name lookups | CSV | DNS resolver query log |
+| Login service, text-message codes | CSV | vendor exports |
+| Apps signing in as themselves, apps reading data | JSONL | `AADServicePrincipalSignInLogs`, `MicrosoftGraphActivityLogs` |
+| Azure-hosted website: requests, file changes, errors | CSV | `AppServiceHTTPLogs`, `AppServiceFileAuditLogs`, `AppServiceConsoleLogs` |
+| Web firewall, website database, Azure changes | CSV | `AzureDiagnostics`, `AzureActivity` |
+| Cloud alerts, cloud-app alerts, company devices | CSV | Defender for Cloud / Defender for Cloud Apps alerts, Intune |
+| Emails, documents | `.eml`, `.pdf`, `.md` | as received |
 
-The column names follow the real products closely enough that your queries and habits carry over, but
-these are simplified exports, not complete schemas.
-
-## Ground rules
-
-- **Read every file's header and documentation before trusting a timestamp.** Not every export is in
-  UTC.
-- **Treat every file as evidence.** Don't open the PDF in a viewer or visit any URL in the data; inspect
-  documents as text or with a parser.
-- **The people, organisation, domains, tokens and phone numbers are invented.** The domains were
-  unregistered when the data was made. If one exists by the time you read this, someone registered it
-  later, and it has nothing to do with this dataset.
-- **The IP addresses are not real.** Every public-looking address comes from ranges reserved for
-  testing and documentation (`198.18.0.0/15` and `2001:db8::/32`), so no real network has ever used
-  them. The owner, ASN and location given for each address in `enrichment/` are part of the scenario:
-  real companies and ISPs are named so the patterns read the way they do at work, but none of them is
-  implicated in anything. Use `enrichment/` as the source of truth; a live lookup of these addresses
-  returns nothing useful.
-- **The enrichment imitates real services, but none of it came from them.** The exports are laid out
-  like AbuseIPDB, GreyNoise, VirusTotal, Shodan, crt.sh, urlscan.io, WHOIS, passive-DNS and sandbox
-  results so the work feels real. Every score, report count, detection, banner, date and verdict in
-  them was invented for these scenarios. They say nothing about any real address, domain, file or
-  company, and they aren't those services' opinions.
-- **Partial data is part of the job.** If an answer needs evidence that isn't here, say what you would
-  ask for and why.
-
-## Suggested way to work a ticket
-
-1. Read the ticket folder's `README.md`, open its `ticket-*.html`, then list what you'd need for each
-   item in the analysis request before you open the logs. Read Tier 1's enrichment critically: a
-   reputation score describes the address, not your incident.
-2. Build a timeline in UTC. Note every conversion you make.
-3. For each account, host or address involved: compromised, benign, or undetermined? Back each call
-   with the specific rows.
-4. Say what you would block, what you would NOT block, and why.
-5. Write the two-paragraph handoff you'd send to the person who opened the ticket.
-
-## Using it with the toolkit
+## Using it with other tools
 
 - **ir-analyst skills:** point your agent at a ticket folder and work it as a case, using the skill's
-  triage note and timeline templates.
-- **privacy-vault:** the data is synthetic and safe to share, which makes it a good place to practise
-  `sanitize-file` and `audit` before you meet real exports.
-- **Loading it:** every CSV/JSONL loads into a notebook, Excel, or a free Kusto/ADX cluster
-  (`.ingest` or `externaldata`) if you'd like to practise KQL against it.
+  notes and timeline templates.
+- **privacy-vault:** the data is made up and safe to share, so it's a good place to practise
+  `sanitize-file` and `audit` before you use them on real exports.
+- **Loading it:** every CSV/JSONL file loads into a notebook, Excel, or a free Kusto/ADX cluster
+  (`.ingest` or `externaldata`) if you want to practise KQL queries.
 
 ## License
 

@@ -1,101 +1,110 @@
 {
  "ticket": "HV-2603-0306",
  "folder": "tickets/HV-2603-0306_defender-for-cloud-php-alert-on-news-site",
- "title": "Defender for Cloud alert on the public news site: PHP execution from an upload folder",
+ "title": "Defender for Cloud alert on the public news site: PHP run from an upload folder",
  "sources": [
   {
    "id": "defender-cloud-alerts",
    "name": "Microsoft Defender for Cloud alerts",
+   "plain": "Security alerts about Azure-hosted resources (Defender for Cloud).",
    "files": [
     "logs/defender-for-cloud-alerts.csv"
    ],
-   "here": "Two Defender for Cloud alerts on the app in the window: one High on 03-11, one Low on 03-10. Read the entities and extended properties, and check what kind of address the source IP is."
+   "here": "Two Defender for Cloud alerts on the site in this window: a Low one on 03-10 and a High one on 03-11. Read the Entities and ExtendedProperties columns."
   },
   {
    "id": "app-service-files",
    "name": "Azure App Service file change audit",
+   "plain": "Files added, changed or deleted on an Azure-hosted website.",
    "files": [
     "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv"
    ],
-   "here": "File creates, changes and deletes under /home/site/wwwroot for 03-10 to 03-11 05:30 UTC, with the writing process. Filter on Path containing /uploads/ or /plugins/, and on Process."
+   "here": "Files created, changed and deleted under /home/site/wwwroot (the site's folder), 03-10 to 03-11 05:30 UTC: Path (the file), OperationName (what happened to it) and Process (the program that did it)."
   },
   {
    "id": "waf-logs",
    "name": "Web application firewall logs (Front Door / Application Gateway)",
+   "plain": "The web application firewall's (WAF) log: requests that matched its rules.",
    "files": [
     "logs/front-door/FrontDoorWebApplicationFirewallLog.csv"
    ],
-   "here": "Front Door WAF matches for the site: rule, action, policy mode, the client and socket IP, the full request URI. Only requests that matched a rule appear here."
+   "here": "Requests that matched a Front Door firewall rule: the rule, what the firewall did (action_s, policyMode_s), the client's address (clientIP_s, socketIP_s) and the full address requested. Requests that matched no rule aren't here."
   },
   {
    "id": "app-service-http",
    "name": "Azure App Service HTTP logs",
+   "plain": "Requests to a website hosted on Azure (App Service).",
    "files": [
     "logs/app-hv-news-prod/AppServiceHTTPLogs.csv"
    ],
-   "here": "Every request that reached App Service: method, URI, query, status, bytes, user agent, cookie. Look at what CIp holds before you filter on it."
+   "here": "Every request that reached the site: method, page, query, status, size, user agent and cookie. CIp is the address the site recorded for each request."
   },
   {
    "id": "app-service-console",
    "name": "Azure App Service console and platform logs",
+   "plain": "Messages and errors the website's software wrote out.",
    "files": [
     "logs/app-hv-news-prod/AppServiceConsoleLogs.csv"
    ],
-   "here": "Container stdout/stderr: php-fpm warnings with file paths, and container start/stop. The text's own timestamps are in the container's clock."
+   "here": "Warnings and errors the site's software wrote out: PHP warnings with file paths, and the site starting and stopping. The time inside each message's text is the server's own clock."
   },
   {
    "id": "mysql-audit",
    "name": "Azure Database for MySQL audit log",
+   "plain": "What was done in the website's database.",
    "files": [
     "logs/mysql-hv-news-prod/MySqlAuditLogs.csv"
    ],
-   "here": "Connections and statements on the site's MySQL flexible server (CONNECTION, DML, DDL). Search sql_text_s for writes to wp_users and wp_usermeta, and for DDL."
+   "here": "Connections and statements on the site's MySQL database. sql_text_s holds each statement's text. WordPress accounts live in the wp_users and wp_usermeta tables."
   },
   {
    "id": "azure-activity",
    "name": "Azure activity log (control plane)",
+   "plain": "Changes made to Azure resources themselves.",
    "files": [
     "logs/azure-activity.csv"
    ],
-   "here": "Control-plane operations in the resource group from 03-05: who changed what on the app, database and Front Door."
+   "here": "Changes to the Azure setup of the site, the database and Front Door from 03-05: who changed what, and from where."
   },
   {
    "id": "team-notes",
    "name": "Notes from the people involved",
+   "plain": "Notes from the people involved: app owners, IT, the reporter.",
    "files": [
     "logs/notes-from-web-agency.md"
    ],
-   "here": "The web agency's account of its maintenance, its IP and what it believes about the alert."
+   "here": "The web agency's account of its maintenance work, its office address, and what it believes about the alert."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv"
    ],
-   "here": "Tier 1's lookups for every address, domain, URL and file in this ticket. Every CSV in enrichment/ has a ticket column: filter on this ticket."
+   "here": "The first-line analyst's lookups for every address, domain, URL and file in this ticket. Every CSV in enrichment/ has a ticket column: filter on this ticket."
   }
  ],
  "not_collected": [
   {
    "id": "mde-process",
    "name": "Defender for Endpoint: process events",
-   "why": "App Service is a managed platform: there is no Defender for Endpoint sensor inside the container, so there is no process tree. Defender for Cloud's alert is the only process-level signal."
+   "why": "App Service is run by Microsoft, so there's no Defender for Endpoint (the security agent on company computers) inside it and no list of programs that ran. The Defender for Cloud alert is the only record of what ran."
   },
   {
    "id": "graph-activity",
    "name": "Microsoft Graph activity logs",
-   "why": "Nothing here goes through Microsoft Graph: WordPress accounts live in the site's own database."
+   "why": "Nothing here goes through Microsoft Graph (the interface apps use to reach Microsoft 365). WordPress accounts live in the site's own database."
   },
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
-   "why": "WordPress logins are local to the site's database; Entra never sees a wp-admin sign-in."
+   "why": "WordPress sign-ins are checked against the site's own database. Microsoft's sign-in service (Entra ID) never sees them."
   },
   {
    "id": "linux-web-logs",
    "name": "Linux web server access log (Apache / nginx)",
-   "why": "No raw nginx access log with X-Forwarded-For was kept; the container filesystem was not collected and App Service log streaming was off. The WAF log is the only place with the client IP."
+   "why": "No raw web-server log with the forwarded client address (X-Forwarded-For) was kept. The site's server files weren't collected, and live log streaming was off. The firewall log is the only place with the client's address."
   }
  ]
 }

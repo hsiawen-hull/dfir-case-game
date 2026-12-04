@@ -2,7 +2,7 @@
  {
   "ticket": "HV-2603-0147",
   "folder": "tickets/HV-2603-0147_user-reported-email-and-link-request",
-  "title": "Reported phish + a link request",
+  "title": "Suspicious \"HR file share\" email, and a website link request",
   "menu": "game/menus/HV-2603-0147.json",
   "debrief": "game/debriefs/HV-2603-0147.html"
  },
@@ -37,7 +37,7 @@
  {
   "ticket": "HV-2603-0203",
   "folder": "tickets/HV-2603-0203_possible-token-theft-escalation",
-  "title": "Escalation: possible token theft on `amoreau41@learn.harborview.example`",
+  "title": "Escalation: possible token theft on a learner account",
   "menu": "game/menus/HV-2603-0203.json",
   "debrief": "game/debriefs/HV-2603-0203.html"
  },
@@ -58,14 +58,14 @@
  {
   "ticket": "HV-2603-0239",
   "folder": "tickets/HV-2603-0239_finger-exe-edr-alert",
-  "title": "EDR alert: finger.exe network connection on HVI-LAB-114",
+  "title": "Security alert: finger.exe made a network connection on HVI-LAB-114",
   "menu": "game/menus/HV-2603-0239.json",
   "debrief": "game/debriefs/HV-2603-0239.html"
  },
  {
   "ticket": "HV-2603-0251",
   "folder": "tickets/HV-2603-0251_silent-msi-install-detections",
-  "title": "Two hosts flagged: msiexec silently installing an MSI",
+  "title": "Two PCs flagged for silently installing software",
   "menu": "game/menus/HV-2603-0251.json",
   "debrief": "game/debriefs/HV-2603-0251.html"
  },
@@ -79,14 +79,14 @@
  {
   "ticket": "HV-2603-0281",
   "folder": "tickets/HV-2603-0281_rapid-exploitation-alert-on-grants-portal",
-  "title": "WAF burst alert on the grants portal - \"probably just a scanner\"?",
+  "title": "WAF burst alert on the grants portal: \"probably just a scanner\"?",
   "menu": "game/menus/HV-2603-0281.json",
   "debrief": "game/debriefs/HV-2603-0281.html"
  },
  {
   "ticket": "HV-2603-0287",
   "folder": "tickets/HV-2603-0287_mass-download-alerts-two-accounts",
-  "title": "\"Mass download by a single user\" on two staff accounts this week",
+  "title": "\"Mass download by a single user\" alerts on two staff accounts",
   "menu": "game/menus/HV-2603-0287.json",
   "debrief": "game/debriefs/HV-2603-0287.html"
  },
@@ -100,7 +100,7 @@
  {
   "ticket": "HV-2603-0306",
   "folder": "tickets/HV-2603-0306_defender-for-cloud-php-alert-on-news-site",
-  "title": "Defender for Cloud alert on the public news site: PHP execution from an upload folder",
+  "title": "Defender for Cloud alert on the public news site: PHP run from an upload folder",
   "menu": "game/menus/HV-2603-0306.json",
   "debrief": "game/debriefs/HV-2603-0306.html"
  }

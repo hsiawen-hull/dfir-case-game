@@ -1,7 +1,7 @@
 ticket,queried_at,domain,malicious,suspicious,harmless,undetected,categories,creation_date,registrar,note
 HV-2603-0147,2026-03-12T19:37:41Z,mail.sendwave-transfer.net,0,0,65,29,,,,
 HV-2603-0147,2026-03-12T19:37:41Z,sendwave-transfer.net,0,0,66,28,file sharing; online storage,2011-08-19,MarkMonitor Inc.,
-HV-2603-0147,2026-03-12T19:37:41Z,studyharbor-guides.org,0,0,64,30,education; personal sites and blogs,2026-01-20,Porkbun LLC,
+HV-2603-0147,2026-03-12T19:37:41Z,studyharbor-guides.org,0,0,64,30,education; personal sites and blogs,2026-02-14,Porkbun LLC,
 HV-2603-0224,2026-03-10T22:42:56Z,ventorix-labs.net,0,0,58,36,information technology; business,2014-02-03,Gandi SAS,
 HV-2603-0239,2026-03-10T22:27:16Z,cdn.lumenrelay-cdn.com,0,0,64,30,,,,
 HV-2603-0239,2026-03-10T22:27:16Z,cobaltmesa-update.com,3,1,60,30,newly registered websites,2026-03-04,"NameSilo, LLC",
@@ -9,3 +9,4 @@ HV-2603-0239,2026-03-10T22:27:16Z,finger.lumenrelay-cdn.com,0,0,62,32,,,,
 HV-2603-0239,2026-03-10T22:27:16Z,lumenrelay-cdn.com,1,0,60,33,uncategorized,2026-03-02,"NameCheap, Inc.",
 HV-2603-0239,2026-03-10T22:27:16Z,quickfix-helpdesk.net,0,0,60,34,computers and internet; information technology,2019-06-11,"GoDaddy.com, LLC",
 HV-2603-0239,2026-03-10T22:27:16Z,stagehollow.net,2,0,58,34,newly registered websites; uncategorized,2026-02-27,Porkbun LLC,
+HV-2603-0281,2026-03-14T02:43:58Z,ventorix-labs.net,0,0,61,33,information technology; business,2014-02-03,Gandi SAS,

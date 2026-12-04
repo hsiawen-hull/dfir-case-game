@@ -6,38 +6,43 @@
   {
    "id": "defender-incident",
    "name": "Defender XDR incident / alert export",
+   "plain": "The security alert that opened the ticket.",
    "files": [
     "logs/defender-incident.json"
    ],
-   "here": "The Defender XDR incident as exported: title, severity, first and last activity, and four entities (an account, a cloud app, two IPs)."
+   "here": "The Defender XDR incident as exported: title, severity, first and last activity, and the four things it names (an account, a cloud app and two addresses)."
   },
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "389 interactive sign-ins for all 14 staff accounts, 03-02 to 03-15. Read ResultType, ResultDescription, AppDisplayName, UserAgent and AuthenticationDetails together."
+   "here": "389 sign-in attempts where a password was entered, for all 14 staff accounts, 03-02 to 03-15. Read ResultType (0 is success; any other number is a reason, explained in ResultDescription), AppDisplayName (the app the sign-in was for), UserAgent (the browser or tool that sent it) and AuthenticationDetails (each sign-in step and whether it passed) together."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
+   "plain": "Apps quietly keeping someone signed in after they've signed in once.",
    "files": [
     "logs/entra-signins-noninteractive.csv"
    ],
-   "here": "502 non-interactive sign-ins (token use) for the same staff and window."
+   "here": "502 background sign-ins (an app using or renewing a token, the pass Microsoft hands out after a successful sign-in) for the same staff and dates."
   },
   {
    "id": "entra-audit",
    "name": "Entra ID audit logs",
+   "plain": "A record of changes to accounts, groups, roles and apps.",
    "files": [
     "logs/entra-audit.jsonl"
    ],
-   "here": "7 directory audit events for all staff in the window. Read OperationName and InitiatedBy."
+   "here": "6 directory changes for all staff in these two weeks. Read OperationName (what changed) and InitiatedBy (who changed it)."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -46,19 +51,19 @@
     "../../enrichment/shodan-host.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-13 10:19 UTC: 62 addresses and 6 user agents. Filter on ticket = HV-2603-0196; ip-intel.csv gives the type (vpn, tor, hosting, residential)."
+   "here": "The first-line analyst's lookups at 10:19 UTC on 03-13: 62 addresses and 6 user agents. Keep only the rows where ticket is HV-2603-0196. ip-intel.csv gives each address's type (vpn, tor, hosting, residential)."
   }
  ],
  "not_collected": [
   {
    "id": "graph-activity",
    "name": "Microsoft Graph activity logs",
-   "why": "Microsoft Graph activity logs aren't enabled in this tenant, so API calls made with any token can't be listed."
+   "why": "Microsoft Graph activity logs (a record of each request to Microsoft 365's data interface) aren't turned on here, so you can't list what any token was used for."
   },
   {
    "id": "entra-signins-serviceprincipal",
    "name": "Entra ID sign-in logs (service principals)",
-   "why": "Service-principal sign-ins weren't exported with the incident."
+   "why": "Sign-ins by apps acting under their own identity (service principals) weren't exported with the incident."
   }
  ]
 }

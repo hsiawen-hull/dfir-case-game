@@ -6,62 +6,70 @@
   {
    "id": "unified-audit",
    "name": "Microsoft Purview unified audit log",
+   "plain": "What people did in email, SharePoint, OneDrive and Teams after signing in.",
    "files": [
     "logs/unified-audit.jsonl"
    ],
-   "here": "13 mailbox and OneDrive audit records for four learner accounts, 03-04 to 03-12. Filter on UserId; read Operation, ClientIP, ObjectId and any Parameters."
+   "here": "13 mailbox and OneDrive activity records for four learner accounts, 03-04 to 03-12. Filter on UserId (the account). Read Operation (what was done), ClientIP (the address it came from), ObjectId (what it was done to) and any Parameters (the settings, for example of an inbox rule)."
   },
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "82 interactive sign-ins for the same four accounts, 03-02 to 03-15. Filter on UserPrincipalName; read ResultType, IPAddress and SessionId together."
+   "here": "82 sign-ins where someone signed in, for the same four accounts, 03-02 to 03-15. Filter on UserPrincipalName (the account). Read ResultType (0 is success; any other number is a reason, explained in ResultDescription), IPAddress and SessionId (an ID that stays the same for one signed-in session) together."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
+   "plain": "Apps quietly keeping someone signed in after they've signed in once.",
    "files": [
     "logs/entra-signins-noninteractive.csv"
    ],
-   "here": "97 token refreshes and app-to-app sign-ins for the same accounts and window."
+   "here": "97 background sign-ins for the same accounts and dates: an app quietly renewing access within a session it already has, with nobody typing anything. Same columns."
   },
   {
    "id": "idp-federated",
    "name": "Federated IdP authentication log (third-party identity provider)",
+   "plain": "The sign-in log of the separate login service that checks passwords before Microsoft sees anything (here: GateKeep).",
    "files": [
     "logs/gatekeep-auth.csv"
    ],
-   "here": "84 GateKeep (identity provider) events for the four accounts: logins, OTP sends, password changes, remembered browsers. Times are server local time (America/Los_Angeles); convert before comparing."
+   "here": "84 GateKeep events for the four accounts: logins, one-time codes sent, password changes and remembered browsers. GateKeep is the identity provider (the login service learners pass through before Microsoft 365). Times are local Pacific time (America/Los_Angeles), not UTC: convert them before you compare."
   },
   {
    "id": "mfa-sms-gateway",
    "name": "SMS / voice MFA delivery log",
+   "plain": "The list of sign-in codes sent by text message.",
    "files": [
     "logs/sms-gateway.csv"
    ],
-   "here": "14 SMS one-time-code deliveries from the provider, in UTC. To is the destination number; codes are masked."
+   "here": "14 one-time codes sent by text message by the provider, times in UTC. To is the phone number the code went to; the codes themselves are masked."
   },
   {
    "id": "entra-audit",
    "name": "Entra ID audit logs",
+   "plain": "A record of changes to accounts, groups, roles and apps.",
    "files": [
     "logs/entra-audit.jsonl"
    ],
-   "here": "2 directory audit events on 03-12 for the account in scope. Read InitiatedBy."
+   "here": "2 directory changes on 03-12 for the account in this ticket. InitiatedBy shows who or what made each change."
   },
   {
    "id": "directory-roster",
    "name": "Directory / HR account export",
+   "plain": "A list of accounts and their settings.",
    "files": [
     "logs/account-roster.csv"
    ],
-   "here": "Directory snapshot of the four accounts: enabled state, last sign-in, password age, registered phone, recovery email and strong methods."
+   "here": "A snapshot of the four accounts: whether each is enabled, last sign-in, when the password was last set, registered phone, recovery email, and stronger sign-in methods (such as an authenticator app or a security key)."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -69,19 +77,19 @@
     "../../enrichment/virustotal-ip.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-12 21:34 UTC: 2 external addresses and 5 user agents. Filter on ticket = HV-2603-0162."
+   "here": "The first-line analyst's lookups at 21:34 UTC on 03-12: 2 outside addresses and 5 user agents (the browser or tool that made a request). Keep only the rows where ticket is HV-2603-0162."
   }
  ],
  "not_collected": [
   {
    "id": "email-events",
    "name": "Defender for Office 365 email events",
-   "why": "No message has been found yet that led to the sign-in: the learner hasn't been reached and the mailbox wasn't searched before it was disabled."
+   "why": "Nobody has found an email yet that led to this sign-in. The learner hasn't been reached, and the mailbox wasn't searched before it was disabled."
   },
   {
    "id": "url-clicks",
    "name": "Safe Links click events",
-   "why": "Learner mailboxes aren't licensed for Safe Links, so there are no click records to pull."
+   "why": "Learner mailboxes aren't licensed for Safe Links (Microsoft's link checking in email), so there are no click records to pull."
   }
  ]
 }

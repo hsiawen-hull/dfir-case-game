@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0224 &nbsp;·&nbsp; HV-2603-0224_vpn-portal-login-failures</div>
+<div class="num">HV-2603-0224</div>
 <h1>Repeated VPN-portal login failures from a satellite-ISP address. Block it?</h1>
 <div class="badges"><span class="p2">Priority 2 - High</span><span class="st">State: Assigned</span></div>
 <dl>
@@ -31,19 +31,21 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <dt>Opened</dt><dd>2026-03-10 21:58 UTC</dd>
 <dt>Reported by</dt><dd>Firewall team (Chat)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>HV-2603-0224</code></dd>
+<dt>Involved</dt><dd>vpn.harborview.example (VPN-PORTAL-01)</dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> firewall team, 2026-03-10 21:58 UTC. "Hundreds of connection attempts and failed VPN logins from <code>198.18.127.71</code> (satellite ISP) against the VPN portal, and <strong>one successful tunnel</strong>. We'd like to block it and the whole provider. OK?"</p>
-<h2>Data provided</h2>
-<ul><li><a href="logs/fortigate-vpn-portal.log"><code>logs/fortigate-vpn-portal.log</code></a>: firewall traffic and VPN events for the VPN portal, 03-02 → 03-15</li><li><code>artifacts/</code>: documents the change-management team found when asked</li></ul>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-10 22:42 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0224</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 9 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 9 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 9 rows</li><li><a href="../../enrichment/virustotal-domain.csv"><code>../../enrichment/virustotal-domain.csv</code></a>: VirusTotal (domain), 1 row</li><li><a href="../../enrichment/whois-domains.csv"><code>../../enrichment/whois-domains.csv</code></a>: WHOIS, 1 row</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Is this an attack? What decides it?</li><li>Was everything inside what was authorized? Check the account, the scope and the time.</li><li>Should the address, or the provider, be blocked? Why or why not?</li><li>What is the background traffic, and does it matter here?</li></ol>
+<h2>What happened</h2>
+<p>On 2026-03-10 at 21:58 UTC (Coordinated Universal Time), the firewall team messaged us about the VPN portal. That's the website staff use to connect to Harborview's network from outside, through a VPN (a private, encrypted link).</p>
+<p>They saw hundreds of connection attempts and failed VPN logins from <code>198.18.127.71</code>. The address belongs to a satellite internet provider (ISP). They also saw <strong>one successful tunnel</strong>, which means one VPN connection was set up and used. They want to block the address and the whole provider, and asked if that's OK.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Is this an attack? What decides it?</li><li>Did everything stay inside what was approved? Check the account used, the scope (which system and which ports) and the time.</li><li>Should the address, or the whole provider, be blocked? Why or why not?</li><li>What is the rest of the traffic in the log, and does it matter here?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>The firewall log for the VPN portal</strong>: <a href="logs/fortigate-vpn-portal.log"><code>logs/fortigate-vpn-portal.log</code></a>, one line per event, 03-02 → 03-15, from the FortiGate firewall, times in UTC. Each line is a list of <code>name=value</code> pairs, and there are two kinds: - <code>type="traffic"</code>: a connection attempt. <code>srcip</code> is where it came from. <code>dstport</code> is the port it asked for (a numbered entry point on the server; 443 is normal secure web traffic). <code>action</code> says whether the firewall let it through (<code>accept</code>) or blocked it (<code>deny</code>), and <code>policyid</code> is the firewall rule that decided. - <code>type="event"</code>: a VPN login event. <code>action</code> is what happened (<code>ssl-login-fail</code>, <code>ssl-login-success</code> or <code>tunnel-down</code>) and <code>user</code> is the account name that was tried.</li><li><strong>Documents from change management</strong>: <code>artifacts/</code>, what the change-management team (who keep the records of approved work) found when we asked.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 22:42 UTC on 2026-03-10. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0224</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Websites and domains: age, owner, history: <a href="../../enrichment/whois-domains.csv"><code>whois-domains.csv</code></a>, <a href="../../enrichment/virustotal-domain.csv"><code>virustotal-domain.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-10 22:42 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-10 22:42 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

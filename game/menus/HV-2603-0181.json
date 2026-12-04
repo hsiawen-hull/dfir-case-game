@@ -6,41 +6,46 @@
   {
    "id": "team-notes",
    "name": "Notes from the people involved",
+   "plain": "Notes from the people involved: app owners, IT, the reporter.",
    "files": [
     "logs/notes-from-web-team.md"
    ],
-   "here": "What the web team told us: how attachments are stored, the team lead's home address, the weekly scan, when the firewall team cut internet access, and what they found."
+   "here": "What the web team told us on the phone: how the app stores attachments, the team lead's home address, the weekly security scan, when the firewall team cut internet access, and what they found."
   },
   {
    "id": "iis-logs",
    "name": "IIS web server logs (W3C)",
+   "plain": "Requests to a Windows web server.",
    "files": [
     "logs/frapp-01/iis/u_ex260310.log",
     "logs/frapp-01/iis/u_ex260311.log",
     "logs/frapp-01/iis/u_ex260312.log",
     "logs/frapp-01/iis/u_ex210501.log"
    ],
-   "here": "FRAPP-01 IIS logs for 03-10, 03-11 and 03-12 (about 2,500 requests, UTC), plus one 2021 file the team found in the same folder. Read each file's #Fields line; filter on c-ip and cs-uri-stem under /FacReq/Attachments/."
+   "here": "The web server (IIS) logs from FRAPP-01 for 03-10, 03-11 and 03-12: about 2,300 requests, one per line, in UTC. Plus one 2021 file the team found in the same folder. Read the #Fields line at the top of each file to see its columns. Filter on c-ip (the visitor's address) and cs-uri-stem (the page asked for)."
   },
   {
    "id": "sysmon",
    "name": "Sysmon (System Monitor) events",
+   "plain": "A detailed Windows activity log (Sysmon): programs started, connections, files created.",
    "files": [
     "logs/frapp-01/sysmon.jsonl"
    ],
-   "here": "419 Sysmon events from FRAPP-01, 03-10 to 03-12: process creation (1), network connection (3) and file creation (11). Filter on ParentImage w3wp.exe and on User."
+   "here": "419 Sysmon events from FRAPP-01, 03-10 to 03-12. Sysmon records what happens on the machine: EventID 1 is a program starting, 3 a network connection, 11 a file being created. Image is the program, ParentImage the program that started it, and User the account it ran as."
   },
   {
    "id": "app-auth-log",
    "name": "Application authentication log",
+   "plain": "The application's own sign-in log.",
    "files": [
     "logs/web-04/app-auth.jsonl"
    ],
-   "here": "430 sign-in events from the intranet site web-04, 03-10 to 03-13. Filter on source_ip and result."
+   "here": "430 sign-in attempts on the intranet site web-04, 03-10 to 03-13. Filter on source_ip (where the attempt came from) and result."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -48,19 +53,19 @@
     "../../enrichment/virustotal-ip.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-12 20:46 UTC: 3 external addresses and 4 user agents. Filter on ticket = HV-2603-0181."
+   "here": "The first-line analyst's lookups at 20:46 UTC on 03-12: 3 outside addresses and 4 user agents (the browser or tool that made a request). In each file keep only the rows where ticket is HV-2603-0181."
   }
  ],
  "not_collected": [
   {
    "id": "firewall-traffic",
    "name": "Firewall traffic log",
-   "why": "The firewall team cut the server's internet access but hasn't exported session logs yet, so there's nothing to confirm what passed before or after 20:41."
+   "why": "The firewall team cut the server's internet access but hasn't exported its connection logs yet. So nothing shows what passed through the firewall before or after 20:41."
   },
   {
    "id": "mde-process",
    "name": "Defender for Endpoint: process events",
-   "why": "FRAPP-01 isn't onboarded to Defender for Endpoint; Sysmon is the only process telemetry."
+   "why": "FRAPP-01 isn't set up in Defender for Endpoint (Microsoft's endpoint security tool). Sysmon is the only record of what ran on it."
   }
  ]
 }

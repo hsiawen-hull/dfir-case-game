@@ -6,23 +6,26 @@
   {
    "id": "firewall-vpn",
    "name": "Firewall VPN / portal log",
+   "plain": "Logins to the remote-access VPN.",
    "files": [
     "logs/fortigate-vpn-portal.log"
    ],
-   "here": "1,283 FortiGate events for the VPN portal (198.18.253.40), 03-02 to 03-15, UTC: traffic accept/deny lines plus VPN login, failure and tunnel events. Filter on srcip, type, action, dstport and user."
+   "here": "1,283 FortiGate firewall events for the VPN portal (198.18.253.40), 03-02 to 03-15, in UTC. type=traffic lines are connection attempts that were let through (accept) or blocked (deny); type=event lines are VPN logins, failures and tunnels. Filter on srcip (where it came from), type, action, dstport (the port asked for) and user."
   },
   {
    "id": "artifacts",
    "name": "Original artefacts (emails, documents, letters)",
+   "plain": "The original emails, documents or letters, as received.",
    "files": [
     "artifacts/authorization-letter-ventorix.md",
     "artifacts/email-from-tester.txt"
    ],
-   "here": "Two documents change management found when asked: a test authorization letter and an email from the tester sent on 03-10."
+   "here": "Two documents change management found when we asked: a letter approving a test, and an email from the tester sent on 03-10."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -31,19 +34,19 @@
     "../../enrichment/virustotal-domain.csv",
     "../../enrichment/whois-domains.csv"
    ],
-   "here": "Tier 1's lookups at 03-10 22:42 UTC: 9 addresses and the tester's domain. Filter on ticket = HV-2603-0224."
+   "here": "The first-line analyst's lookups at 22:42 UTC on 03-10: 9 addresses and the tester's website name (domain). In each file keep only the rows where ticket is HV-2603-0224."
   }
  ],
  "not_collected": [
   {
    "id": "directory-roster",
    "name": "Directory / HR account export",
-   "why": "Nobody exported the VPN's local account list, so you can't yet say which of the tried usernames exist."
+   "why": "Nobody exported the VPN's list of its own accounts, so you can't yet say which of the tried usernames really exist."
   },
   {
    "id": "firewall-traffic",
    "name": "Firewall traffic log",
-   "why": "Only the VPN portal's policy was exported; traffic to other perimeter hosts on 03-10 would need a separate pull."
+   "why": "Only the VPN portal's firewall rule was exported. Traffic to other Harborview systems on 03-10 would need a separate export."
   }
  ]
 }

@@ -1,19 +1,19 @@
 {
  "ticket": "HV-2603-0224",
  "folder": "tickets/HV-2603-0224_vpn-portal-login-failures",
- "verdict": "Not an attack: an authorized external test by Ventorix, with one finding against the tester (started 19 minutes early and touched ports outside scope).",
- "summary": "The letter authorizes the VPN portal on 443/10443, the hvi-pentest account and 18:00-22:00 UTC on 03-10; the tester emailed the source address at 17:38. All 263 events from 198.18.127.71 run 17:41:03 to 21:53:04. The only successful tunnel is hvi-pentest, 20:12:44 to 20:31:05; the failures are hvi-pentest and guesses at generic names. Ports 22, 4433 and 8443 were probed too. The address is a satellite ISP's shared CGNAT pool, so blocking the provider would cut off real users.",
+ "verdict": "Not an attack: the address, account and target match Ventorix's approved security test. Two problems to raise with them: they started 19 minutes early and tried ports the approval didn't cover. The address is shared, so ask Ventorix to confirm the activity against their own records.",
+ "summary": "The letter approves testing the VPN portal on ports 443 and 10443, with the hvi-pentest account, from 18:00 to 22:00 UTC on 03-10. The tester emailed their address at 17:38. All 263 events from 198.18.127.71 run from 17:41:03 to 21:53:04. The only successful tunnel is hvi-pentest, 20:12:44 to 20:31:05. The failed logins are hvi-pentest plus guesses at common account names. Ports 22, 4433 and 8443 were tried too. The address is shared by many customers of a satellite provider (through CGNAT, carrier-grade NAT), so blocking the provider would cut off real people.",
  "timeline": [
   {
    "t": "2026-03-02T00:03:37Z",
-   "what": "Background: an internet scanner denied on port 22 by policy 0, as happens all fortnight.",
+   "what": "Background: an internet scanner is blocked on port 22 by rule 0 (the catch-all block rule). This goes on all fortnight.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "context"
   },
   {
    "t": "2026-03-10T17:38:00Z",
-   "what": "Tester emails today's source address, 198.18.127.71 (the email gives minutes only).",
+   "what": "The tester emails today's address, 198.18.127.71 (the email gives the minute only).",
    "source": "artifacts",
    "file": "artifacts/email-from-tester.txt",
    "lane": "org",
@@ -21,28 +21,28 @@
   },
   {
    "t": "2026-03-10T17:41:03Z",
-   "what": "First connection from 198.18.127.71 to the portal on 443.",
+   "what": "First connection from 198.18.127.71 to the portal, on port 443.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T17:41:10Z",
-   "what": "Port 22 probed (accepted by policy 4): outside the letter's 443/10443.",
+   "what": "Port 22 is tried and let through by rule 4. The letter only covers 443 and 10443.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T17:48:10Z",
-   "what": "First VPN login failure (user hvi-pentest).",
+   "what": "First failed VPN login (user hvi-pentest).",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T18:00:00Z",
-   "what": "Authorized window opens (letter).",
+   "what": "The approved testing time starts (letter).",
    "source": "artifacts",
    "file": "artifacts/authorization-letter-ventorix.md",
    "lane": "org",
@@ -57,28 +57,28 @@
   },
   {
    "t": "2026-03-10T20:31:05Z",
-   "what": "Tunnel down for hvi-pentest.",
+   "what": "The hvi-pentest tunnel closes.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T21:51:41Z",
-   "what": "Last of 77 login failures (admin, vpnuser, test.account, hvi-pentest).",
+   "what": "The last of 77 failed logins (admin, vpnuser, test.account and hvi-pentest).",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T21:53:04Z",
-   "what": "Last packet from the tester (port 22, denied).",
+   "what": "The last connection from the tester (port 22, blocked).",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T22:00:00Z",
-   "what": "Authorized window closes (letter).",
+   "what": "The approved testing time ends (letter).",
    "source": "artifacts",
    "file": "artifacts/authorization-letter-ventorix.md",
    "lane": "org",
@@ -87,101 +87,101 @@
  ],
  "evidence": [
   {
-   "claim": "The letter covers vpn.harborview.example on 443 and 10443, test account hvi-pentest, 03-10 18:00-22:00 UTC; the tester's email names 198.18.127.71.",
+   "claim": "The letter covers vpn.harborview.example on ports 443 and 10443, the test account hvi-pentest, and 18:00-22:00 UTC on 03-10. The tester's email names 198.18.127.71.",
    "source": "artifacts",
    "file": "artifacts/authorization-letter-ventorix.md",
-   "how": "Read scope, window, account and source sections.",
-   "proves": "What 'authorized' means, so the activity can be checked against it."
+   "how": "Read the scope, window, test account and source address parts of the letter, then the email.",
+   "proves": "What was actually approved, so you can check the activity against it."
   },
   {
-   "claim": "Activity from 198.18.127.71 runs 17:41:03 to 21:53:04.",
+   "claim": "Activity from 198.18.127.71 runs from 17:41:03 to 21:53:04.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
-   "how": "Filter srcip = 198.18.127.71; first and last line.",
-   "proves": "The test began 19 minutes before the window (ended inside it)."
+   "how": "Filter srcip to 198.18.127.71; read the first and last lines.",
+   "proves": "The test started 19 minutes before the approved time (and ended inside it)."
   },
   {
-   "claim": "Ports 22, 4433 and 8443 were contacted, and several of those connections were accepted by policy 4.",
+   "claim": "Ports 22, 4433 and 8443 were tried, and some of those connections were let through by rule 4.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
    "how": "Same filter; group by dstport and action.",
-   "proves": "Out-of-scope probing by the tester, and ports our own policy shouldn't be accepting."
+   "proves": "The tester went outside the approved ports, and our own firewall rule lets through ports it shouldn't."
   },
   {
-   "claim": "The only ssl-login-success from the address is hvi-pentest at 20:12:44; failures are for admin (23), vpnuser (21), test.account (15) and hvi-pentest (18).",
+   "claim": "The only ssl-login-success from the address is hvi-pentest at 20:12:44. The failures are admin (23), vpnuser (21), test.account (15) and hvi-pentest (18).",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
-   "how": "type=event; group by action and user.",
-   "proves": "One tunnel, on the authorized account, as the letter allows."
+   "how": "Keep type=event; group by action and user.",
+   "proves": "One tunnel, on the approved test account, as the letter allows."
   },
   {
-   "claim": "198.18.127.71 belongs to a satellite ISP's CGNAT pool; its abuse reports come from other subscribers sharing it.",
+   "claim": "198.18.127.71 is in a satellite provider's CGNAT pool: one public address shared by many customers at once. Its few abuse reports can't be pinned on any one of them.",
    "source": "tier1-enrichment",
    "file": "../../enrichment/ip-intel.csv",
-   "how": "Look up the address in ip-intel and abuseipdb-check.",
-   "proves": "Blocking the ASN or the range would hit unrelated users, including staff."
+   "how": "Look up the address in ip-intel.csv and abuseipdb-check.csv.",
+   "proves": "Blocking the provider or its address range would hit unrelated people, including staff."
   },
   {
-   "claim": "All other sources are policy-0 denies on 443/22/3389/8443/10443 plus ordinary staff VPN logins.",
+   "claim": "Everything else is blocked by rule 0 on ports 443, 22, 3389, 8443 and 10443, plus normal staff VPN logins.",
    "source": "firewall-vpn",
    "file": "logs/fortigate-vpn-portal.log",
-   "how": "Exclude the tester's address; group by policyid, dstport and action.",
-   "proves": "Background internet noise, unrelated to the test."
+   "how": "Leave out the tester's address; group by policyid, dstport and action.",
+   "proves": "Ordinary internet background, unrelated to the test."
   }
  ],
  "reasoning": [
   {
-   "question": "Is there an authorization on file?",
+   "question": "Is there an approval on file?",
    "looked_at": "artifacts",
-   "found": "A signed letter (VPN portal, 443/10443, hvi-pentest, 03-10 18:00-22:00 UTC) and an email naming 198.18.127.71 at 17:38.",
-   "so": "Probably an authorized test. Check it against account, scope and time."
+   "found": "A letter approved by the CIO (VPN portal, ports 443 and 10443, hvi-pentest, 03-10 18:00-22:00 UTC) and an email naming 198.18.127.71, sent at 17:38.",
+   "so": "Probably an approved test. Check it against the account, the scope and the time."
   },
   {
-   "question": "Did it stay inside the window?",
+   "question": "Did it stay inside the approved time?",
    "looked_at": "firewall-vpn",
-   "found": "First packet 17:41:03, first login attempt 17:48:10; last packet 21:53:04.",
-   "so": "Started 19 minutes early: a rules-of-engagement slip to raise with the vendor."
+   "found": "First connection at 17:41:03, first login attempt at 17:48:10, last connection at 21:53:04.",
+   "so": "It started 19 minutes early: a break of the agreed rules to raise with the vendor. Did it stay inside the scope?"
   },
   {
    "question": "Did it stay inside the scope?",
    "looked_at": "firewall-vpn",
-   "found": "Ports 22, 4433 and 8443 were probed, some accepted.",
-   "so": "Out of scope for the tester, and a finding for our own firewall policy. What got in?"
+   "found": "Ports 22, 4433 and 8443 were tried, and some were let through.",
+   "so": "Outside the approval for the tester, and a fix for our own firewall rule. What got in?"
   },
   {
    "question": "What succeeded?",
    "looked_at": "firewall-vpn",
-   "found": "One tunnel for hvi-pentest, 20:12:44 to 20:31:05; every other username failed.",
-   "so": "Within the letter: one tunnel on the test account. Now the block request."
+   "found": "One tunnel for hvi-pentest, from 20:12:44 to 20:31:05. Every other username failed.",
+   "so": "Inside the letter: one tunnel on the test account. Now the block request."
   },
   {
    "question": "Should the address or the provider be blocked?",
    "looked_at": "tier1-enrichment",
-   "found": "A satellite CGNAT pool shared by many subscribers.",
-   "so": "Don't block the provider; at most block the /32 after the window."
+   "found": "The address is in a satellite provider's CGNAT pool, shared by many customers.",
+   "so": "Don't block the provider. At most, block this one address after the testing time ends. Last: what's the rest of the traffic?"
   },
   {
    "question": "What's the rest of the traffic?",
    "looked_at": "firewall-vpn",
-   "found": "Policy-0 denies from scanners on common ports every day, plus normal staff logins.",
+   "found": "Scanners blocked by rule 0 on common ports every day, plus normal staff logins.",
    "so": "Ordinary background, unrelated to this ticket."
   }
  ],
  "decoy": {
-  "what": "Hundreds of failed logins and probes from a satellite-ISP address, with one successful tunnel.",
-  "why_misleading": "Volume, a reputation hit and a success look like a brute force that worked.",
-  "how_ruled_out": "The letter and email match the address, account and target; the success is the authorized test account."
+  "what": "Hundreds of failed logins and connection attempts from a satellite-provider address, with one successful tunnel.",
+  "why_misleading": "The volume, the address's abuse reports and one success together look like password guessing that worked.",
+  "how_ruled_out": "The letter and email match the address, the account and the target. The success is the approved test account."
  },
  "traps": [
-  "Authorized activity still has to be checked against its window and scope: it started 19 minutes early and touched 22, 4433 and 8443.",
-  "A satellite ISP uses carrier-grade NAT: the address and its reputation are shared by many customers.",
-  "The internet background (policy-0 denies) is constant and unrelated."
+  "Approved activity still has to be checked against its time and scope: it started 19 minutes early and tried ports 22, 4433 and 8443.",
+  "A satellite provider uses carrier-grade NAT: many customers share the address and its reputation.",
+  "The internet background (rule 0 blocks) never stops and has nothing to do with this."
  ],
- "lesson": "Check authorization records before calling an attack, then check the authorized activity against its own window and scope.",
+ "lesson": "Check for an approval before calling something an attack. Then check the approved activity against its own time and scope.",
  "next_steps": [
-  "Tell the firewall team not to block the provider; a /32 block after 22:00 is the most that's justified.",
-  "Raise the early start and the out-of-scope ports with Ventorix.",
-  "Review why policy 4 accepts 22, 4433 and 8443 on the VPN portal.",
-  "Confirm hvi-pentest is disabled after the engagement."
+  "Tell the firewall team not to block the provider. Blocking this one address after 22:00 is the most that's justified.",
+  "Raise the early start and the extra ports with Ventorix.",
+  "Review why rule 4 lets ports 22, 4433 and 8443 through to the VPN portal.",
+  "Make sure the hvi-pentest account is disabled once the test is over."
  ]
 }

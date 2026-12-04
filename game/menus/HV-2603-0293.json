@@ -6,84 +6,92 @@
   {
    "id": "risk-report",
    "name": "Scheduled hunt or risk report",
+   "plain": "Someone else's report that flagged accounts.",
    "files": [
     "logs/weekly-credential-changes.csv"
    ],
-   "here": "The weekly review's two rule hits: app name, key display name, who made the change and what API permissions the app holds. It is the claim to test, not the answer."
+   "here": "The weekly review's two flagged changes: the app, the new secret's name, who made the change and what the app is allowed to do. It's the claim to test, not the answer."
   },
   {
    "id": "entra-audit",
    "name": "Entra ID audit logs",
+   "plain": "A record of changes to accounts, groups, roles and apps.",
    "files": [
     "logs/entra-auditlogs.jsonl"
    ],
-   "here": "Directory changes 03-02..03-13 in Graph directoryAudits shape. Filter activityDisplayName on 'Certificates and secrets'; read initiatedBy (user vs app) and the KeyDescription old/new values."
+   "here": "Changes to users, groups and apps in the directory, 03-02 to 03-13. Filter activityDisplayName on 'Certificates and secrets'. Then read initiatedBy (a person or an app) and the KeyDescription old and new values, which list the app's secrets before and after the change."
   },
   {
    "id": "team-notes",
    "name": "Notes from the people involved",
+   "plain": "Notes from the people involved: app owners, IT, the reporter.",
    "files": [
     "logs/change-calendar.md",
     "logs/notes-from-identity-team.md"
    ],
-   "here": "The identity team's change calendar (Pacific time) and their notes on each app, the admin account and when Graph logging was switched on."
+   "here": "The identity team's calendar of approved changes (in Pacific time) and their notes on each app, on the admin account, and on when the Graph activity log was switched on."
   },
   {
    "id": "entra-signins-serviceprincipal",
    "name": "Entra ID sign-in logs (service principals)",
+   "plain": "Apps signing in as themselves, with their own password (a client secret) or certificate.",
    "files": [
     "logs/AADServicePrincipalSignInLogs.jsonl"
    ],
-   "here": "Daemon-app sign-ins for HR-Sync, the archiver, the room display service and the rotation automation. ServicePrincipalCredentialKeyId says which secret each sign-in used."
+   "here": "Sign-ins made by apps on their own: HR-Sync, the mailbox archiver, the room display service and the rotation automation. ServicePrincipalCredentialKeyId (the key ID) says which secret each sign-in used; IPAddress says where it came from."
   },
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "Interactive sign-ins for the identity team and a sample of staff, with AuthenticationDetails and MfaDetail. Filter by UserPrincipalName and ResultType."
+   "here": "Sign-ins by people (the identity team and a sample of staff). AuthenticationDetails and MfaDetail show each step, such as the password and the phone approval. Filter by UserPrincipalName and ResultType (0 means the sign-in worked)."
   },
   {
    "id": "directory-roster",
    "name": "Directory / HR account export",
+   "plain": "A list of accounts and their settings.",
    "files": [
     "logs/directory-users.csv"
    ],
-   "here": "Directory export: object IDs, job titles, departments and directory roles. Use it to turn IDs in Graph request URIs into people."
+   "here": "The staff directory: one row per account, with its object ID, job title, department and admin roles."
   },
   {
    "id": "graph-activity",
    "name": "Microsoft Graph activity logs",
+   "plain": "Requests apps make to Microsoft's data (Microsoft Graph): reading mail, listing users, opening files.",
    "files": [
     "logs/MicrosoftGraphActivityLogs.jsonl"
    ],
-   "here": "Microsoft Graph requests as stored in Sentinel. Filter by AppId; RequestUri shows which mailbox or object was read. Check the earliest row before trusting an absence."
+   "here": "Requests apps made to Microsoft Graph, as stored in Sentinel. Filter by AppId; RequestUri shows which mailbox or record was read."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv"
    ],
-   "here": "Tier 1's lookups for every address, domain, URL and file in this ticket. Every CSV in enrichment/ has a ticket column: filter on this ticket."
+   "here": "The first-line analyst's lookups for every address, domain, URL and file in this ticket. Every CSV in enrichment/ has a ticket column: filter on this ticket."
   }
  ],
  "not_collected": [
   {
    "id": "unified-audit",
    "name": "Microsoft Purview unified audit log",
-   "why": "Mailbox access by an application (MailItemsAccessed for app-only access) depends on licence and audit settings; it isn't available in this tenant's current audit configuration, so mailbox-side proof of which messages were read doesn't exist."
+   "why": "A mailbox record of an app reading mail (MailItemsAccessed) depends on the licence and the audit settings. It isn't switched on here, so there's no record from the mailbox side of which messages were read."
   },
   {
    "id": "mde-process",
    "name": "Defender for Endpoint: process events",
-   "why": "No managed device is involved: the sign-in and the app activity came from rented hosting, and Defender for Endpoint only sees devices it is installed on."
+   "why": "No company device is involved. The sign-in and the app's activity came from rented servers, and Defender for Endpoint (the security agent on company computers) only sees devices it's installed on."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
-   "why": "Not exported for this review; the interactive rows carry the MFA story and the app's own activity is in the service principal sign-ins."
+   "why": "Background sign-ins weren't exported for this review. The sign-ins by people show the MFA steps, and the app's own activity is in the app sign-ins."
   }
  ]
 }

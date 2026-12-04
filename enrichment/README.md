@@ -1,31 +1,33 @@
-# SOC enrichment exports
+# Lookups already done
 
-Lookups the Tier 1 analyst ran while triaging each ticket, exported from the enrichment workbench. Every
-file has a `ticket` column (which ticket asked for the lookup) and `queried_at` (when, UTC). Filter on
-your ticket number. Results are as of `queried_at`: a domain's age, an address's report count and a
-file's detections can all change later.
+Before each ticket reached you, a first-line analyst (Tier 1) looked up its addresses, websites, links and
+files in outside services. These files are their results. Every file has a `ticket` column (which ticket the
+lookup was for) and `queried_at` (when it was run, in UTC). Keep only the rows for your ticket.
 
-| File | Source | What it holds |
+Results are as of `queried_at`: a website's age, an address's report count or a file's detections can all
+change later.
+
+| File | Modelled on | What it tells you |
 |---|---|---|
-| `ip-intel.csv` | internal IP register + ASN data | owner, ASN, country, type for **every** address in every ticket |
-| `abuseipdb-check.csv` | AbuseIPDB | community abuse reports: score, count, categories, last report, Tor / allow-list flags |
-| `greynoise-community.csv` | GreyNoise | internet background noise: is the address a known scanner (`noise`) or a common business service (`riot`) |
-| `virustotal-ip.csv` | VirusTotal | engine verdict counts and community reputation for each address |
-| `shodan-host.csv` | Shodan | open ports, hostnames and service banners last seen on the address |
-| `virustotal-domain.csv` | VirusTotal | verdict counts, web categories, creation date, registrar |
-| `whois-domains.csv` | WHOIS | registration dates, age at the time of the lookup, registrar, name servers |
-| `passive-dns.csv` | VirusTotal resolutions | which addresses a name resolved to, and when |
-| `crtsh-certificates.csv` | crt.sh | certificates logged for the name: issuer, validity, names covered |
-| `virustotal-url.csv` | VirusTotal | verdict counts for URLs found in the ticket |
-| `urlscan-results.csv` | urlscan.io | what a scanner saw when it loaded the URL |
-| `virustotal-file.csv` | VirusTotal | hash lookups: detections, first seen, signature, known names; `NotFoundError` = never uploaded |
-| `sandbox-reports.csv` | Hybrid Analysis / ANY.RUN | existing public detonation reports for a hash, where one exists |
-| `useragent-parse.csv` | user-agent parser | browser, version, OS and device for each user agent in the ticket |
+| `ip-intel.csv` | the organisation's own address list | who owns each address, its network number (ASN), country and type, for **every** address in every ticket |
+| `abuseipdb-check.csv` | AbuseIPDB | how often people have reported the address for abuse, and what for |
+| `greynoise-community.csv` | GreyNoise | whether the address is known for scanning the whole internet (`noise` = true) or belongs to a well-known business service (`riot` = true) |
+| `virustotal-ip.csv` | VirusTotal | how many security vendors flag the address |
+| `shodan-host.csv` | Shodan | what a scanning service found on the address when it last checked: open ports (numbered doors that network services listen on), names and software. It may have changed since |
+| `virustotal-domain.csv` | VirusTotal | how many vendors flag the website name, its categories, when it was created |
+| `whois-domains.csv` | WHOIS | when the website name was registered, how old it was at the lookup, who it's registered with |
+| `passive-dns.csv` | VirusTotal | which addresses the website name pointed to, and when (a history of the name's DNS records, the internet's address book) |
+| `crtsh-certificates.csv` | crt.sh | the website's security certificates (what makes the padlock in the browser work): who issued them and when. A new site usually gets its first one within days |
+| `virustotal-url.csv` | VirusTotal | how many vendors flag each link |
+| `urlscan-results.csv` | urlscan.io | what a scanning service saw when it opened the link |
+| `virustotal-file.csv` | VirusTotal | whether a file is known, by its fingerprint (hash): detections, first seen, signature. `NotFoundError` means nobody has uploaded it |
+| `sandbox-reports.csv` | Hybrid Analysis / ANY.RUN | existing reports from services that run files to see what they do (sandboxes) |
+| `useragent-parse.csv` | a user-agent parser | the browser, version, system and device behind each user agent (the browser or tool name sent with a request) |
 
 How to read them:
-- A reputation result describes the address, domain or file, not your incident. Shared infrastructure
-  (CDNs, VPN exits, cloud tenants, mobile and satellite carrier pools) inherits other customers'
-  history; new infrastructure often has none yet.
-- Hash lookups only cover files whose hash appears in the ticket's exports. "Not found" means nobody has
-  uploaded that file, not that it is safe.
-- Nothing was submitted or scanned for these lookups: they are searches of existing results.
+- A reputation result describes the address, website or file, not what happened in your ticket. Shared
+  addresses (content networks, VPN services, cloud providers, mobile and satellite internet) carry other
+  people's history. New addresses often have no history yet.
+- File lookups only cover files whose fingerprint appears in the ticket's logs. "Not found" means nobody has
+  uploaded that file, not that it's safe.
+- Nothing was uploaded or scanned for these lookups. They are searches of results that already existed.

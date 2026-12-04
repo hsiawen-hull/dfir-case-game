@@ -1,82 +1,91 @@
 {
  "ticket": "HV-2603-0281",
  "folder": "tickets/HV-2603-0281_rapid-exploitation-alert-on-grants-portal",
- "title": "WAF burst alert on the grants portal - \"probably just a scanner\"?",
+ "title": "WAF burst alert on the grants portal: \"probably just a scanner\"?",
  "sources": [
   {
    "id": "team-notes",
    "name": "Notes from the people involved",
+   "plain": "Notes from the people involved: app owners, IT, the reporter.",
    "files": [
     "logs/notes-from-appsec.md"
    ],
-   "here": "AppSec's notes: what the portal is, when the alert fired, which sources they think they know, and what's new this quarter."
+   "here": "Notes from AppSec (the application security team): what the portal is, when the alert fired, which addresses they think they know, and what's new this quarter."
   },
   {
    "id": "artifacts",
    "name": "Original artefacts (emails, documents, letters)",
+   "plain": "The original emails, documents or letters, as received.",
    "files": [
     "artifacts/authorization-letter-ventorix.md",
     "artifacts/email-from-tester.txt"
    ],
-   "here": "The tester's authorization letter (scope, window, source address) and their day-1 email."
+   "here": "The tester's approval letter (what they may test, when, and from which address) and their end-of-day email from the first day."
   },
   {
    "id": "iis-logs",
    "name": "IIS web server logs (W3C)",
+   "plain": "Requests to a Windows web server.",
    "files": [
     "logs/gapp-01/iis/u_ex260313.log",
     "logs/gapp-01/iis/u_ex260314.log"
    ],
-   "here": "GAPP-01 IIS logs for 03-13 and 03-14 (about 1,440 requests, UTC). Filter on c-ip; read cs-uri-query, sc-status, sc-bytes and time-taken (ms)."
+   "here": "The web server (IIS) logs from GAPP-01 for 03-13 and 03-14: about 1,440 requests, one per line, in UTC. Filter on c-ip (the visitor's address); read cs-uri-query (anything after the ?), sc-status (the answer code), sc-bytes (bytes sent back) and time-taken (in milliseconds)."
   },
   {
    "id": "app-auth-log",
    "name": "Application authentication log",
+   "plain": "The application's own sign-in log.",
    "files": [
     "logs/gapp-01/app-auth.jsonl"
    ],
-   "here": "141 events from the portal's own authentication log, 03-13 to 03-14: logins and session events with role and source_ip."
+   "here": "141 events from the portal's own sign-in log, 03-13 to 03-14: sign-ins and session events, with the role and source_ip (where it came from)."
   },
   {
    "id": "sysmon",
    "name": "Sysmon (System Monitor) events",
+   "plain": "A detailed Windows activity log (Sysmon): programs started, connections, files created.",
    "files": [
     "logs/gapp-01/sysmon.jsonl"
    ],
-   "here": "312 Sysmon events from GAPP-01, 03-13 to 03-14: process creation (1), network connection (3), file creation (11). Filter on ParentImage and DestinationIp."
+   "here": "312 Sysmon events from GAPP-01, 03-13 to 03-14. Sysmon records what happens on the machine: EventID 1 is a program starting, 3 a network connection, 11 a file being created. Image is the program, ParentImage the program that started it, and DestinationIp where a connection went."
   },
   {
    "id": "firewall-traffic",
    "name": "Firewall traffic log",
+   "plain": "The network firewall's log of connections it allowed or blocked.",
    "files": [
     "logs/fortigate-edge.log"
    ],
-   "here": "146 perimeter sessions involving the portal, 03-13 to 03-14 (UTC), with action and bytes each way. Check both directions."
+   "here": "646 connections through the edge firewall to or from the portal, 03-13 to 03-14 (UTC), in both directions, each with whether it was let through and how many bytes went each way."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
     "../../enrichment/greynoise-community.csv",
     "../../enrichment/virustotal-ip.csv",
     "../../enrichment/shodan-host.csv",
-    "../../enrichment/useragent-parse.csv"
+    "../../enrichment/useragent-parse.csv",
+    "../../enrichment/whois-domains.csv",
+    "../../enrichment/virustotal-domain.csv"
    ],
-   "here": "Tier 1's lookups at 03-14 02:43 UTC: 3 external addresses and 5 user agents. Filter on ticket = HV-2603-0281."
+   "here": "The first-line analyst's lookups at 02:43 UTC on 03-14: 3 outside addresses, 1 website name and 5 user agents (the browser or tool that made a request). In each file keep only the rows where ticket is HV-2603-0281."
   }
  ],
  "not_collected": [
   {
    "id": "waf-logs",
    "name": "Web application firewall logs (Front Door / Application Gateway)",
-   "why": "The WAF raised the burst alert, but its own match log wasn't exported with the ticket."
+   "why": "The web application firewall raised the burst alert, but its own log of what it matched wasn't exported with the ticket."
   },
   {
    "id": "mde-process",
    "name": "Defender for Endpoint: process events",
-   "why": "GAPP-01 isn't onboarded to Defender for Endpoint; Sysmon is the process telemetry."
+   "why": "GAPP-01 isn't set up in Defender for Endpoint (Microsoft's endpoint security tool). Sysmon is the record of what ran on it."
   }
  ]
 }

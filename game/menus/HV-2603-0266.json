@@ -6,38 +6,43 @@
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
+   "plain": "Sign-ins to Microsoft 365 accounts where someone typed a password or approved a prompt.",
    "files": [
     "logs/entra-signins-interactive.csv"
    ],
-   "here": "228 interactive sign-ins for a 12-account learner cohort, 03-02 to 03-15. Filter on the two named accounts; read SessionId, RiskLevelDuringSignIn and UserAgent."
+   "here": "228 sign-ins where someone signed in, for a group of 12 learner accounts, 03-02 to 03-15. Filter on the two named accounts. Read SessionId (an ID that stays the same for one signed-in session), RiskLevelDuringSignIn (Microsoft's risk rating at the time) and UserAgent (the browser or tool used)."
   },
   {
    "id": "entra-signins-noninteractive",
    "name": "Entra ID sign-in logs (non-interactive)",
+   "plain": "Apps quietly keeping someone signed in after they've signed in once.",
    "files": [
     "logs/entra-signins-noninteractive.csv"
    ],
-   "here": "438 non-interactive sign-ins for the same cohort and window."
+   "here": "438 background sign-ins (an app quietly renewing access within a session it already has) for the same accounts and dates."
   },
   {
    "id": "idp-federated",
    "name": "Federated IdP authentication log (third-party identity provider)",
+   "plain": "The sign-in log of the separate login service that checks passwords before Microsoft sees anything (here: GateKeep).",
    "files": [
     "logs/gatekeep-auth.csv"
    ],
-   "here": "228 GateKeep events for the cohort, server local time (America/Los_Angeles). Event and Method show OTP sends and how each login was satisfied."
+   "here": "228 GateKeep events for the group, in local Pacific time (America/Los_Angeles). GateKeep is the login service learners pass through before Microsoft 365. Event and Method show when one-time codes (OTP) were sent and how each login was checked."
   },
   {
    "id": "entra-audit",
    "name": "Entra ID audit logs",
+   "plain": "A record of changes to accounts, groups, roles and apps.",
    "files": [
     "logs/entra-audit.jsonl"
    ],
-   "here": "2 directory audit events for the two accounts on 03-11. Read modifiedProperties."
+   "here": "2 directory changes on 03-11: the service desk's actions on the first account. Read modifiedProperties (what was changed)."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -45,19 +50,19 @@
     "../../enrichment/virustotal-ip.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-11 06:38 UTC: 3 external addresses and 4 user agents. Filter on ticket = HV-2603-0266."
+   "here": "The first-line analyst's lookups at 06:38 UTC on 03-11: 3 outside addresses and 4 user agents. Keep only the rows where ticket is HV-2603-0266."
   }
  ],
  "not_collected": [
   {
    "id": "unified-audit",
    "name": "Microsoft Purview unified audit log",
-   "why": "The learner's mailbox audit wasn't pulled, so you can't yet see who read the GateKeep OTP email."
+   "why": "The learner's mailbox activity log wasn't pulled, so you can't yet see who read the GateKeep code email."
   },
   {
    "id": "risk-report",
    "name": "Scheduled hunt or risk report",
-   "why": "Only the alert's title came across; the identity-protection risk detail (which properties were unfamiliar) wasn't exported."
+   "why": "Only the alert's title came across. Identity protection's detail (which sign-in properties looked unfamiliar) wasn't exported."
   }
  ]
 }

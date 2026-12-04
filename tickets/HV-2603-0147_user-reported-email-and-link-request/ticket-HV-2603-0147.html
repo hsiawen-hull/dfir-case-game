@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>HV-2603-0147 · Reported phish + a link request</title><style>
+<title>HV-2603-0147 · Suspicious &quot;HR file share&quot; email, and a website link request</title><style>
 :root{--bg:#f3f4f6;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bar:#1e3a5f;--accent:#2563eb;--code:#f1f5f9}
 @media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202b;--ink:#e5e7eb;--muted:#9ca3af;--line:#2a3442;--bar:#0b1d33;--accent:#60a5fa;--code:#222c3a}}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
@@ -23,29 +23,31 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0147 &nbsp;·&nbsp; HV-2603-0147_user-reported-email-and-link-request</div>
-<h1>Reported phish + a link request</h1>
+<div class="num">HV-2603-0147</div>
+<h1>Suspicious &quot;HR file share&quot; email, and a website link request</h1>
 <div class="badges"><span class="p3">Priority 3 - Moderate</span><span class="st">State: Assigned</span></div>
 <dl>
 <dt>Category</dt><dd>Security / Email</dd>
 <dt>Opened</dt><dd>2026-03-12 19:10 UTC</dd>
 <dt>Reported by</dt><dd>Shared mailbox triage (Email)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>lazlo.galloway@harborview.example</code>, <code>HV-2603-0147</code></dd>
+<dt>Involved</dt><dd><code>lazlo.galloway@harborview.example</code></dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> two items in the shared mailbox on 2026-03-12.</p>
-<ol><li><code>lazlo.galloway@harborview.example</code> reported "a weird HR file share" (<a href="artifacts/reported-message.eml"><code>artifacts/reported-message.eml</code></a>). They had downloaded the PDF (<a href="artifacts/Q1-Compensation-Review.pdf"><code>artifacts/Q1-Compensation-Review.pdf</code></a>) but say they "didn't sign in to anything".</li><li>Two staff forwarded a request to link an outside study-guide website (<a href="artifacts/forwarded-link-request.eml"><code>artifacts/forwarded-link-request.eml</code></a>).</li></ol>
-<h2>Data provided</h2>
-<ul><li><code>artifacts/</code>: the reported message, the downloaded PDF, the forwarded request, tier 1's notes on the site</li><li><a href="logs/email-events.csv"><code>logs/email-events.csv</code></a>, <a href="logs/email-url-info.csv"><code>logs/email-url-info.csv</code></a>, <a href="logs/url-click-events.csv"><code>logs/url-click-events.csv</code></a>: mail telemetry, 03-02 → 03-15</li><li><a href="logs/tenant-signin-apps.csv"><code>logs/tenant-signin-apps.csv</code></a>: every application the tenant signed in to in the window</li></ul>
-<p><strong>Handling:</strong> don't open the PDF in a viewer, and don't visit any URL in this ticket. Inspect the PDF as text or with a parser.</p>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-12 19:37 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0147</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 4 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 4 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 4 rows</li><li><a href="../../enrichment/virustotal-domain.csv"><code>../../enrichment/virustotal-domain.csv</code></a>: VirusTotal (domain), 3 rows</li><li><a href="../../enrichment/whois-domains.csv"><code>../../enrichment/whois-domains.csv</code></a>: WHOIS, 2 rows</li><li><a href="../../enrichment/passive-dns.csv"><code>../../enrichment/passive-dns.csv</code></a>: passive DNS, 2 rows</li><li><a href="../../enrichment/crtsh-certificates.csv"><code>../../enrichment/crtsh-certificates.csv</code></a>: crt.sh, 2 rows</li><li><a href="../../enrichment/virustotal-url.csv"><code>../../enrichment/virustotal-url.csv</code></a>: VirusTotal (URL), 5 rows</li><li><a href="../../enrichment/urlscan-results.csv"><code>../../enrichment/urlscan-results.csv</code></a>: urlscan.io, 5 rows</li><li><a href="../../enrichment/virustotal-file.csv"><code>../../enrichment/virustotal-file.csv</code></a>: VirusTotal (file), 1 row</li><li><a href="../../enrichment/sandbox-reports.csv"><code>../../enrichment/sandbox-reports.csv</code></a>: sandbox reports, 1 row</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Is item 1 legitimate? Exactly where does the PDF send a user, and would a URL-reputation check catch it?</li><li>Who received it, who clicked what, and was anyone compromised? Which evidence would show it if they had been?</li><li>Is item 2 malicious? What would you advise?</li><li>What do you report, and to whom?</li></ol>
+<h2>What happened</h2>
+<p>On 2026-03-12, two separate things arrived in the security team's shared mailbox.</p>
+<ol><li><strong>A suspicious email.</strong> <code>lazlo.galloway@harborview.example</code> got an email saying the HR department had shared a file, "Q1-Compensation-Review.pdf", and reported it as odd (<a href="artifacts/reported-message.eml"><code>artifacts/reported-message.eml</code></a>). They did download the PDF (<a href="artifacts/Q1-Compensation-Review.pdf"><code>artifacts/Q1-Compensation-Review.pdf</code></a>), but they say they didn't type their password anywhere.</li><li><strong>A request to link a website.</strong> Two staff members forwarded an email asking Harborview to add a link to an outside study-guide website (<a href="artifacts/forwarded-link-request.eml"><code>artifacts/forwarded-link-request.eml</code></a>).</li></ol>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Is the HR file-share email genuine? Follow the PDF: where would its links take someone, and would a website-reputation check have flagged them?</li><li>Who else got this email, and did anyone click? Did anyone give away their password, and which records would show it if they had?</li><li>Is the study-guide website request harmful? What would you tell the staff who forwarded it?</li><li>Who do you report this to, and what do you tell them?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>The emails and the file</strong>, exactly as received, in <code>artifacts/</code>: the reported email, the downloaded PDF, the forwarded request, and the first-line analyst's notes on the study-guide site.</li><li><strong>Who got which email</strong>: <a href="logs/email-events.csv"><code>logs/email-events.csv</code></a>, one row per email delivered to Harborview, 03-02 → 03-15 (sender, recipients, subject, and whether it reached the inbox).</li><li><strong>The links inside those emails</strong>: <a href="logs/email-url-info.csv"><code>logs/email-url-info.csv</code></a>, one row per link found in a message.</li><li><strong>Who clicked a link in an email</strong>: <a href="logs/url-click-events.csv"><code>logs/url-click-events.csv</code></a>, one row per click.</li><li><strong>Which apps people signed in to</strong>: <a href="logs/tenant-signin-apps.csv"><code>logs/tenant-signin-apps.csv</code></a>, every application anyone at Harborview signed in to during these two weeks.</li></ul>
+<h2>Before you start</h2>
+<p>Don't open the PDF in a PDF reader, and don't visit any web address in this ticket. Read the PDF as plain text or with a parsing tool instead. Opening it normally could follow its links.</p>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 19:37 UTC on 2026-03-12. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0147</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Websites and domains: age, owner, history: <a href="../../enrichment/whois-domains.csv"><code>whois-domains.csv</code></a>, <a href="../../enrichment/virustotal-domain.csv"><code>virustotal-domain.csv</code></a>, <a href="../../enrichment/passive-dns.csv"><code>passive-dns.csv</code></a>, <a href="../../enrichment/crtsh-certificates.csv"><code>crtsh-certificates.csv</code></a></li><li>Links and web pages: <a href="../../enrichment/virustotal-url.csv"><code>virustotal-url.csv</code></a>, <a href="../../enrichment/urlscan-results.csv"><code>urlscan-results.csv</code></a></li><li>Files: <a href="../../enrichment/virustotal-file.csv"><code>virustotal-file.csv</code></a>, <a href="../../enrichment/sandbox-reports.csv"><code>sandbox-reports.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-12 19:37 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-12 19:37 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

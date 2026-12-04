@@ -40,8 +40,9 @@ Let the player choose, or offer a random one.
 
 ### 2. The briefing
 Summarise the ticket's `README.md` in a few lines: who reported what, when, and the questions asked. Then ask:
-**"What's the first thing you want to know, and where do you think that evidence lives?"** Let them answer
-before showing the menu. Guessing the source first is the skill being practised.
+**"What would you like to find out first?"** If they have an idea where that evidence might be, invite a guess:
+guessing the source is the skill being practised. If they don't know yet, that's fine: say so kindly and show the
+menu. Never make the guess feel like a test.
 
 ### 3. The log-source menu
 Show the ticket's sources from `game/menus/<ticket>.json` as a **numbered, selectable list grouped by family**.
@@ -49,12 +50,16 @@ For each entry, in a compact form:
 
 ```
  3. Entra ID sign-in logs (non-interactive)
-    Where:  Entra admin center > Sign-in logs > User sign-ins (non-interactive)  ·  table: AADNonInteractiveUserSignInLogs
-    Holds:  token refreshes and silent sign-ins made by apps for the user
-    Use it: to see a session being USED after sign-in, e.g. a replayed token from a new IP
+    What it is: apps quietly keeping someone signed in after they've signed in once.
+    Use it:     shows a session being used after the sign-in. A stolen session reused from a new address often
+                shows up only here.
+    At work:    in Microsoft's Entra admin website, under Sign-in logs (searchable as AADNonInteractiveUserSignInLogs)
 ```
 
-Take `Where`/`table`/`Holds`/`Use it` from `game/log-sources.json` (`where`, `table`, `expect`, `why`). Below the list, say:
+Take the lines from the menu entry's `plain` and from `game/log-sources.json` (`why`, `where`, `table`). Shorten
+`where` to the website and the section, in words; give the full click path only if the player asks. The first time
+you show the menu, add one line: *"At work, these logs live in admin websites (portals), and analysts search them as
+tables of records, one row per event."* Below the list, say:
 *"Pick one or more numbers, or ask for any other source by name."*
 
 If the player asks for a source that isn't on the menu:
@@ -83,7 +88,7 @@ Hypothesis: (the player's own words)
 
 ### 5. Coaching (guided, no score)
 - Praise good moves specifically ("checking the session ID instead of the IP is exactly right").
-- If they jump to a conclusion, ask for the evidence row that proves it.
+- If they jump to a conclusion, ask for the row that supports it, and what that row can't show.
 - If they pull many sources at random, ask what question each pull answers.
 - **Hint ladder** (only when they ask, or are stuck after 2–3 pulls). Use the debrief's `reasoning` step after
   the last one they've already done:
@@ -93,8 +98,9 @@ Hypothesis: (the player's own words)
   Never give rung 4 (the conclusion). Let them find it in the rows.
 
 ### 6. The call
-When the player is ready, ask for: **verdict** (what happened, or didn't), **the 2–3 rows that prove it** (file +
-time + field), **what they'd tell the owner to do next**, and **anything they ruled out**.
+When the player is ready, ask for: **verdict** (what happened, or didn't), **the 2–3 rows that support it** (file +
+time + field), **how sure they are and what would make them surer**, **what they'd tell the owner to do next**, and
+**anything they ruled out**. Being honest about what the records can't show is part of a good call: praise it.
 
 ### 7. The debrief
 Now read `game/debriefs/<ticket>.json`. Tell the player to open `game/debriefs/<ticket>.html` in a browser for
@@ -105,6 +111,16 @@ In the conversation:
 3. Show the **evidence map**: their rows next to the ones that carry the case.
 4. Explain the **look-alike** and the **traps**, and say whether they fell for either.
 5. End with the **lesson** and offer another ticket.
+
+## Language
+Assume the player is new to security work.
+- Use short sentences and everyday words: "sign-in", not "authentication"; "address", not "IP" (say "IP
+  address" once); "the first-line analyst's lookups", not "enrichment".
+- The first time a technical term comes up, explain it in a few words: "MFA (the second sign-in step, like a
+  phone approval)", "user agent (the browser or tool that made the request)".
+- Keep real column names only when the player needs them to filter, and say what the column means.
+- When you show rows, show only the columns that matter and say in one line what the rows show.
+- Don't talk down, and don't use "simply", "just" or "obviously".
 
 ## Style
 Short turns. One question at a time. Tables for rows, plain language for reasoning. The player should do

@@ -1,6 +1,6 @@
 ticket,queried_at,query,crtsh_id,logged_at,not_before,not_after,common_name,matching_identities,issuer
 HV-2603-0147,2026-03-12T19:37:41Z,sendwave-transfer.net,6724465193,2026-02-10T11:06:00Z,2026-02-10T11:00:00Z,2026-05-11T11:00:00Z,sendwave-transfer.net,"sendwave-transfer.net, *.sendwave-transfer.net",Google Trust Services WR1
-HV-2603-0147,2026-03-12T19:37:41Z,studyharbor-guides.org,6186529545,2026-01-21T04:51:30Z,2026-01-21T04:18:30Z,2026-04-21T04:18:30Z,studyharbor-guides.org,"studyharbor-guides.org, www.studyharbor-guides.org",Let's Encrypt R11
+HV-2603-0147,2026-03-12T19:37:41Z,studyharbor-guides.org,6186529545,2026-02-15T04:51:30Z,2026-02-15T04:18:30Z,2026-05-16T04:18:30Z,studyharbor-guides.org,"studyharbor-guides.org, www.studyharbor-guides.org",Let's Encrypt R11
 HV-2603-0239,2026-03-10T22:27:16Z,cobaltmesa-update.com,6050721734,2026-03-05T02:48:09Z,2026-03-05T02:14:09Z,2026-06-03T02:14:09Z,cobaltmesa-update.com,cobaltmesa-update.com,Let's Encrypt R11
 HV-2603-0239,2026-03-10T22:27:16Z,lumenrelay-cdn.com,6025838703,2026-03-03T08:29:22Z,2026-03-03T07:51:22Z,2026-06-01T07:51:22Z,lumenrelay-cdn.com,"lumenrelay-cdn.com, *.lumenrelay-cdn.com",Google Trust Services WE1
 HV-2603-0239,2026-03-10T22:27:16Z,quickfix-helpdesk.net,6346463927,2025-12-30T00:31:00Z,2025-12-30T00:00:00Z,2026-12-30T00:00:00Z,quickfix-helpdesk.net,"quickfix-helpdesk.net, www.quickfix-helpdesk.net",Sectigo RSA Domain Validation Secure Server CA

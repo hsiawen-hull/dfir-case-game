@@ -3,8 +3,8 @@
   "Title": "Possible adversary-in-the-middle (AiTM) attack detected",
   "Severity": "High",
   "Status": "Active",
-  "FirstActivity": "2026-03-06T02:00:00.991Z",
-  "LastActivity": "2026-03-13T09:47:00.238Z",
+  "FirstActivity": "2026-03-06T03:30:02.353Z",
+  "LastActivity": "2026-03-13T09:46:52.238Z",
   "Entities": [
     {
       "Type": "Account",

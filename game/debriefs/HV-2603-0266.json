@@ -1,8 +1,8 @@
 {
  "ticket": "HV-2603-0266",
  "folder": "tickets/HV-2603-0266_unfamiliar-signin-properties-alert",
- "verdict": "myardley17 is compromised by a fresh login with the password and an email OTP from Hanoi; ldelacroix21 is a real traveller.",
- "summary": "GateKeep sent an email OTP and then accepted 'Password + 2FA (Email)' from a residential address in Hanoi at 22:39 local (05:39 UTC), seconds before an Entra sign-in that opened a new session with high risk, an older Chrome on Windows and only HVI Mobile. The real user had been home in the US six hours earlier. The 07:18 revocation and 07:21 reset worked: the same session replayed from a Chicago hosting address got 50133. ldelacroix21 used a phone in Mexico City for five days with a remembered-browser GateKeep login behind every sign-in.",
+ "verdict": "Someone took over myardley17: GateKeep shows a fresh login from Hanoi with the password and an emailed one-time code, six hours after the owner was at home in the US. How they read the code email isn't recorded yet. ldelacroix21's sign-ins fit a trip, and nothing points to a takeover.",
+ "summary": "GateKeep emailed a one-time code (OTP) and then accepted 'Password + 2FA (Email)' from a home internet address in Hanoi at 10:39 PM local time (05:39 UTC). Seconds later a Microsoft sign-in opened a new session with high risk, an older Chrome on Windows, and HVI Mobile only. The real user had been at home in the US six hours earlier. The 07:18 cancellation of sessions and the 07:21 reset worked: when the same session was tried from a Chicago hosting address, it got 50133 (session no longer valid). ldelacroix21 used a phone in Mexico City for five days, with a remembered-browser GateKeep login behind each sign-in they made.",
  "timeline": [
   {
    "t": "2026-03-07T03:59:00Z",
@@ -13,35 +13,35 @@
   },
   {
    "t": "2026-03-08T16:34:54Z",
-   "what": "GateKeep '2FA (Remembered)' for ldelacroix21 from Telcel, Mexico City, iPhone (09:34:54 AM PDT).",
+   "what": "GateKeep '2FA (Remembered)' for ldelacroix21 from Telcel (a Mexican mobile carrier), Mexico City, on an iPhone (09:34:54 AM Pacific daylight time).",
    "source": "idp-federated",
    "file": "logs/gatekeep-auth.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-08T16:35:00Z",
-   "what": "Matching Entra sign-in from Mexico City.",
+   "what": "Matching Microsoft sign-in from Mexico City.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T23:18:58Z",
-   "what": "myardley17's GateKeep login from home 198.18.41.212 (04:18:58 PM PDT).",
+   "what": "myardley17's GateKeep login from home, 198.18.41.212 (04:18:58 PM Pacific daylight time).",
    "source": "idp-federated",
    "file": "logs/gatekeep-auth.csv",
    "lane": "org"
   },
   {
    "t": "2026-03-10T23:19:02Z",
-   "what": "myardley17's home sign-in, SessionId 0005ef45-..., Edge.",
+   "what": "myardley17's home sign-in, SessionId 0005ef45-..., in Edge.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "org"
   },
   {
    "t": "2026-03-11T05:39:03Z",
-   "what": "GateKeep sends an email OTP for myardley17 to a request from 198.18.125.209 (Hanoi).",
+   "what": "GateKeep emails a one-time code for myardley17, after a request from 198.18.125.209 (Hanoi).",
    "source": "idp-federated",
    "file": "logs/gatekeep-auth.csv",
    "lane": "actor"
@@ -55,49 +55,49 @@
   },
   {
    "t": "2026-03-11T05:39:34Z",
-   "what": "Entra sign-in to HVI Mobile: new SessionId 0094b5be-..., risk high, Chrome 141 on Windows.",
+   "what": "Microsoft sign-in to HVI Mobile: new SessionId 0094b5be-..., risk high, Chrome 141 on Windows.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-11T06:39:40Z",
-   "what": "Last token refresh from Hanoi (10 in the hour).",
+   "what": "Last background renewal from Hanoi (10 in about an hour).",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-11T07:18:57Z",
-   "what": "Service desk bumps StsRefreshTokensValidFrom (revoke sessions).",
+   "what": "The service desk changes StsRefreshTokensValidFrom, which cancels every existing session.",
    "source": "entra-audit",
    "file": "logs/entra-audit.jsonl",
    "lane": "org"
   },
   {
    "t": "2026-03-11T07:21:40Z",
-   "what": "Password reset by the service desk.",
+   "what": "The service desk resets the password.",
    "source": "entra-audit",
    "file": "logs/entra-audit.jsonl",
    "lane": "org"
   },
   {
    "t": "2026-03-11T07:29:27Z",
-   "what": "SessionId 0094b5be-... replayed from 198.18.24.52 (hosting, Chicago): 50133.",
+   "what": "SessionId 0094b5be-... is tried again from 198.18.24.52 (a hosting provider in Chicago): 50133.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-11T07:29:31Z",
-   "what": "Interactive retry from the same address: 50133 again.",
+   "what": "A sign-in attempt from the same address: 50133 again.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T03:22:57Z",
-   "what": "ldelacroix21 back home: GateKeep login from 198.18.46.98 (08:22:57 PM PDT on 03-12).",
+   "what": "ldelacroix21 is back home: GateKeep login from 198.18.46.98 (08:22:57 PM local on 03-12).",
    "source": "idp-federated",
    "file": "logs/gatekeep-auth.csv",
    "lane": "decoy"
@@ -112,109 +112,109 @@
  ],
  "evidence": [
   {
-   "claim": "GateKeep shows 'OTP Sent' (Email) at 10:39:03 PM and 'Password + 2FA (Email)' at 10:39:30 PM local on 03-10 from 198.18.125.209.",
+   "claim": "GateKeep shows 'OTP Sent' (Email) at 10:39:03 PM and 'Password + 2FA (Email)' at 10:39:30 PM local time on 03-10, from 198.18.125.209.",
    "source": "idp-federated",
    "file": "logs/gatekeep-auth.csv",
-   "how": "Filter Username = myardley17; convert PDT to UTC (+7 h).",
-   "proves": "A fresh login with password and email code, 4 s before the Entra sign-in: not replay."
+   "how": "Filter Username = myardley17. Convert Pacific daylight time to UTC by adding 7 hours.",
+   "proves": "A fresh login with the password and an emailed code, 4 seconds before the Microsoft sign-in. Not a reused session."
   },
   {
-   "claim": "The Hanoi sign-in opened a new SessionId 0094b5be-... with risk high, Chrome 141 on Windows, HVI Mobile only; the user's own session is 0005ef45-... on Edge.",
+   "claim": "The Hanoi sign-in opened a new SessionId 0094b5be-... with risk high, Chrome 141 on Windows, and HVI Mobile only. The owner's own session is 0005ef45-..., in Edge.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
-   "how": "Filter the account; compare SessionId, UserAgent, RiskLevelDuringSignIn.",
-   "proves": "A different client and session from the owner's."
+   "how": "Filter the account. Compare SessionId, UserAgent and RiskLevelDuringSignIn.",
+   "proves": "A different browser and session from the owner's."
   },
   {
-   "claim": "The owner was at home in the US at 23:19 UTC, 6 h 20 min before.",
+   "claim": "The owner was at home in the US at 23:19 UTC, 6 hours 20 minutes before.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
-   "how": "Previous sign-in for the account.",
-   "proves": "Travel can't explain it."
+   "how": "Find the account's previous sign-in.",
+   "proves": "Nobody gets from the US to Hanoi in six hours, so travel can't explain it."
   },
   {
-   "claim": "Revocation at 07:18:57 and reset at 07:21:40; the session's replay from 198.18.24.52 at 07:29 gets 50133.",
+   "claim": "Sessions cancelled at 07:18:57 and password reset at 07:21:40. When the session is tried again from 198.18.24.52 at 07:29, it gets 50133.",
    "source": "entra-audit",
    "file": "logs/entra-audit.jsonl",
    "how": "Read the two audit events, then the 50133 rows.",
    "proves": "The response worked against the stolen session."
   },
   {
-   "claim": "Every ldelacroix21 sign-in from 198.18.248.77 has a GateKeep '2FA (Remembered)' login from the same address, iPhone, 03-08 to 03-12; US use stops 03-07 and resumes 03-13.",
+   "claim": "Each of the 8 sign-ins ldelacroix21 made from 198.18.248.77 has a GateKeep '2FA (Remembered)' login from the same address, on an iPhone, 03-08 to 03-12. The other 10 rows from that address are background renewals. US use stops on 03-07 and starts again on 03-13.",
    "source": "idp-federated",
    "file": "logs/gatekeep-auth.csv",
-   "how": "Filter Username = ldelacroix21; match times after conversion.",
-   "proves": "A consistent trip with fresh logins, not theft."
+   "how": "Filter Username = ldelacroix21. Match the times after converting them to UTC.",
+   "proves": "Fresh logins all the way through, which fits a trip. Nothing points to theft."
   },
   {
-   "claim": "198.18.125.209 is residential broadband in Hanoi; 198.18.24.52 is hosting in Chicago; 198.18.248.77 is a Mexican mobile carrier.",
+   "claim": "198.18.125.209 is home broadband in Hanoi, 198.18.24.52 is a hosting provider in Chicago, and 198.18.248.77 is a Mexican mobile carrier.",
    "source": "tier1-enrichment",
    "file": "../../enrichment/ip-intel.csv",
    "how": "Look up the three addresses.",
-   "proves": "Block single /32s at most, never these ASNs."
+   "proves": "Block single addresses (/32s) at most, never the companies that own them."
   }
  ],
  "reasoning": [
   {
    "question": "What happened at the moment of the alert?",
    "looked_at": "entra-signins-interactive",
-   "found": "05:39:34 UTC, HVI Mobile from Hanoi, risk high, a new SessionId and a different browser from the owner's.",
-   "so": "Fresh login or replay? The identity provider decides."
+   "found": "05:39:34 UTC: HVI Mobile from Hanoi, risk high, a new SessionId and a different browser from the owner's.",
+   "so": "A fresh login, or a reused session? GateKeep's log decides."
   },
   {
    "question": "Is there a GateKeep login behind it?",
    "looked_at": "idp-federated",
-   "found": "'OTP Sent' (Email) at 10:39:03 PM and 'Password + 2FA (Email)' at 10:39:30 PM local from the same Hanoi address.",
-   "so": "With PDT (UTC-7): 05:39:30 UTC, 4 s before. A fresh login using the password and the email code."
+   "found": "'OTP Sent' (Email) at 10:39:03 PM and 'Password + 2FA (Email)' at 10:39:30 PM local, from the same Hanoi address.",
+   "so": "In Pacific daylight time (UTC minus 7) that's 05:39:30 UTC, 4 seconds before. A fresh login with the password and the emailed code. Could the owner have been there?"
   },
   {
    "question": "Could the owner have travelled?",
    "looked_at": "entra-signins-interactive",
-   "found": "Home in the US at 23:19 UTC, 6 h 20 min earlier.",
-   "so": "No. Compromised: password plus access to the email OTP channel. Did the response work?"
+   "found": "At home in the US at 23:19 UTC, 6 hours 20 minutes earlier.",
+   "so": "No. The account was taken over by someone who had the password and got the emailed code. How they got the code needs the mailbox log, which wasn't pulled. Did the response work?"
   },
   {
    "question": "Did the 07:18 response work?",
    "looked_at": "entra-audit",
-   "found": "Sessions revoked at 07:18:57, password reset at 07:21:40.",
-   "so": "Look for anything presented after it."
+   "found": "Sessions cancelled at 07:18:57, password reset at 07:21:40.",
+   "so": "Look for anything tried after that."
   },
   {
    "question": "Was anything used after the reset?",
    "looked_at": "entra-signins-noninteractive",
-   "found": "The Hanoi session replayed from a Chicago hosting address at 07:29:27 and refused with 50133.",
-   "so": "The response held; the replay shows a stolen session was in hand too. Now the second account."
+   "found": "The Hanoi session was tried from a Chicago hosting address at 07:29:27 and refused with 50133.",
+   "so": "The response held. The retry also shows they had a copy of the session. Now the second account."
   },
   {
    "question": "Is ldelacroix21 the same thing?",
    "looked_at": "idp-federated",
-   "found": "Every Mexico sign-in has a remembered-browser GateKeep login from the same phone and address; no overlap with US use.",
-   "so": "Travel. Benign."
+   "found": "Each Mexico sign-in has a remembered-browser GateKeep login from the same phone and address, and none overlaps with US use.",
+   "so": "That fits travel. Nothing points to a takeover. What should be blocked?"
   },
   {
    "question": "What to block?",
    "looked_at": "tier1-enrichment",
-   "found": "Residential, hosting and mobile-carrier addresses.",
-   "so": "At most the single /32s; fix the email-OTP exposure at GateKeep instead."
+   "found": "A home line, a hosting address and a mobile carrier address.",
+   "so": "At most the single addresses (/32s). Fix the weakness of emailed codes at GateKeep instead."
   }
  ],
  "decoy": {
   "what": "ldelacroix21's five days of sign-ins from a Mexican mobile carrier.",
   "why_misleading": "Same alert, same week, a foreign country and a carrier address.",
-  "how_ruled_out": "A remembered-browser GateKeep login sits behind every one, from the same phone, with US use stopping before and resuming after: a trip."
+  "how_ruled_out": "A remembered-browser GateKeep login sits behind each sign-in they made, from the same phone, and US use stops before the trip and starts again after it."
  },
  "traps": [
-  "GateKeep is local time; DST started 03-08, so 10:39:30 PM on 03-10 is 05:39:30 UTC on 03-11.",
-  "Entra's 'single-factor / satisfied by claim' fields are on every federated sign-in; they don't decide fresh login versus replay.",
-  "Revoking tokens alone wouldn't stop someone who can log in fresh with the password and email OTP.",
-  "50133 means the session was revoked: a sign the response worked, not a new attack."
+  "GateKeep is in local time, and daylight saving time started 03-08, so 10:39:30 PM on 03-10 is 05:39:30 UTC on 03-11.",
+  "Microsoft's 'single-factor / satisfied by claim' fields appear on every sign-in that comes through GateKeep. They don't decide a fresh login from a reused session.",
+  "Cancelling sessions alone wouldn't stop someone who can log in fresh with the password and the emailed code.",
+  "50133 means the session had been cancelled: a sign the response worked, not a new attack."
  ],
- "lesson": "Fresh IdP login versus replay is decided by the IdP log and the SessionId. When someone can pass the IdP, fix the credential and the second factor there, not only the tokens.",
+ "lesson": "A fresh login versus a reused session is decided by the identity provider's log and the SessionId. If someone can get through the identity provider, fix the password and the second step there, not only the sessions.",
  "next_steps": [
-  "Secure myardley17's email OTP channel (the mailbox it goes to) and move to a stronger method.",
-  "Pull the learner's mailbox audit to see who read the OTP email.",
-  "Keep the reset; confirm no further sign-ins from 198.18.125.209 or 198.18.24.52.",
+  "Secure the mailbox that receives myardley17's one-time codes, and move the account to a stronger second step.",
+  "Pull the learner's mailbox activity log to see who read the code email.",
+  "Keep the reset in place. Confirm there are no more sign-ins from 198.18.125.209 or 198.18.24.52.",
   "Close ldelacroix21 as travel.",
-  "Block the two /32s at most; don't block VNPT, the hosting provider or the Mexican carrier."
+  "Block the two single addresses (/32s) at most. Don't block VNPT, the hosting provider or the Mexican carrier."
  ]
 }

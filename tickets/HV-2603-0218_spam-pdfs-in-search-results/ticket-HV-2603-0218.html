@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0218 &nbsp;·&nbsp; HV-2603-0218_spam-pdfs-in-search-results</div>
+<div class="num">HV-2603-0218</div>
 <h1>Search results show our forms site hosting &quot;free streaming&quot; PDFs</h1>
 <div class="badges"><span class="p3">Priority 3 - Moderate</span><span class="st">State: Assigned</span></div>
 <dl>
@@ -31,19 +31,21 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <dt>Opened</dt><dd>2026-03-15 16:20 UTC</dd>
 <dt>Reported by</dt><dd>Communications office (Email)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>HV-2603-0218</code></dd>
+<dt>Involved</dt><dd>forms.harborview.example (FORMS-WEB-01)</dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> the communications office, 2026-03-15: "Search results for our name show pages like <code>forms.harborview.example/system/files/webform/contact/_sid_/free-movies-streaming-2026-418.pdf</code>. Have we been hacked?"</p>
-<h2>Data provided</h2>
-<ul><li><a href="logs/forms-web/access.log"><code>logs/forms-web/access.log</code></a>: web-server access log for the forms site, 03-02 → 03-15</li><li><a href="logs/forms-web/private-files-inventory.csv"><code>logs/forms-web/private-files-inventory.csv</code></a>: what's in the private files directory</li><li><a href="logs/forms-web/watchdog-summary.md"><code>logs/forms-web/watchdog-summary.md</code></a>: the CMS's own audit summary</li></ul>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-15 16:56 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0218</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 70 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 70 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 70 rows</li><li><a href="../../enrichment/virustotal-file.csv"><code>../../enrichment/virustotal-file.csv</code></a>: VirusTotal (file), 3 rows</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 5 rows</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Was the server compromised? What exactly is happening?</li><li>How do the files get there without anyone submitting the form? What does <code>_sid_</code> tell you?</li><li>Why do CAPTCHA and the honeypot field not stop it?</li><li>Rate it: what is the real risk, and what would you fix first?</li></ol>
+<h2>What happened</h2>
+<p>On 2026-03-15 the communications office emailed us. When they searched online for Harborview's name, the results included pages like <code>forms.harborview.example/system/files/webform/contact/_sid_/free-movies-streaming-2026-995.pdf</code>. They asked: "Have we been hacked?"</p>
+<p><code>forms.harborview.example</code> is the site that holds Harborview's online forms, such as the contact form. It runs on a CMS (content management system: the software that builds and runs the site). The contact form lets people attach a file.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Did anyone break into the server itself, or is something else going on? What exactly is happening?</li><li>How do the files get there, when nobody seems to have sent in the form?</li><li>Every one of these file paths contains <code>_sid_</code>. What does that tell you?</li><li>The contact form has a CAPTCHA (a "prove you're human" test) and a honeypot field (a hidden field that only automated tools fill in). Why don't they stop this?</li><li>How serious is it? What is the real risk, and what would you fix first?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>Every request to the forms site</strong>: <a href="logs/forms-web/access.log"><code>logs/forms-web/access.log</code></a>, one line per request, 03-02 → 03-15, times in UTC (Coordinated Universal Time, shown as <code>+0000</code>). Each line has the visitor's address, the time, the request (GET fetches a page or file, POST sends data to the site, then the path and anything after the <code>?</code>), the status code (200 means OK), the size of the reply in bytes, the referrer (the page the visitor came from) and the user agent (the browser or tool that made the request).</li><li><strong>Files in the site's private files folder</strong>: <a href="logs/forms-web/private-files-inventory.csv"><code>logs/forms-web/private-files-inventory.csv</code></a>, one row per file (path, size, the file type the server detected, upload time, whether the CMS marks the file as temporary, and which form submission it belongs to).</li><li><strong>The CMS's own audit summary</strong>: <a href="logs/forms-web/watchdog-summary.md"><code>logs/forms-web/watchdog-summary.md</code></a>, the site admin's summary of the CMS log ("watchdog" is that log's name) for 03-02 → 03-15: sign-ins, changes, errors, scheduled jobs and file counts.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 16:56 UTC on 2026-03-15. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0218</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Files: <a href="../../enrichment/virustotal-file.csv"><code>virustotal-file.csv</code></a></li><li>Browsers and tools seen (user agents): <a href="../../enrichment/useragent-parse.csv"><code>useragent-parse.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-15 16:56 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-15 16:56 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

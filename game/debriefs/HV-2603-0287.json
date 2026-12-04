@@ -1,103 +1,103 @@
 {
  "ticket": "HV-2603-0287",
  "folder": "tickets/HV-2603-0287_mass-download-alerts-two-accounts",
- "verdict": "A's alert is a new laptop's first OneDrive sync (routine); B's session was replayed from a VPN exit to browse, share and download Finance-HR files (contain now).",
- "summary": "A got a new laptop on 03-10; its first sync pulled 2,125 files through the OneDrive sync client on a compliant, freshly enrolled device from the office. B signed in at home on 03-11 with MFA; 29 hours later the same session was used from a VPN exit in a browser with no new sign-in. That session made an Anyone link on the Payroll folder and downloaded 412 files in bursts, and the link was then used from a cloud server for 61 more.",
+ "verdict": "A's alert is a new laptop copying down A's files for the first time: routine. B's signed-in session was reused 29 hours later from a VPN, in another browser with no new sign-in, to share and download Finance-HR files, which then left the organisation. That's a stolen session: contain it now, and ask B to confirm it wasn't them.",
+ "summary": "A got a new laptop on 03-10. Its first OneDrive sync (the app that copies a person's cloud files onto their computer) pulled down 2,125 files, from the office, on a freshly set-up company laptop. B signed in at home on the evening of 03-10 (03:12 UTC on 03-11) and completed MFA. 29 hours later, the same session was used from a VPN in a different browser, with no new sign-in. That session made an 'Anyone' link (a link that works for anyone who has it, no sign-in needed) on the Payroll folder and downloaded 412 files in three bursts. The link was then used from a cloud server to download 61 more. How the session was copied isn't in these logs; B's personal home computer is the likely place to look.",
  "timeline": [
   {
    "t": "2026-03-10T15:31:07Z",
-   "what": "HV-LT-0418 enrolled in Intune for A, compliant",
+   "what": "A's new laptop HV-LT-0418 is set up in Intune and meets the company's rules.",
    "source": "intune-devices",
    "file": "logs/intune-devices.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T15:46:22Z",
-   "what": "A signs in to Windows on the new laptop (Windows Hello) from the org egress",
+   "what": "A signs in to Windows on the new laptop (Windows Hello, a face or PIN sign-in) from the office.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T16:02:44Z",
-   "what": "First sync starts: FileSyncDownloadedFull, OneDrive SyncEngine, same session",
+   "what": "The first sync starts: FileSyncDownloadedFull by the OneDrive sync app, in the same session as the Windows sign-in.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T17:12:14Z",
-   "what": "First sync ends after 2,125 files",
+   "what": "The first sync ends after 2,125 files.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T17:35:14Z",
-   "what": "Alert 1 (High): 2,125 downloads for A",
+   "what": "Alert 1 (High): 2,125 downloads for A.",
    "source": "cloud-app-events",
    "file": "logs/mdca-alerts.csv",
    "lane": "context"
   },
   {
    "t": "2026-03-11T03:12:48Z",
-   "what": "B signs in from home on a personal PC with password + Authenticator; this session is the one reused later",
+   "what": "B signs in from home on a personal computer with a password and a phone approval. This is the session that gets reused later.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "org"
   },
   {
    "t": "2026-03-12T08:41:34Z",
-   "what": "Same SessionId used non-interactively from a VPN exit, Chrome, MFA satisfied by claim",
+   "what": "The same SessionId is used in the background from a VPN, in Chrome. The MFA step is marked as already done ('satisfied by claim'), so nobody approved anything new.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T08:43:00Z",
-   "what": "Browsing the Finance-HR site in a browser (PageViewed / FileAccessed)",
+   "what": "Someone browses the Finance-HR site in a web browser (PageViewed, FileAccessed).",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T09:04:37Z",
-   "what": "Anyone link created on Shared Documents/Payroll (arrives in the log ~55 min later)",
+   "what": "An 'Anyone' link is made on Shared Documents/Payroll. Its record reaches the log about 55 minutes later.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T09:12:05Z",
-   "what": "Download burst 1 (150 files), browser user agent",
+   "what": "Download burst 1 (150 files), from a web browser.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T09:27:41Z",
-   "what": "Download burst 2 (140 files)",
+   "what": "Download burst 2 (140 files).",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T09:44:12Z",
-   "what": "Download burst 3 (122 files)",
+   "what": "Download burst 3 (122 files).",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T09:52:19Z",
-   "what": "Anyone link used from a cloud VPS, 61 anonymous downloads",
+   "what": "The 'Anyone' link is used from a cloud server: 61 downloads with no account attached.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-12T09:58:30Z",
-   "what": "Alert 2 (Medium): 412 downloads for B",
+   "what": "Alert 2 (Medium): 412 downloads for B.",
    "source": "cloud-app-events",
    "file": "logs/mdca-alerts.csv",
    "lane": "context"
@@ -105,131 +105,131 @@
  ],
  "evidence": [
   {
-   "claim": "A's downloads are the sync client",
+   "claim": "A's downloads were made by the OneDrive sync app.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
-   "how": "UserId == A; group by Operation, UserAgent, AppAccessContext.ClientAppName",
-   "proves": "all 2,125 are FileSyncDownloadedFull from OneDrive SyncEngine (SkyDriveSync UA)"
+   "how": "Filter UserId to A, then group by Operation, UserAgent and AppAccessContext.ClientAppName.",
+   "proves": "All 2,125 are FileSyncDownloadedFull by OneDrive SyncEngine, with the sync app's own user agent (SkyDriveSync)."
   },
   {
-   "claim": "A's sync ran on the new laptop the morning it was handed over",
+   "claim": "A's sync ran on the new laptop, the morning it was handed over.",
    "source": "intune-devices",
    "file": "logs/intune-devices.csv",
-   "how": "match DeviceDetail.deviceId of A's 03-10 sign-in to Azure AD Device ID",
-   "proves": "HV-LT-0418, enrolled 15:31 UTC, compliant: 8:30 am Pacific in the service desk note"
+   "how": "Take the deviceId from DeviceDetail on A's 03-10 Windows sign-in and find it in the Azure AD Device ID column.",
+   "proves": "It's HV-LT-0418, set up at 15:31 UTC and meeting the rules: 8:30 am Pacific, as the service desk note says."
   },
   {
-   "claim": "B's session was reused, not newly signed in",
+   "claim": "B's session was reused, not started fresh.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
-   "how": "filter SessionId == B's home session; compare IPAddress, UserAgent",
-   "proves": "same full SessionId from home (Edge) and from a VPN exit (Chrome) 29 h later; no interactive row from the VPN exit"
+   "how": "Filter SessionId to the one from B's home sign-in, then compare IPAddress and UserAgent.",
+   "proves": "The same full SessionId appears from home (Edge) and, 29 hours later, from a VPN (Chrome). There is no interactive sign-in from the VPN address."
   },
   {
-   "claim": "No new MFA for the VPN-exit activity",
+   "claim": "No new MFA was done for the activity from the VPN.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
-   "how": "AuthenticationDetails on the VPN-exit rows",
-   "proves": "'MFA requirement satisfied by claim in the token': the token from the 03-11 home sign-in"
+   "how": "Read AuthenticationDetails on the rows from the VPN address.",
+   "proves": "'MFA requirement satisfied by claim in the token': the session is riding on the MFA done at home on 03-11 (UTC)."
   },
   {
-   "claim": "B's downloads came from a browser, not a sync client",
+   "claim": "B's downloads came from a web browser, not a sync app.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
-   "how": "UserId == B, Operation == FileDownloaded, ClientIP == VPN exit",
-   "proves": "412 rows, Chrome UA, ClientAppName Office 365 SharePoint Online, AADSessionId = the replayed session"
+   "how": "Filter UserId to B, Operation to FileDownloaded, and ClientIP to the VPN address.",
+   "proves": "412 rows, a Chrome user agent, ClientAppName 'Office 365 SharePoint Online', and the AADSessionId of the reused session."
   },
   {
-   "claim": "The device was unmanaged",
+   "claim": "The computer used wasn't a company device.",
    "source": "intune-devices",
    "file": "logs/intune-devices.csv",
-   "how": "DeviceDetail.deviceId on the replayed rows vs the inventory",
-   "proves": "empty device ID; B's only Intune device is the work laptop, which never used this session"
+   "how": "Compare the deviceId in DeviceDetail on the reused session's rows with the device list.",
+   "proves": "The device ID is empty. B's only company device is the work laptop, which never used this session."
   },
   {
-   "claim": "An Anyone link was made and used",
+   "claim": "An 'Anyone' link was made, then used.",
    "source": "unified-audit",
    "file": "logs/unified-audit-log.jsonl",
-   "how": "Operation in (SharingSet, AnonymousLinkCreated, AnonymousLinkUsed); sort by CreationTime",
-   "proves": "link on Payroll created from the VPN exit, used 48 min later from a different hosting address"
+   "how": "Filter Operation to SharingSet, AnonymousLinkCreated and AnonymousLinkUsed, and sort by CreationTime.",
+   "proves": "The link on Payroll was made from the VPN address and used 48 minutes later from a different address, a cloud server."
   }
  ],
  "reasoning": [
   {
-   "question": "Two alerts, same policy: what is each one actually counting?",
+   "question": "Two alerts of the same type: what is each one actually counting?",
    "looked_at": "cloud-app-events",
-   "found": "A: 2,125 files on 03-10 from the org egress. B: 412 on 03-12 from a VPN exit plus a Microsoft address.",
-   "so": "The count can't rank them; look at the shape of each account's downloads."
+   "found": "A: 2,125 files on 03-10, from the office address. B: 412 files on 03-12, from a VPN address and a Microsoft address.",
+   "so": "The count can't tell you which one matters. Look at what each account's downloads looked like."
   },
   {
-   "question": "What operation, app and user agent produced A's count?",
+   "question": "Which action, app and user agent made A's count?",
    "looked_at": "unified-audit",
-   "found": "All FileSyncDownloadedFull from OneDrive SyncEngine, org egress, A's own OneDrive and team library.",
-   "so": "Looks like a sync client pulling everything; check whether something explains a full re-sync."
+   "found": "All FileSyncDownloadedFull by the OneDrive sync app, from the office, from A's own OneDrive and the Facilities team's files.",
+   "so": "It looks like a sync app copying everything down. Is there a reason it would start from scratch that day?"
   },
   {
    "question": "Is there a reason A's sync would start from zero that day?",
    "looked_at": "team-notes",
-   "found": "Laptop swap handed over ~8:30 am Pacific on 03-10, known folders + Facilities library.",
-   "so": "Confirm the device and time independently rather than trusting the note."
+   "found": "A's laptop was replaced. It was handed over at about 8:30 am Pacific on 03-10, set to sync A's folders and the Facilities library.",
+   "so": "Check the device and the time in the logs rather than taking the note's word for it."
   },
   {
-   "question": "Does the device and sign-in line up with the note?",
+   "question": "Do the device and sign-in records match the note?",
    "looked_at": "intune-devices",
-   "found": "New laptop enrolled 15:31 UTC (8:31 PDT), compliant, Windows Hello sign-in at 15:46, sync 16:02 on the same session.",
-   "so": "A is routine. Turn to B, where the shape is different."
+   "found": "New laptop set up at 15:31 UTC (8:31 Pacific) and meeting the rules. Windows Hello sign-in at 15:46, sync from 16:02, all in the same session.",
+   "so": "A is routine. Turn to B, where the downloads look different."
   },
   {
    "question": "What did B's 03-12 activity look like?",
    "looked_at": "unified-audit",
-   "found": "Browser (Chrome) FileAccessed / FileDownloaded on Finance-HR from a VPN exit at 01:41 Pacific, in three bursts; B's normal use is daytime from the office in Edge.",
-   "so": "Find how that browser got a session for B."
+   "found": "Web-browser (Chrome) file opens and downloads on Finance-HR from a VPN address, starting about 01:41 Pacific, with the downloads in three bursts. B normally uses that site in the daytime, from the office, in Edge.",
+   "so": "Find out how that browser got a session for B."
   },
   {
-   "question": "Was there a sign-in from that address?",
+   "question": "Did anyone sign in from that address?",
    "looked_at": "entra-signins-interactive",
-   "found": "None. B's last interactive sign-in outside the office was 03-11 03:12 UTC from home, with MFA, on a device with no ID.",
-   "so": "Check whether the VPN-exit activity rides on that session."
+   "found": "No. B's last sign-in outside the office was at home, 03-11 03:12 UTC, with MFA, on a device with no device ID.",
+   "so": "Check whether the VPN activity is riding on that home session."
   },
   {
-   "question": "Which session did the VPN-exit token use?",
+   "question": "Which session did the VPN activity use?",
    "looked_at": "entra-signins-noninteractive",
-   "found": "The exact same SessionId as the home sign-in, Chrome instead of Edge, MFA satisfied by claim, no device ID.",
-   "so": "Session replay: the home session's token was taken and reused. Look for anything that outlives a revoke."
+   "found": "The exact SessionId of the home sign-in, but in Chrome instead of Edge, with MFA marked as already done, and no device ID.",
+   "so": "Same session, different browser and place, no sign-in: most likely stolen and reused. Look for anything that keeps working after the session is cut off."
   },
   {
-   "question": "Did the session change sharing?",
+   "question": "Did the session change who can open files?",
    "looked_at": "unified-audit",
-   "found": "SharingSet + AnonymousLinkCreated on the Payroll folder at 09:04 (arrived 55 min late), then AnonymousLinkUsed from a cloud VPS with 61 more downloads.",
-   "so": "Remove the link first, then revoke sessions and reset; the files are with an outside party."
+   "found": "SharingSet and AnonymousLinkCreated on the Payroll folder at 09:04 (the records arrived 55 minutes late). Then AnonymousLinkUsed from a cloud server, with 61 more downloads.",
+   "so": "Remove the link first, then cut off the sessions and reset the password. The files are already with someone outside."
   },
   {
    "question": "What are the Microsoft addresses in B's activity and in the alert?",
    "looked_at": "tier1-enrichment",
-   "found": "Microsoft backend: Office for the web previews (same AADSessionId) and the app@sharepoint crawler.",
-   "so": "Service acting; don't block or report them. The only actor addresses are the VPN exit and the VPS."
+   "found": "Microsoft's own servers: Office for the web making file previews (with the same session ID) and the app@sharepoint service account.",
+   "so": "That's Microsoft's service at work. Don't block or report those addresses. The only addresses to act on are the VPN and the cloud server."
   }
  ],
  "decoy": {
   "what": "A's alert: 2,125 files in about 70 minutes, rated High.",
-  "why_misleading": "It's about 5 times B's count and has the higher severity, so it gets worked first.",
-  "how_ruled_out": "Sync client app + UA, org egress, Intune enrolment that morning, Windows Hello sign-in on the same session, and the service desk's laptop-swap ticket."
+  "why_misleading": "It's about 5 times B's count and has the higher severity, so it's the one you'd pick up first.",
+  "how_ruled_out": "The sync app and its user agent, the office address, the laptop set up that morning, a Windows Hello sign-in in the same session, and the service desk's laptop-replacement ticket."
  },
  "traps": [
-  "The bigger count is the routine one: rank by shape (app, user agent, address, session), not volume.",
-  "Unified audit events arrive late and out of order: sort on CreationTime, not TimeGenerated or file order.",
-  "Microsoft backend IPs (Office for the web previews, app@sharepoint) are the service acting, even when they carry the user's session ID.",
-  "Sync engine vs browser: FileSyncDownloadedFull + SkyDriveSync UA vs FileDownloaded + a browser UA.",
-  "The service desk note is in Pacific time (PDT from 03-08); the logs are UTC.",
-  "The alert count leaves out the anonymous downloads through the link."
+  "The bigger count is the routine one. Judge by what the downloads look like (app, user agent, address, session), not by how many there are.",
+  "Audit records reach the log late and out of order. Sort on CreationTime, not TimeGenerated or the order in the file.",
+  "Microsoft's own addresses (Office for the web previews, app@sharepoint) are Microsoft's service at work, even when they carry the person's session ID.",
+  "Sync app or browser: FileSyncDownloadedFull with the SkyDriveSync user agent is the sync app; FileDownloaded with a browser user agent is someone using a web browser.",
+  "The service desk note is in Pacific time (summer time, UTC-7, from 03-08). The logs are UTC.",
+  "The alert's count leaves out the downloads made through the 'Anyone' link."
  ],
- "lesson": "A mass-download alert ranks by volume; analysts rank by shape. A known sync client on a freshly enrolled device is routine; a browser session with no sign-in of its own is not, whatever the count.",
+ "lesson": "A mass-download alert ranks by how many files; an analyst ranks by what the activity looks like. A known sync app on a freshly set-up company laptop is routine. A browser session that never signed in on its own is not, whatever the count.",
  "next_steps": [
-  "Delete the Anyone link on Finance-HR Payroll and review all sharing on that site",
-  "Revoke B's sessions and refresh tokens, then reset B's password",
-  "Talk to B about the personal home PC; keep it off company resources until checked",
-  "Notify the Finance and HR data owners about the files that left",
-  "Restrict Anyone links and require compliant devices or token protection for SharePoint",
-  "Close A's alert as a first sync; no action on A or the new laptop"
+  "Delete the 'Anyone' link on the Finance-HR Payroll folder and review all sharing on that site.",
+  "Cut off all of B's sessions and sign-in tokens, then reset B's password.",
+  "Talk to B about the personal home computer. Keep it off company resources until it has been checked.",
+  "Tell the Finance and HR owners of the files that they left the organisation.",
+  "Limit 'Anyone' links, and require company devices or token protection for SharePoint.",
+  "Close A's alert as a first sync. No action on A or the new laptop."
  ]
 }

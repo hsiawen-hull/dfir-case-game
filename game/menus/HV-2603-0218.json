@@ -6,30 +6,34 @@
   {
    "id": "file-inventory",
    "name": "File listing / integrity snapshot",
+   "plain": "A list of the files that were on a server at one moment.",
    "files": [
     "logs/forms-web/private-files-inventory.csv"
    ],
-   "here": "76 rows: files in the forms site's private files directory with size, detected type, upload time, whether the file entity is temporary and which submission it belongs to."
+   "here": "73 rows, one per file in part of the forms site's private files folder (the folder holds 116 files in all): size, the file type the server detected, upload time, whether the CMS marks the file as temporary, and which form submission it belongs to."
   },
   {
    "id": "linux-web-logs",
    "name": "Linux web server access log (Apache / nginx)",
+   "plain": "Requests to a Linux web server.",
    "files": [
     "logs/forms-web/access.log"
    ],
-   "here": "3,047 combined-format requests to the forms site, from 02/Mar into late March, times in +0000. Filter on the request line (method, path, query), the referrer and the user agent."
+   "here": "2,895 requests to the forms site, one per line, from 02/Mar until the ticket was opened on 15/Mar, times in UTC (+0000). Filter on the request (method, path, and anything after the ?), the referrer (the page the visitor came from) and the user agent (the browser or tool)."
   },
   {
    "id": "app-auth-log",
    "name": "Application authentication log",
+   "plain": "The application's own sign-in log.",
    "files": [
     "logs/forms-web/watchdog-summary.md"
    ],
-   "here": "The site admin's summary of the CMS's own audit log for 03-02 to 03-15: logins, users, modules, configuration, PHP errors, cron and file counts."
+   "here": "The site admin's summary of the CMS's own audit log for 03-02 to 03-15: sign-ins, users, add-ons (modules), settings, PHP errors, scheduled jobs (cron) and file counts."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/abuseipdb-check.csv",
@@ -38,19 +42,19 @@
     "../../enrichment/virustotal-file.csv",
     "../../enrichment/useragent-parse.csv"
    ],
-   "here": "Tier 1's lookups at 03-15 16:56 UTC: 70 addresses, 3 file hashes and 5 user agents. Filter on ticket = HV-2603-0218."
+   "here": "The first-line analyst's lookups at 16:56 UTC on 03-15: 70 addresses, 3 file fingerprints (hashes) and 5 user agents. In each file keep only the rows where ticket is HV-2603-0218."
   }
  ],
  "not_collected": [
   {
    "id": "app-service-console",
    "name": "Azure App Service console and platform logs",
-   "why": "The forms site runs on a Linux VM, not App Service; its PHP error log wasn't collected, and the watchdog summary reports no new PHP errors."
+   "why": "The forms site runs on a Linux virtual machine, not on Azure App Service. Its PHP error log wasn't collected, and the watchdog summary reports no new PHP errors."
   },
   {
    "id": "waf-logs",
    "name": "Web application firewall logs (Front Door / Application Gateway)",
-   "why": "There's no web application firewall in front of the forms site."
+   "why": "There's no web application firewall (a filter that blocks harmful-looking requests) in front of the forms site."
   }
  ]
 }

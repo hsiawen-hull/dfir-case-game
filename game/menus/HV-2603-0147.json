@@ -1,54 +1,60 @@
 {
  "ticket": "HV-2603-0147",
  "folder": "tickets/HV-2603-0147_user-reported-email-and-link-request",
- "title": "Reported phish + a link request",
+ "title": "Suspicious \"HR file share\" email, and a website link request",
  "sources": [
   {
    "id": "artifacts",
    "name": "Original artefacts (emails, documents, letters)",
+   "plain": "The original emails, documents or letters, as received.",
    "files": [
     "artifacts/reported-message.eml",
     "artifacts/Q1-Compensation-Review.pdf",
     "artifacts/forwarded-link-request.eml",
     "artifacts/studyharbor-guides-site-notes.md"
    ],
-   "here": "The two messages as received (.eml with full headers), the PDF the reporter downloaded, and Tier 1's notes on the outside website. Read the PDF as text: look for /Annot and /URI objects. Never open it in a viewer or visit its links."
+   "here": "The two emails exactly as received (with all their technical headers), the PDF the reporter downloaded, and the first-line analyst's notes on the study-guide website. Read the PDF as plain text: links inside a PDF show up as /URI entries. Don't open it in a PDF reader or visit any link."
   },
   {
    "id": "email-events",
    "name": "Defender for Office 365 email events",
+   "plain": "One row per email delivered to the organisation.",
    "files": [
     "logs/email-events.csv"
    ],
-   "here": "265 delivery rows for the tenant, 03-02 to 03-15. Filter on SenderFromAddress or Subject to find every copy of a message and who got it; AuthenticationDetails holds SPF, DKIM and DMARC."
+   "here": "265 rows, one per email delivered to Harborview from 03-02 to 03-15. Search the sender or the subject to find every copy of a message and who got it. The AuthenticationDetails column shows whether the sending server passed the standard sender checks."
   },
   {
    "id": "email-urls",
    "name": "URLs in email",
+   "plain": "Links found inside emails.",
    "files": [
     "logs/email-url-info.csv"
    ],
-   "here": "9 URLs pulled from 5 message bodies on 03-10 and 03-12. Join to the delivery rows on NetworkMessageId and compare the URL paths per recipient."
+   "here": "9 links found inside 5 emails on 03-10 and 03-12. Each row has the link and the email's NetworkMessageId (an ID for one delivered email, also a column in email-events.csv)."
   },
   {
    "id": "url-clicks",
    "name": "Safe Links click events",
+   "plain": "Clicks on links in emails.",
    "files": [
     "logs/url-click-events.csv"
    ],
-   "here": "Safe Links click records for the window (a single row). Match Url and AccountUpn back to the messages."
+   "here": "Clicks on links in emails during these two weeks (there's only one row): the link, who clicked it, and whether it was allowed."
   },
   {
    "id": "app-signin-summary",
    "name": "Enterprise application sign-in summary",
+   "plain": "Which apps people at the organisation sign in to, and how often.",
    "files": [
     "logs/tenant-signin-apps.csv"
    ],
-   "here": "5 rows: every application ID the tenant's users signed in to during the window, with counts. Compare any client_id you find elsewhere against this list."
+   "here": "5 rows: a summary of the apps people at Harborview signed in to during these two weeks, with each app's ID (AppId) and how often."
   },
   {
    "id": "tier1-enrichment",
-   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "name": "First-line analyst's lookups (Tier 1)",
+   "plain": "Lookups the first-line analyst (Tier 1) ran on the addresses, websites and files.",
    "files": [
     "../../enrichment/ip-intel.csv",
     "../../enrichment/whois-domains.csv",
@@ -63,19 +69,19 @@
     "../../enrichment/abuseipdb-check.csv",
     "../../enrichment/greynoise-community.csv"
    ],
-   "here": "Tier 1's lookups run at 03-12 19:37 UTC: 4 addresses, 3 domains, 5 URLs and the PDF's hash. Filter every file on ticket = HV-2603-0147; ip-intel.csv covers every address."
+   "here": "The first-line analyst's lookups at 19:37 UTC on 03-12: 4 addresses, 3 websites, 5 links and the PDF. In each file keep only the rows where ticket is HV-2603-0147. ip-intel.csv says who owns every address."
   }
  ],
  "not_collected": [
   {
    "id": "entra-signins-interactive",
    "name": "Entra ID sign-in logs (interactive)",
-   "why": "The mail team attached mail telemetry and the tenant-wide app summary only. Per-user sign-in rows for the recipients would have to be requested from the identity team."
+   "why": "The email team sent email records and the app summary only. Each person's own sign-in records would have to be requested from the identity team."
   },
   {
    "id": "entra-audit",
    "name": "Entra ID audit logs",
-   "why": "The directory audit (consent grants, new service principals) wasn't exported for this ticket. Ask for AuditLogs filtered on 'Consent to application' if an app ID needs checking."
+   "why": "The directory change log (which would show anyone approving an app's access) wasn't exported for this ticket. You'd ask for it if an app ID needed checking."
   }
  ]
 }

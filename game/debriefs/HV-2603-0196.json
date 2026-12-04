@@ -1,103 +1,96 @@
 {
  "ticket": "HV-2603-0196",
  "folder": "tickets/HV-2603-0196_defender-aitm-incident",
- "verdict": "silas.winterbourne was not taken over; this is a failed password spray. beatrix.lindqvist's password was guessed correctly and stopped only by MFA.",
- "summary": "118 attempts from 55 addresses against silas.winterbourne all failed at the password step (50126 wrong password, 50053 locked), using python-requests and rotating first-party client IDs. No spray address ever appears in the non-interactive log, so no token was issued. The 'Azure CLI app' is the client ID the tool claimed, not a consent grant. One attempt against beatrix.lindqvist returned 50074 with 'Correct password'.",
+ "verdict": "silas.winterbourne's account was not taken over: all 118 recorded attempts in a password-guessing run (a password spray) failed at the password step. But the same run sent beatrix.lindqvist's correct password, and only the MFA step stood in the way.",
+ "summary": "There were 118 attempts on silas.winterbourne from 55 addresses. Every one failed at the password step: 50126 is a wrong password and 50053 is a locked account. The tool sent its requests with python-requests (a programming library) and kept switching between Microsoft's own app IDs. None of the guessing addresses shows up in the background log either, so nothing suggests a token (the pass Microsoft hands out after a successful sign-in) was used from them. The failed results are the main evidence; missing background rows couldn't prove it on their own. The 'Azure CLI app' is just the app ID the tool claimed to be, not an app anyone approved. One attempt on beatrix.lindqvist came back 50074 with 'Correct password'.",
  "timeline": [
   {
    "t": "2026-03-05T16:39:00Z",
-   "what": "silas.winterbourne's normal use: home 198.18.51.176, SessionId 007fc419-...",
+   "what": "silas.winterbourne's normal use: home address 198.18.51.176, SessionId 007fc419-...",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
    "lane": "org"
   },
   {
    "t": "2026-03-06T03:30:02Z",
-   "what": "First attempt on silas: Azure CLI client, python-requests, from 198.18.242.218; 50053.",
+   "what": "First attempt on silas: the Azure CLI app ID and python-requests, from 198.18.242.218. Result 50053 (account locked).",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-07T12:13:41Z",
-   "what": "Attempt from Tor exit 198.18.249.199 (OfficeHome, browser UA); 50126.",
+   "what": "Attempt from 198.18.249.199, a Tor exit (Tor is a network that hides the sender's real address), as OfficeHome with a browser user agent. Result 50126.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-07T16:44:50Z",
-   "what": "198.18.73.144 (AT&T residential, one of the incident's IPs) tries beatrix.lindqvist; 50126.",
+   "what": "198.18.73.144 (an AT&T home address, and one of the two addresses the incident names) tries beatrix.lindqvist. Result 50126.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-09T04:12:40Z",
-   "what": "beatrix.lindqvist from 198.18.158.247: 50074, step detail 'Correct password'. The password works; MFA stopped it.",
+   "what": "beatrix.lindqvist from 198.18.158.247: result 50074, with the step detail 'Correct password'. The password worked; MFA stopped it.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-10T15:02:10Z",
-   "what": "lucian.thornbury runs az login from the office egress (azsdk-python-identity): 50126, a typo.",
+   "what": "lucian.thornbury runs az login (signing in to Azure CLI) from the office's internet address, with azsdk-python-identity. Result 50126: a mistyped password.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T15:02:55Z",
-   "what": "lucian.thornbury: 50076, MFA required.",
+   "what": "lucian.thornbury: 50076, MFA needed.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T15:03:31Z",
-   "what": "lucian.thornbury: success. Normal admin use of the same client ID.",
+   "what": "lucian.thornbury: success. Normal admin use of the same app ID.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-10T17:01:47Z",
-   "what": "198.18.143.4 sends Azure CLI and, one second later, Azure AD Connect attempts for silas: one tool rotating client IDs.",
+   "what": "198.18.143.4 sends an Azure CLI attempt on silas and, half a second later, an Azure AD Connect one: one tool switching app IDs.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
-   "t": "2026-03-10T21:18:00Z",
-   "what": "beatrix.lindqvist registers security info (self-initiated). Worth confirming with her, given 03-09.",
-   "source": "entra-audit",
-   "file": "logs/entra-audit.jsonl",
-   "lane": "context"
-  },
-  {
    "t": "2026-03-13T09:40:59Z",
-   "what": "Burst starts: 12 attempts on silas, one new VPN address each, ~32 s apart.",
+   "what": "A burst starts: 12 attempts on silas, each from a different VPN address, about 32 seconds apart.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T09:46:52Z",
-   "what": "Last attempt of the burst; still 50126.",
+   "what": "Last attempt of the burst. Still 50126.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "lane": "actor"
   },
   {
-   "t": "2026-03-13T09:47:00Z",
-   "what": "Incident 41733 LastActivity; the incident is raised as 'Possible AiTM'.",
+   "t": "2026-03-13T09:46:52Z",
+   "what": "Incident 41733's LastActivity is the burst's last attempt. The incident is titled 'Possible AiTM'.",
    "source": "defender-incident",
    "file": "logs/defender-incident.json",
    "lane": "context"
   },
   {
    "t": "2026-03-15T22:33:00Z",
-   "what": "silas still working from home in the same SessionId.",
+   "what": "silas is still working from home in the same SessionId.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
    "lane": "org"
@@ -105,117 +98,117 @@
  ],
  "evidence": [
   {
-   "claim": "118 attempts on silas from 55 addresses: 97 x 50126 and 21 x 50053, no success.",
+   "claim": "118 attempts on silas from 55 addresses: 97 x 50126 (wrong password) and 21 x 50053 (locked), and no success.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
-   "how": "UserPrincipalName = silas.winterbourne and IPAddress != 198.18.51.176; count ResultType and distinct IPAddress.",
-   "proves": "Every attempt failed at the first factor; none reached MFA."
+   "how": "Filter UserPrincipalName = silas.winterbourne and IPAddress not 198.18.51.176. Count the ResultType values and the different IPAddress values.",
+   "proves": "Every attempt failed at the password step. None got as far as MFA."
   },
   {
-   "claim": "None of the 55 addresses appears in the non-interactive log.",
+   "claim": "None of the 55 addresses appears in the background (non-interactive) log.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
-   "how": "Join the spray IP list against IPAddress.",
-   "proves": "No token or session was ever issued to them."
+   "how": "Check each of those addresses against IPAddress in this file.",
+   "proves": "No sign of a token being used from those addresses. That backs up the failed results, but an absence can't prove on its own that no token was issued: a token can be used from a different address."
   },
   {
-   "claim": "All 24 of silas's successful rows come from home 198.18.51.176 in one SessionId.",
+   "claim": "All 24 of silas's successful rows come from home, 198.18.51.176, in one SessionId.",
    "source": "entra-signins-noninteractive",
    "file": "logs/entra-signins-noninteractive.csv",
-   "how": "Filter silas, ResultType = 0; group by IPAddress and SessionId.",
-   "proves": "His own activity is continuous and local."
+   "how": "Filter silas and ResultType = 0 in both sign-in files. Group by IPAddress and SessionId.",
+   "proves": "His own use is steady and from one place."
   },
   {
-   "claim": "The tool rotates Azure CLI, OfficeHome, Azure AD Connect, Azure PowerShell and AAD PowerShell client IDs, mostly with UserAgent python-requests/2.32.3.",
+   "claim": "The tool switches between the Azure CLI, OfficeHome, Azure AD Connect, Azure PowerShell and AAD PowerShell app IDs, mostly with UserAgent python-requests/2.32.3.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "how": "Group the failures by AppDisplayName and UserAgent.",
-   "proves": "A scripted password spray, not a proxy capturing a live session."
+   "proves": "That fits a script guessing passwords, not a fake page catching a live sign-in (which is what an AiTM attack would be)."
   },
   {
-   "claim": "The directory audit holds only 'User registered security info' and 'Update user' events.",
+   "claim": "The directory change log holds only 'User registered security info' and 'Update user' events.",
    "source": "entra-audit",
    "file": "logs/entra-audit.jsonl",
    "how": "List OperationName.",
-   "proves": "No evidence of a consent grant or new service principal in this window."
+   "proves": "No sign of anyone approving an app (a consent grant) or adding a new app identity (a service principal) in this window."
   },
   {
    "claim": "beatrix.lindqvist's 50074 at 04:12:40 on 03-09 carries authenticationStepResultDetail 'Correct password'.",
    "source": "entra-signins-interactive",
    "file": "logs/entra-signins-interactive.csv",
    "how": "Read AuthenticationDetails on that row.",
-   "proves": "Her password is known to the sprayer."
+   "proves": "Whoever runs the tool knows her password."
   },
   {
-   "claim": "198.18.249.199 is a Tor exit; the other spray addresses are consumer-VPN exits and hosting.",
+   "claim": "198.18.249.199 is a Tor exit. The other addresses used against silas are consumer VPN and hosting addresses.",
    "source": "tier1-enrichment",
    "file": "../../enrichment/ip-intel.csv",
-   "how": "Look up type for each address.",
-   "proves": "Which addresses can be blocked (Tor) and which are shared (VPN)."
+   "how": "Look up each address's type.",
+   "proves": "Which address you can block (Tor) and which are shared with ordinary users (VPN)."
   }
  ],
  "reasoning": [
   {
    "question": "What exactly does the incident claim?",
    "looked_at": "defender-incident",
-   "found": "'Possible AiTM', the account, 'Microsoft Azure CLI' as a suspicious cloud app, two IPs.",
-   "so": "That's the detection's hypothesis. Test whether any of this activity got a session."
+   "found": "'Possible AiTM', the account, 'Microsoft Azure CLI' as a suspicious cloud app, and two addresses.",
+   "so": "That's the alert's guess. Test whether any of this activity actually got a session."
   },
   {
    "question": "Did any attempt on silas succeed?",
    "looked_at": "entra-signins-interactive",
-   "found": "118 attempts, 55 addresses, all 50126 or 50053; python-requests with rotating client IDs.",
-   "so": "A failed spray at the password step. Make sure no token appeared anyway."
+   "found": "118 attempts from 55 addresses, all 50126 or 50053, sent by python-requests with switching app IDs.",
+   "so": "A failed password-guessing run, stopped at the password. Make sure no token appeared anyway."
   },
   {
-   "question": "Was any token issued to those addresses?",
+   "question": "Was a token issued to any of those addresses?",
    "looked_at": "entra-signins-noninteractive",
-   "found": "None of them appears; silas's own use is one home session all fortnight.",
-   "so": "silas was not taken over. Now the 'Azure CLI app'."
+   "found": "None of them appears in the background log. silas's own use is one home session for the whole two weeks.",
+   "so": "With every attempt failing and no token use from those addresses, nothing shows silas was taken over. Next, the 'Azure CLI app'."
   },
   {
    "question": "Is there a consent grant behind the 'suspicious Azure CLI app'?",
    "looked_at": "entra-audit",
-   "found": "No consent or service-principal operations; Azure CLI is the client the tool claimed.",
-   "so": "No evidence of consent abuse in this window. Who else did the infrastructure hit?"
+   "found": "No app approvals and no new app identities. Azure CLI is just the app ID the tool claimed.",
+   "so": "No evidence of consent abuse in this window. Who else did these addresses go after?"
   },
   {
-   "question": "Did the spray land anywhere else?",
+   "question": "Did the guessing work anywhere else?",
    "looked_at": "entra-signins-interactive",
    "found": "Other staff got 50126s, but beatrix.lindqvist got 50074 with 'Correct password'.",
-   "so": "Her password is compromised even though the row says Failure. Reset it."
+   "so": "Her password is known, even though the row says Failure. Reset it. Then sort out the real Azure CLI use."
   },
   {
-   "question": "Which Azure CLI use is legitimate?",
+   "question": "Which Azure CLI use is normal work?",
    "looked_at": "entra-signins-interactive",
-   "found": "lucian.thornbury from the office egress with azsdk-python-identity: typo, MFA, success.",
-   "so": "Normal admin use. Exclude by identity and egress, never by client ID."
+   "found": "lucian.thornbury, from the office address with azsdk-python-identity: a typo, MFA, then success.",
+   "so": "Normal admin work. Leave it out of alerts by person and office address, never by app ID. Finally, what can be blocked?"
   },
   {
    "question": "What can be blocked?",
    "looked_at": "tier1-enrichment",
-   "found": "One Tor exit; many shared consumer-VPN exits; one residential address.",
-   "so": "Block the Tor exit and tighten sign-in policy; monitor, don't block, the VPN and residential ranges."
+   "found": "One Tor exit, many shared consumer VPN addresses and one home address.",
+   "so": "Block the Tor exit and tighten the sign-in rules. Watch the VPN and home ranges, but don't block them."
   }
  ],
  "decoy": {
   "what": "The incident's 'AiTM' title and its 'suspicious Azure CLI app', plus a real admin's az login.",
-  "why_misleading": "A high-severity title and an app entity suggest a stolen session and a consent grant; an admin using the same client ID looks like part of the attack.",
-  "how_ruled_out": "No spray address ever got a token; the audit log has no consent operations; the admin signs in from the office egress with the SDK user agent and completes MFA."
+  "why_misleading": "A high-severity title and a named app suggest a stolen session and an approved app. An admin using the same app ID looks like part of the attack.",
+  "how_ruled_out": "Every attempt failed at the password step, and no guessing address shows up using a token. The change log has no app approvals. The admin signs in from the office address with the Azure SDK's user agent and completes MFA."
  },
  "traps": [
-  "50126 is a wrong password, 50053 a lockout, 50074 means the password was right and MFA was required.",
-  "A row marked Failure can hide a correct password: read AuthenticationDetails.",
-  "AppDisplayName is whatever client ID the caller presents; it isn't proof an app was granted anything.",
-  "Tokens show up in the non-interactive log; that's where a real takeover would appear.",
-  "Say 'no evidence of consent abuse in this export', not 'no consent abuse'."
+  "Know the codes: 50126 is a wrong password, 50053 a locked account, and 50074 means the password was right and MFA was then required.",
+  "A row marked Failure can hide a correct password. Read AuthenticationDetails.",
+  "AppDisplayName is whatever app ID the caller presents. It doesn't prove anyone approved an app.",
+  "Token use shows up in the background (non-interactive) log, so that's where a takeover would usually show. A missing row there supports a finding; it doesn't prove one on its own.",
+  "Say 'no evidence of consent abuse in this export', not 'no consent abuse'. The export covers only these two weeks."
  ],
- "lesson": "Read the result codes before the incident title: a spray that never passes the first factor issues no tokens, and the account at risk may be one the alert never named.",
+ "lesson": "Read the result codes before the incident title. A password-guessing run that never gets past the password never gets a token, and the account at risk may be one the alert never named.",
  "next_steps": [
-  "Reset beatrix.lindqvist's password and confirm her 03-10 security-info registration was hers.",
-  "Close silas.winterbourne as not compromised, with the evidence above.",
-  "Block the Tor exit 198.18.249.199; consider blocking legacy/ROPC flows in Conditional Access.",
-  "Don't block the consumer-VPN or residential ASNs; watch them.",
-  "Tune the detection to exclude admin az login by identity plus office egress, not by client ID."
+  "Reset beatrix.lindqvist's password, and check which MFA method stopped the attempt.",
+  "Close silas.winterbourne as not taken over, citing the evidence above.",
+  "Block the Tor exit 198.18.249.199. Consider blocking legacy sign-in and ROPC (a sign-in method where a script sends the username and password directly, with no web page) in Conditional Access, Microsoft's sign-in rules.",
+  "Don't block the consumer VPN or home internet providers. Watch them instead.",
+  "Tune the alert to leave out admin az login by person plus office address, not by app ID."
  ]
 }

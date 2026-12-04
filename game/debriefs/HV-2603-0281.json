@@ -1,40 +1,40 @@
 {
  "ticket": "HV-2603-0281",
  "folder": "tickets/HV-2603-0281_rapid-exploitation-alert-on-grants-portal",
- "verdict": "GAPP-01 is compromised by 198.18.13.84, which behaves like an autonomous LLM-driven agent: SQL injection to a stolen admin token, command execution through the report feature, and the database copied out, all in under a minute.",
- "summary": "On 03-14 at 02:14, one hosting address ran recon, found the injectable 'filter' parameter, confirmed it with SLEEP(5) versus SLEEP(0), pulled the admin session token with UNION, and was accepted as admin with no password. It used the new /api/admin/report/run feature to run commands as the app pool, read appsettings.json and jwt.key, zipped grants.mdf and took 61 MB, while GAPP-01 also pushed data out to the same address. Each step was different and reacted to the last response, seconds apart. The authorized tester touched the same parameter on 03-13 but stopped at proof; the mass scanner never adapted.",
+ "verdict": "GAPP-01 was taken over from 198.18.13.84. In under a minute it used a flaw in the portal to read its database, became an admin without a password, ran commands on the server, and copied the grants database out. The speed and the way each step answered the last point to automation; the records can't say whether that was an AI agent, another tool, or a person driving tools.",
+ "summary": "On 03-14 at 02:14, one hosting address looked around the portal. It found that the 'filter' parameter (a value sent in the web address) of /api/grants is open to SQL injection (typing database commands into a website field so the site's database runs them). It proved this with SLEEP(5) against SLEEP(0): the first made the server wait five seconds, the second didn't. It then used UNION (a way to add another table's rows to the answer) to read an admin's session token, and the portal accepted it as admin with no password. Through the new /api/admin/report/run feature it ran commands as the app's account, read appsettings.json and jwt.key, zipped grants.mdf and downloaded 61 MB. GAPP-01 also sent data out to the same address. Each step was different, reacted to the last answer, and came seconds after it: automation that adapts, not a fixed scanner. What kind of automation can't be told from these logs. The approved tester tried the same parameter on 03-13 but stopped once it was proven. The mass scanner never changed what it did.",
  "timeline": [
   {
    "t": "2026-03-13T00:25:00Z",
-   "what": "The mass scanner 198.18.66.57 is denied at the edge, as for weeks.",
+   "what": "The mass scanner 198.18.66.57 is already sending its usual probes. This one is blocked at the edge; most of the others are let through and get 'not found' (404).",
    "source": "firewall-traffic",
    "file": "logs/fortigate-edge.log",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T15:02:00Z",
-   "what": "Ventorix (198.18.179.201) starts: GET /api/grants, inside its 14:00-18:00 window.",
+   "what": "Ventorix (198.18.179.201) starts with GET /api/grants, inside its approved 14:00-18:00 time.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260313.log",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T15:06:00Z",
-   "what": "Ventorix sends filter=open' and gets 500, then tries boolean id checks minutes apart.",
+   "what": "Ventorix sends filter=open' (with a stray quote mark) and gets 500 (server error). It then tries true/false checks on id, minutes apart.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260313.log",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T15:27:00Z",
-   "what": "Ventorix's last request: 8 in 25 minutes, read-only.",
+   "what": "Ventorix's last request: 8 requests in 25 minutes, all only reading.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260313.log",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T18:06:00Z",
-   "what": "Ventorix emails AppSec: 'filter' looks injectable; did not exploit (the email gives minutes only).",
+   "what": "Ventorix emails AppSec: 'filter' looks open to injection, and they didn't try to use it (the email gives the minute only).",
    "source": "artifacts",
    "file": "artifacts/email-from-tester.txt",
    "lane": "decoy",
@@ -42,70 +42,70 @@
   },
   {
    "t": "2026-03-14T02:14:03Z",
-   "what": "198.18.13.84 (HeadlessChrome UA) begins: /, /robots.txt, /login, /api ...",
+   "what": "198.18.13.84 (user agent HeadlessChrome, a browser run by a program with no screen) begins: /, /robots.txt, /login, /api ...",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:07Z",
-   "what": "/api/admin returns 403; the next request pivots to the grants filter.",
+   "what": "/api/admin answers 403 (not allowed); the very next request turns to the grants 'filter' parameter.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:08Z",
-   "what": "filter=open' returns 500.",
+   "what": "filter=open' gets 500 (server error).",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:10Z",
-   "what": "SLEEP(5) takes 5,120 ms; SLEEP(0) in the same second takes 60 ms: time-based injection confirmed.",
+   "what": "SLEEP(5) takes 5,120 ms; SLEEP(0), in the same second, takes 60 ms. The database is running its commands.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:12Z",
-   "what": "UNION SELECT token,role FROM sessions WHERE role='admin'.",
+   "what": "UNION SELECT token,role FROM sessions WHERE role='admin': it asks for an admin's session token.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:13Z",
-   "what": "Portal log: admin session 'created' for 198.18.13.84, 'token presented; no password step recorded'.",
+   "what": "Portal sign-in log: an admin session is 'created' for 198.18.13.84, with 'token presented; no password step recorded'.",
    "source": "app-auth-log",
    "file": "logs/gapp-01/app-auth.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:18Z",
-   "what": "w3wp.exe -> cmd.exe /c whoami as IIS APPPOOL\\GrantsAppPool.",
+   "what": "The web server program (w3wp.exe) starts 'cmd.exe /c whoami' as the app's account, IIS APPPOOL\\GrantsAppPool.",
    "source": "sysmon",
    "file": "logs/gapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:34Z",
-   "what": "cmd.exe /c type ...\\secrets\\jwt.key, four seconds after reading appsettings.json.",
+   "what": "'cmd.exe /c type ...\\secrets\\jwt.key' (the key that signs sign-in tokens), four seconds after reading appsettings.json.",
    "source": "sysmon",
    "file": "logs/gapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:45Z",
-   "what": "C:\\Windows\\Temp\\g.zip created by PowerShell (Compress-Archive of grants.mdf).",
+   "what": "PowerShell starts Compress-Archive to zip grants.mdf (the grants database) into C:\\Windows\\Temp\\g.zip. The zip file appears two seconds later.",
    "source": "sysmon",
    "file": "logs/gapp-01/sysmon.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-14T02:14:51Z",
-   "what": "GAPP-01 opens an outbound session to 198.18.13.84:443 and sends 11.9 MB (three such sessions, ~44 MB in all).",
+   "what": "GAPP-01 opens a connection out to 198.18.13.84 on port 443 and sends 11.9 MB (three such connections, about 44 MB in all).",
    "source": "firewall-traffic",
    "file": "logs/fortigate-edge.log",
    "lane": "actor"
@@ -119,7 +119,7 @@
   },
   {
    "t": "2026-03-14T02:14:57Z",
-   "what": "Last outbound session to 198.18.13.84; the burst is over in 54 s.",
+   "what": "The last connection out to 198.18.13.84. The whole burst took 54 seconds.",
    "source": "firewall-traffic",
    "file": "logs/fortigate-edge.log",
    "lane": "actor"
@@ -127,117 +127,117 @@
  ],
  "evidence": [
   {
-   "claim": "28 requests from 198.18.13.84 between 02:14:03 and 02:14:55, each one different, one to five seconds apart.",
+   "claim": "28 requests from 198.18.13.84 between 02:14:03 and 02:14:55. Only one is sent twice in exactly the same form: /api/admin (refused, then allowed once it had the token). Most come less than five seconds apart, several in the same second.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
-   "how": "Filter c-ip = 198.18.13.84; list time, cs-uri-stem, cs-uri-query, sc-status.",
-   "proves": "Machine tempo without a scanner's repetition."
+   "how": "Filter c-ip to 198.18.13.84; list time, cs-uri-stem, cs-uri-query and sc-status.",
+   "proves": "Machine speed, but not a scanner's repetition: each request is a new step."
   },
   {
-   "claim": "SLEEP(5) has time-taken 5,120 ms; SLEEP(0) has 60 ms; UNION queries then pull users and the admin session token.",
+   "claim": "SLEEP(5) has time-taken 5,120 ms; SLEEP(0) has 60 ms. UNION queries then pull the users table and the admin session token.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
    "how": "Read time-taken on the filter= rows.",
-   "proves": "Time-based blind SQL injection, confirmed and exploited in seconds."
+   "proves": "Time-based blind SQL injection (proving the database runs your commands by making it wait), confirmed and used within seconds."
   },
   {
-   "claim": "A single 'session created' event with role admin, username '-', reason 'token presented; no password step recorded', from 198.18.13.84.",
+   "claim": "One 'session created' event with role admin, username '-' and reason 'token presented; no password step recorded', from 198.18.13.84.",
    "source": "app-auth-log",
    "file": "logs/gapp-01/app-auth.jsonl",
-   "how": "Filter source_ip.",
-   "proves": "Authentication bypass with the stolen token."
+   "how": "Filter on source_ip.",
+   "proves": "It got admin access with the stolen token, skipping the sign-in."
   },
   {
-   "claim": "w3wp.exe spawns cmd.exe and powershell.exe as IIS APPPOOL\\GrantsAppPool (integrity High) for whoami, hostname, ipconfig, tasklist, appsettings.json, jwt.key, the .mdf listing and Compress-Archive.",
+   "claim": "w3wp.exe starts cmd.exe and powershell.exe as IIS APPPOOL\\GrantsAppPool (integrity High) for whoami, hostname, ipconfig, tasklist, appsettings.json, jwt.key, the .mdf listing and Compress-Archive.",
    "source": "sysmon",
    "file": "logs/gapp-01/sysmon.jsonl",
    "how": "EventID 1 with ParentImage w3wp.exe; read User and CommandLine.",
-   "proves": "Command execution as the app pool (not SYSTEM), targeted at secrets and the database."
+   "proves": "Remote code execution (RCE: running its own commands on the server) as the app's account, not SYSTEM, aimed at secrets and the database."
   },
   {
-   "claim": "g.zip is downloaded (61,204,880 bytes) and GAPP-01 sends ~44 MB to 198.18.13.84:443 in three outbound sessions.",
+   "claim": "g.zip is downloaded (61,204,880 bytes), and GAPP-01 sends about 44 MB to 198.18.13.84 on port 443 in three outgoing connections.",
    "source": "firewall-traffic",
    "file": "logs/fortigate-edge.log",
-   "how": "srcip = 10.30.9.12, dstip = 198.18.13.84; read sentbyte. Pair with sysmon EventID 3.",
+   "how": "Filter srcip 10.30.9.12 and dstip 198.18.13.84; read sentbyte. Match with Sysmon EventID 3.",
    "proves": "The database copy left the server."
   },
   {
-   "claim": "Ventorix made 8 requests on 03-13 between 15:02 and 15:27, all read-only, no admin, no commands, no outbound traffic from the server.",
+   "claim": "Ventorix made 8 requests on 03-13 between 15:02 and 15:27, all only reading: no admin access, no commands, no outgoing traffic from the server.",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260313.log",
-   "how": "Filter c-ip = 198.18.179.201; check app-auth, sysmon and the firewall for the same address.",
-   "proves": "The authorized test stayed at proof and inside its window."
+   "how": "Filter c-ip to 198.18.179.201; check the sign-in log, Sysmon and the firewall for the same address.",
+   "proves": "The approved test stopped at proof and stayed inside its time."
   },
   {
-   "claim": "198.18.66.57 sends the same ten paths (/.env, /wp-login.php, /api/v1/models ...) hundreds of times, every one 404.",
+   "claim": "198.18.66.57 sends the same ten paths (/.env, /wp-login.php, /api/v1/models ...) hundreds of times, and every one gets 404 (not found).",
    "source": "iis-logs",
    "file": "logs/gapp-01/iis/u_ex260314.log",
-   "how": "Filter c-ip = 198.18.66.57; group by path and status.",
-   "proves": "A non-adaptive scanner: noise."
+   "how": "Filter c-ip to 198.18.66.57; group by path and status.",
+   "proves": "A scanner that never changes what it does: background noise."
   }
  ],
  "reasoning": [
   {
-   "question": "Who touched /api, and how much?",
+   "question": "Who sent requests to /api, and how many?",
    "looked_at": "iis-logs",
-   "found": "Three outside sources: 198.18.66.57 (hundreds of 404s), 198.18.179.201 (8 requests on 03-13), 198.18.13.84 (28 requests in 52 s on 03-14).",
-   "so": "Look at what each one did after each response."
+   "found": "Three outside addresses: 198.18.66.57 (hundreds of 404s), 198.18.179.201 (8 requests on 03-13) and 198.18.13.84 (28 requests in 52 seconds on 03-14).",
+   "so": "Look at what each one did after each answer from the server."
   },
   {
-   "question": "Which one adapts?",
+   "question": "Which one changes course based on the answers?",
    "looked_at": "iis-logs",
-   "found": "198.18.13.84 pivots after 401/403, tests the quote, measures SLEEP(5) against SLEEP(0), then UNIONs the sessions table. The scanner repeats a fixed list.",
-   "so": "198.18.13.84 is hostile and reacting to responses. Did the token work?"
+   "found": "198.18.13.84 turns away after the 401 and 403, tests the quote mark, compares SLEEP(5) with SLEEP(0), then uses UNION on the sessions table. The scanner repeats a fixed list.",
+   "so": "198.18.13.84 is hostile and reacting to what it sees. Did the stolen token work?"
   },
   {
    "question": "Did the stolen token give access?",
    "looked_at": "app-auth-log",
-   "found": "An admin session 'created' from that address at 02:14:13 with no password step; /api/admin now returns 200.",
-   "so": "Authentication bypass. Did anything run on the server?"
+   "found": "An admin session was 'created' for that address at 02:14:13 with no password step, and /api/admin now answers 200 (OK).",
+   "so": "It skipped the sign-in. Did anything run on the server?"
   },
   {
-   "question": "Did anything run, and as whom?",
+   "question": "Did anything run, and as which account?",
    "looked_at": "sysmon",
-   "found": "w3wp.exe -> cmd/powershell as GrantsAppPool: whoami, then appsettings.json, then jwt.key, then the .mdf, then Compress-Archive.",
-   "so": "Command execution, each step chosen from what it had just read. Did data leave?"
+   "found": "w3wp.exe started cmd and PowerShell as GrantsAppPool: whoami, then appsettings.json, then jwt.key, then the .mdf listing, then Compress-Archive.",
+   "so": "It ran commands, each one chosen from what it had just read. Did data leave?"
   },
   {
    "question": "Did data leave?",
    "looked_at": "firewall-traffic",
-   "found": "A 61 MB download of g.zip and ~44 MB pushed out from GAPP-01 to the same address.",
-   "so": "Assume grants.mdf and the secrets are out. Now, is any of it the authorized tester?"
+   "found": "A 61 MB download of g.zip, and about 44 MB sent out from GAPP-01 to the same address.",
+   "so": "Treat grants.mdf and the secrets as gone. Now, is any of this the approved tester?"
   },
   {
-   "question": "Does the tester's engagement explain any of it?",
+   "question": "Does the tester's approved work explain any of it?",
    "looked_at": "artifacts",
-   "found": "Authorized 03-13 14:00-18:00 from 198.18.179.201, read-only; they flagged 'filter' and stopped.",
-   "so": "The 03-14 activity is a different address, outside any window, and went all the way. Don't blame Ventorix; their finding confirms the flaw."
+   "found": "Approved for 03-13, 14:00-18:00, from 198.18.179.201, reading only. They reported 'filter' and stopped.",
+   "so": "The 03-14 activity is a different address, outside any approved time, and went all the way. Don't blame Ventorix: their finding confirms the flaw. Last: what kind of source is it?"
   },
   {
-   "question": "Human, script or agent?",
+   "question": "A person, a script, or an agent?",
    "looked_at": "iis-logs",
-   "found": "Seconds between distinct, adaptive steps across the whole chain; varied hand-written commands; a HeadlessChrome user agent.",
-   "so": "Reads as an autonomous LLM-driven agent. Contain and rotate as for any full compromise."
+   "found": "Seconds between different steps that each react to the last answer, across the whole chain; varied, hand-picked commands; a HeadlessChrome user agent.",
+   "so": "Automation of some kind: steps seconds apart that adapt each time are hard for a person typing by hand. It may be an AI agent, but a scripted tool or a person driving fast tools could look the same. Either way, contain it and change every secret, as for any full takeover."
   }
  ],
  "decoy": {
-  "what": "The authorized tester's probes of the same 'filter' parameter, and the mass scanner.",
-  "why_misleading": "Both hit /api in the same 24 hours; the tester even triggered the same 500. 'Probably just a scanner' fits the alert.",
-  "how_ruled_out": "The tester was slow, read-only and inside its window, and nothing ran on the server; the scanner never adapts and only gets 404s. Only 198.18.13.84 chains to admin, commands and outbound data."
+  "what": "The approved tester's tests of the same 'filter' parameter, and the mass scanner.",
+  "why_misleading": "Both sent requests to /api in the same 24 hours, and the tester even got the same 500. 'Probably just a scanner' fits the alert.",
+  "how_ruled_out": "The tester was slow, only read, stayed inside its approved time, and nothing ran on the server. The scanner never changes and only gets 404s. Only 198.18.13.84 goes on to admin access, commands and data leaving."
  },
  "traps": [
-  "Same vulnerable parameter, different actors: tempo, adaptiveness and how far each went separate them.",
-  "Don't clear the 03-14 activity because a test was authorized that week; check the address and window.",
-  "time-taken is in milliseconds; 5,120 against 60 is the time-based injection proof.",
-  "The commands ran as the app pool, not SYSTEM: say so, and still rotate everything it could read.",
-  "A HeadlessChrome user agent is a hint, not proof of automation."
+  "Same weak parameter, different sources: speed, reacting to answers, and how far each went tell them apart.",
+  "Don't clear the 03-14 activity because a test was approved that week. Check the address and the time.",
+  "time-taken is in milliseconds; 5,120 against 60 is the proof that the database ran the SLEEP command.",
+  "The commands ran as the app's account, not SYSTEM. Say so, and still change everything it could read.",
+  "A HeadlessChrome user agent is a hint that a program was driving, not proof."
  ],
- "lesson": "When several sources hit the same endpoint, judge each by what it did with each response. Machine tempo plus step-by-step adaptation is the signature of an automated agent, not of a scanner.",
+ "lesson": "When several sources hit the same page, judge each one by what it did with each answer. Machine speed plus changing course at every step points to adaptive automation, not a scanner. Who or what was driving it is a separate question the logs rarely answer.",
  "next_steps": [
-  "Take GAPP-01 off the internet and image it before rebuilding.",
-  "Fix the 'filter' SQL injection and lock down /api/admin/report/run.",
-  "Rotate the database connection string in appsettings.json, the jwt.key signing key and all admin credentials; invalidate existing sessions.",
-  "Block 198.18.13.84 (the host, not its provider) and hunt outbound connections to it from every host.",
-  "Treat grants.mdf as disclosed and start the data-exposure process."
+  "Take GAPP-01 off the internet, and take a full copy of its disk before rebuilding.",
+  "Fix the SQL injection in 'filter' and lock down /api/admin/report/run.",
+  "Change the database password in appsettings.json, the jwt.key signing key and all admin passwords; end every open session.",
+  "Block 198.18.13.84 (that one address, not its provider) and search every machine for connections out to it.",
+  "Treat the contents of grants.mdf as exposed and start the data-exposure process."
  ]
 }

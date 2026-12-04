@@ -23,7 +23,7 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
 <main>
 <div class="card">
-<div class="num">HV-2603-0175 &nbsp;·&nbsp; HV-2603-0175_multi-country-session-report</div>
+<div class="num">HV-2603-0175</div>
 <h1>Weekly multi-country session report, please review</h1>
 <div class="badges"><span class="p3">Priority 3 - Moderate</span><span class="st">State: Assigned</span></div>
 <dl>
@@ -31,19 +31,23 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
 <dt>Opened</dt><dd>2026-03-15 17:00 UTC</dd>
 <dt>Reported by</dt><dd>Tier 1 analyst (weekly hunt) (Internal)</dd>
 <dt>Assigned to</dt><dd>You (Security Operations)</dd>
-<dt>Affected items</dt><dd><code>HV-2603-0175</code></dd>
+<dt>Involved</dt><dd>Accounts listed in the attached weekly report</dd>
 </dl>
 </div>
 <div class="card">
-<p><strong>Source:</strong> a junior analyst's weekly hunt, attached as <a href="logs/weekly-multicountry-report.csv"><code>logs/weekly-multicountry-report.csv</code></a>. The analyst grouped sign-ins by the first 8 characters of <code>SessionId</code> "to keep the report readable" and flagged two groups for escalation.</p>
-<h2>Data provided</h2>
-<ul><li><a href="logs/weekly-multicountry-report.csv"><code>logs/weekly-multicountry-report.csv</code></a>: the analyst's report (their notes are in <code>analyst_note</code>)</li><li><a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>: the full cohort, 03-02 → 03-15</li><li><a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>: GateKeep authentication log (local time)</li></ul>
-<h2>Enrichment (Tier 1)</h2>
-<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-15 17:24 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0175</code>.</p>
-<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 3 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 3 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 3 rows</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 4 rows</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
-<h2>Analysis requested</h2>
-<p>From the SOC lead:</p>
-<ol><li>Which, if any, of the flagged accounts were compromised? Which flags are wrong, and why?</li><li>Is anyone compromised that the report missed or mis-grouped?</li><li>For any compromise: what is the mechanism, and what proves it?</li><li>What would you change about the hunt itself?</li></ol>
+<h2>What happened</h2>
+<p>A first-line analyst (Tier 1) ran their weekly hunt for sign-ins from more than one country. They attached the result as <a href="logs/weekly-multicountry-report.csv"><code>logs/weekly-multicountry-report.csv</code></a> and flagged two groups for a closer look.</p>
+<p>Each Microsoft sign-in carries a <code>SessionId</code> (an ID that stays the same for one signed-in session). To keep the report readable, the analyst grouped sign-ins by only the first 8 characters of that ID, not the whole ID. Their notes are in the <code>analyst_note</code> column.</p>
+<h2>What you need to find out</h2>
+<p>Your SOC lead wants answers to these:</p>
+<ol><li>Was any flagged account used by someone other than its owner?</li><li>Which flags are wrong, and why?</li><li>Did the report miss anyone, or put sign-ins in the wrong group?</li><li>If someone else did use an account: how did they get in? Cite the records that support your answer, and say what they can't show.</li><li>What would you change about the hunt itself?</li></ol>
+<h2>What you have</h2>
+<ul><li><strong>The analyst's report</strong>: <a href="logs/weekly-multicountry-report.csv"><code>logs/weekly-multicountry-report.csv</code></a>, one row per flagged group (the 8-character prefix, the accounts, the countries, the number of rows and the analyst's note).</li><li><strong>Microsoft sign-ins</strong>: <a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, one row per sign-in where someone signed in, and <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>, one row per background sign-in (an app quietly renewing access within a session it already has). Both cover every learner account the hunt looked at, 03-02 → 03-15 (account, time, address, country and city, app, browser, and the full <code>SessionId</code>).</li><li><strong>GateKeep logins</strong>: <a href="logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a>, one row per login at GateKeep, Harborview's identity provider (the separate login service learners pass through before Microsoft 365), for the same accounts and dates (who, when, from which address, and how the login was checked).</li></ul>
+<h2>Before you start</h2>
+<ul><li>GateKeep records times in Harborview's local time (US Pacific), not UTC (Coordinated Universal Time, which the Microsoft logs use). Convert them before you match GateKeep logins to sign-ins. Check whether daylight saving time (clocks moving forward one hour in spring) applies on each date you convert.</li></ul>
+<h2>Lookups already done</h2>
+<p>Before the ticket reached you, a first-line (Tier 1) analyst looked up the addresses, websites and files in it, at 17:24 UTC on 2026-03-15. Their results are in the shared <code>enrichment/</code> folder. In each file, keep only the rows where <code>ticket</code> is <code>HV-2603-0175</code>. A lookup describes the address or file, not what happened here.</p>
+<ul><li>Who owns each address: <a href="../../enrichment/ip-intel.csv"><code>ip-intel.csv</code></a></li><li>Reputation of the addresses: <a href="../../enrichment/abuseipdb-check.csv"><code>abuseipdb-check.csv</code></a>, <a href="../../enrichment/greynoise-community.csv"><code>greynoise-community.csv</code></a>, <a href="../../enrichment/virustotal-ip.csv"><code>virustotal-ip.csv</code></a></li><li>Browsers and tools seen (user agents): <a href="../../enrichment/useragent-parse.csv"><code>useragent-parse.csv</code></a></li><li>How to read each file: <a href="../../enrichment/README.md"><code>README.md</code></a></li></ul>
 </div>
-<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-15 17:24 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-15 17:24 UTC · Tier 1 (first-line triage):</strong> Looked up the addresses, websites and files in this ticket (see "Lookups already done"). Did not investigate further. Passed to Security Operations.</p><div class="notes">Your notes: what you found, the log rows that show it, and what you recommend.</div></div>
 </main></body></html>

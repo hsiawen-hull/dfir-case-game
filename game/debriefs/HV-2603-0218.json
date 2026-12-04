@@ -1,12 +1,12 @@
 {
  "ticket": "HV-2603-0218",
  "folder": "tickets/HV-2603-0218_spam-pdfs-in-search-results",
- "verdict": "Abuse of an upload feature, not a server compromise: spam PDFs are being stored and publicly served through the contact form's file-upload step.",
- "summary": "Hosting and VPN addresses load the contact form, then POST only the AJAX file-upload endpoint and never submit the form. The CMS stores each upload as a temporary file before submission, under a path containing the literal '_sid_' because no submission ID exists. CAPTCHA and the honeypot only run on submit. Search engines crawl the PDFs and visitors arrive from search results. Nothing shows a login, change or code on the server, but cron hasn't run since 01-08, so the temporary files are never cleaned up.",
+ "verdict": "Outsiders are misusing the contact form's file upload to store spam PDFs on the site, which then serves them to anyone who asks. The records don't show a break-in, but they're limited: a summary of the CMS's own log, with no server or PHP error log, so they can't rule out every other route.",
+ "summary": "Addresses at hosting and VPN providers load the contact form, then send only the AJAX upload request and never send the form itself. (AJAX upload: the page sends the attached file to the server in the background as soon as it's picked, before the form is sent.) The CMS keeps each upload as a temporary file until the form is sent. Because no submission ever exists, the folder name contains the literal text '_sid_' where the submission ID should be. The CAPTCHA and the honeypot only run when the form is sent. Search engines index the PDFs, and people find them through search results. The CMS summary shows no unexpected sign-in, change or new code, though it's the only record of the server collected. The scheduled clean-up job (cron) hasn't run since 01-08, so the temporary files are never removed.",
  "timeline": [
   {
    "t": "2026-01-08T00:00:00Z",
-   "what": "Cron's last run (the summary gives the date only); temporary files stop being cleaned up.",
+   "what": "Last run of cron, the scheduled job that clears out temporary files (the summary gives the date only). From here on they pile up.",
    "source": "app-auth-log",
    "file": "logs/forms-web/watchdog-summary.md",
    "lane": "context",
@@ -14,63 +14,56 @@
   },
   {
    "t": "2026-03-02T10:26:00Z",
-   "what": "First of 60 POSTs to /user/login from a hosting address; each re-renders the login page.",
+   "what": "The first of 60 POSTs to /user/login (the site's sign-in page) from a hosting address. Each one gets the sign-in page back.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "decoy"
   },
   {
    "t": "2026-03-04T14:31:29Z",
-   "what": "198.18.9.107 loads /form/contact.",
+   "what": "198.18.9.107 loads the contact form, /form/contact.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-04T14:31:34Z",
-   "what": "Five seconds later it POSTs the AJAX upload (element_parents=elements/attachment&ajax_form=1) and stops.",
+   "what": "Five seconds later it sends only the AJAX upload (element_parents=elements/attachment&ajax_form=1) and stops. The form is never sent.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-04T14:31:34Z",
-   "what": "free-movies-streaming-2026-222.pdf lands under webform/contact/_sid_/: temporary, no linked submission.",
+   "what": "free-movies-streaming-2026-222.pdf is stored under webform/contact/_sid_/, marked temporary, with no submission linked.",
    "source": "file-inventory",
    "file": "logs/forms-web/private-files-inventory.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-06T04:07:43Z",
-   "what": "Googlebot fetches that PDF.",
+   "what": "Googlebot (Google's search crawler) downloads that PDF.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "context"
   },
   {
    "t": "2026-03-06T09:03:38Z",
-   "what": "A visitor opens it with referrer https://www.google.com/: the PDF now ranks under the institution's domain.",
+   "what": "A visitor opens it, coming from https://www.google.com/: the PDF now shows up in search results under Harborview's name.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "actor"
   },
   {
    "t": "2026-03-06T14:34:12Z",
-   "what": "bingbot fetches it too.",
+   "what": "bingbot (Microsoft Bing's crawler) downloads it too.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "context"
   },
   {
-   "t": "2026-03-15T16:24:25Z",
-   "what": "Another '_sid_' upload, minutes after the ticket was opened: the abuse is ongoing.",
-   "source": "file-inventory",
-   "file": "logs/forms-web/private-files-inventory.csv",
-   "lane": "actor"
-  },
-  {
-   "t": "2026-03-15T23:44:21Z",
-   "what": "Last AJAX upload in the window (76th).",
+   "t": "2026-03-15T14:19:57Z",
+   "what": "The last AJAX upload before the ticket was opened (the 73rd). Uploads were still arriving that day.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "lane": "actor"
@@ -78,103 +71,103 @@
  ],
  "evidence": [
   {
-   "claim": "76 POSTs carry ajax_form=1 on the attachment element; 75 come right after a GET of the form; there is no plain POST to /form/contact at all.",
+   "claim": "73 POSTs carry ajax_form=1 for the attachment field. Each one comes right after the same address loaded the form. There's no ordinary POST to /form/contact at all.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
-   "how": "grep 'POST /form/contact' and split on the query string; look at the line before each.",
-   "proves": "Files are uploaded without anyone ever submitting the form."
+   "how": "Search for 'POST /form/contact' and look at what follows the ?; then look at that address's request just before each one.",
+   "proves": "Files are uploaded without anyone ever sending the form."
   },
   {
-   "claim": "All 76 inventory rows are application/pdf, temporary_entity = true, linked_submission = none, under _sid_.",
+   "claim": "All 73 inventory rows are application/pdf, temporary_entity = true and linked_submission = none, and all are under _sid_.",
    "source": "file-inventory",
    "file": "logs/forms-web/private-files-inventory.csv",
-   "how": "Count by mime_detected, temporary_entity and linked_submission.",
-   "proves": "Orphaned uploads; '_sid_' is the unresolved submission-ID token."
+   "how": "Count the rows by mime_detected, temporary_entity and linked_submission.",
+   "proves": "These are uploads with no form behind them. '_sid_' is the placeholder for a submission ID that was never filled in."
   },
   {
-   "claim": "Crawlers fetch the PDFs, then visitors arrive with a google.com referrer.",
+   "claim": "Search crawlers download the PDFs, and then visitors arrive from google.com.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
    "how": "Filter paths under /system/files/webform/contact/_sid_/; group by user agent and referrer.",
-   "proves": "The payoff is search placement under the institution's domain."
+   "proves": "That fits the likely aim: ranking in search results under Harborview's trusted name."
   },
   {
-   "claim": "No logins except the two site admins; no new users, roles, modules or configuration; no new PHP errors; cron last ran 2026-01-08.",
+   "claim": "No sign-ins except the two site admins; no new users, roles, add-ons or settings; no new PHP errors; cron last ran on 2026-01-08.",
    "source": "app-auth-log",
    "file": "logs/forms-web/watchdog-summary.md",
    "how": "Read the summary.",
-   "proves": "No sign of server compromise; explains why files pile up."
+   "proves": "No sign of a break-in in the CMS's own log, and it explains why the files pile up. It's the admin's summary, not the full log, and it can't see the server outside the CMS."
   },
   {
-   "claim": "The 60 POSTs to /user/login all return the 9,120-byte login page.",
+   "claim": "All 60 POSTs to /user/login return the same 9,120-byte sign-in page.",
    "source": "linux-web-logs",
    "file": "logs/forms-web/access.log",
-   "how": "Filter 'POST /user/login'; compare status and size.",
-   "proves": "A 200 here is the form re-rendered after a failed login: background bot noise."
+   "how": "Filter 'POST /user/login'; compare the status code and the reply size.",
+   "proves": "A 200 (OK) here is the sign-in page shown again after a failed attempt: background noise from automated tools."
   },
   {
-   "claim": "The PDF hashes Tier 1 checked are known to VirusTotal with no detections.",
+   "claim": "The PDF fingerprints (hashes) the first-line analyst checked are known to VirusTotal, with no security vendor flagging them.",
    "source": "tier1-enrichment",
    "file": "../../enrichment/virustotal-file.csv",
-   "how": "Filter ticket = HV-2603-0218.",
-   "proves": "They're spam documents, not executable payloads."
+   "how": "Keep the rows where ticket is HV-2603-0218.",
+   "proves": "No vendor flags the three files that were checked. That fits spam documents, but it covers 3 of the 73 files, and a clean result doesn't prove a file is harmless."
   }
  ],
  "reasoning": [
   {
-   "question": "What is actually on disk?",
+   "question": "What is actually stored on the site?",
    "looked_at": "file-inventory",
-   "found": "76 PDFs under webform/contact/_sid_/, all temporary, none linked to a submission, from 03-04 onward.",
-   "so": "Find the requests that wrote them."
+   "found": "73 PDFs under webform/contact/_sid_/, all temporary, none linked to a submission, from 03-04 onward.",
+   "so": "Find the requests that put them there."
   },
   {
    "question": "Which requests created them?",
    "looked_at": "linux-web-logs",
-   "found": "Each upload time matches an AJAX POST to the attachment element right after a GET of the form, and no form is ever submitted.",
-   "so": "The upload widget saves files before submit. That explains '_sid_'."
+   "found": "Each upload time matches an AJAX upload POST right after the same address loaded the form. No form is ever sent.",
+   "so": "The upload step saves files before the form is sent. That explains '_sid_'. So why don't the form's checks stop it?"
   },
   {
-   "question": "Why doesn't CAPTCHA or the honeypot stop it?",
+   "question": "Why doesn't the CAPTCHA or the honeypot stop it?",
    "looked_at": "linux-web-logs",
-   "found": "Those checks only run on the final submit, which never happens.",
-   "so": "The upload endpoint is effectively unauthenticated file hosting. How do people find the files?"
+   "found": "Those checks only run when the form is finally sent, and that never happens.",
+   "so": "The upload step works as free file hosting that needs no sign-in. How do people find the files?"
   },
   {
    "question": "How do the PDFs reach search results?",
    "looked_at": "linux-web-logs",
-   "found": "Googlebot and bingbot fetch them, then visitors arrive with a google.com referrer.",
-   "so": "Abuse of the domain's reputation. Is there anything beyond that?"
+   "found": "Googlebot and bingbot download them, then visitors arrive from google.com.",
+   "so": "Someone is borrowing the site's good name. Is there anything more than that?"
   },
   {
-   "question": "Was the server itself compromised?",
+   "question": "Did anyone break into the server itself?",
    "looked_at": "app-auth-log",
-   "found": "No unexpected logins, users, modules, config changes or PHP errors; only PDFs, no scripts.",
-   "so": "Feature abuse, not compromise. Why do the files stay?"
+   "found": "No unexpected sign-ins, users, add-ons, setting changes or PHP errors. The 73 listed uploads are all PDFs.",
+   "so": "The records point to misuse of a feature, not a break-in. They only cover what the CMS sees, so say that in the report. So why do the files stay?"
   },
   {
-   "question": "Why are uploads from early March still served?",
+   "question": "Why are uploads from early March still online?",
    "looked_at": "app-auth-log",
-   "found": "Cron last ran 2026-01-08, so temporary files are never garbage-collected.",
-   "so": "Fix cron, purge the files, close the public path, then rate-limit the upload endpoint."
+   "found": "Cron last ran on 2026-01-08, so the temporary files are never cleared out.",
+   "so": "Fix cron, delete the files, block public access to them, then limit how fast the upload step can be used."
   }
  ],
  "decoy": {
-  "what": "The 60 POSTs to /user/login, and the 200 status they return.",
-  "why_misleading": "Login attempts with status 200 look like successful logins on the web server.",
-  "how_ruled_out": "Every one returns the same 9,120-byte login page, and the CMS summary records no logins except the two admins."
+  "what": "The 60 POSTs to /user/login, and the 200 (OK) code they get back.",
+  "why_misleading": "Sign-in attempts that get 200 look like sign-ins that worked.",
+  "how_ruled_out": "Every one gets the same 9,120-byte sign-in page back, and the CMS summary shows no sign-ins except the two admins."
  },
  "traps": [
-  "'_sid_' is the CMS's unresolved submission-ID token: the fingerprint of an upload with no submission.",
-  "CAPTCHA and honeypot fields run on submit; an AJAX upload happens before submit.",
-  "A 200 on POST /user/login is the page re-rendered, not a successful login.",
-  "The ticket's example filename (…-418.pdf) isn't in the logs; work from the files that are there."
+  "'_sid_' is the CMS's placeholder for a submission ID that was never filled in: the mark of an upload with no form behind it.",
+  "The CAPTCHA and the honeypot field run when the form is sent; an AJAX upload happens before that.",
+  "A 200 on POST /user/login is the sign-in page shown again, not a sign-in that worked.",
+  "Every crawler download of a PDF returns its full size from the inventory: these are complete downloads of the stored file."
  ],
- "lesson": "An unauthenticated upload that's publicly served is free hosting for someone else's content. Look at what the request flow allows before assuming a break-in.",
+ "lesson": "An upload that needs no sign-in and is shown to the public is free hosting for someone else's content. Look at what the site's normal steps allow before you assume a break-in.",
  "next_steps": [
-  "Deny public access to the '_sid_' paths and make webform uploads private.",
-  "Fix cron so temporary files are garbage-collected; then purge the 76 files.",
-  "Request removal of the URLs from the search engines.",
-  "Restrict upload types and size, and rate-limit the AJAX upload endpoint.",
-  "Rate it medium: an abuse and hosting problem, not a breach notification."
+  "Block public access to the '_sid_' paths and make form uploads private.",
+  "Fix cron so temporary files are cleared out, then delete the 73 files.",
+  "Ask the search engines to remove the links.",
+  "Allow only the file types and sizes the form needs, and limit how often the upload step can be used.",
+  "Rate it medium: a misuse and hosting problem, not a data breach that needs notifying."
  ]
 }

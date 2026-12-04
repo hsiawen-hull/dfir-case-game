@@ -1,47 +1,47 @@
 {
  "ticket": "HV-2603-0251",
  "folder": "tickets/HV-2603-0251_silent-msi-install-detections",
- "verdict": "HVI-FIN-022 is compromised by a pasted PowerShell dropper that installed a sideloaded DLL; HVI-ADM-007 is an ordinary Configuration Manager deployment.",
- "summary": "On HVI-FIN-022, explorer.exe started hidden PowerShell that ran 'irm 3323085171/u7', a decimal IP for 198.18.65.115. The second stage hid its window, disabled zone checks, downloaded IconEdit2Pro.msi, stripped the mark of the web, installed it silently and deleted itself. The MSI dropped a signed IconHelper64.exe beside an unsigned IconHelperCore.dll, which then talked DNS-over-HTTPS to 198.18.0.1 every minute. On HVI-ADM-007, msiexec ran as SYSTEM under CcmExec.exe from C:\\Windows\\ccmcache after fetching from the internal distribution point.",
+ "verdict": "HVI-FIN-022 was taken over: a hidden PowerShell command, started from the user's desktop, quietly installed a program that calls out every minute. These records can't show whether the user pasted it, typed it or was tricked another way; ask them. HVI-ADM-007 is a routine install pushed by Harborview's own software-deployment system.",
+ "summary": "On HVI-FIN-022, explorer.exe started a hidden PowerShell window that ran 'irm 3323085171/u7'. irm downloads from a web address, and 3323085171 is the IP address 198.18.65.115 written as one decimal number. The second stage (u7.ps1) hid its window and turned off Windows' safety check for downloaded files. It downloaded IconEdit2Pro.msi, removed the file's 'came from the internet' label (the mark of the web), installed it quietly and deleted itself. The package put a signed IconHelper64.exe next to an unsigned IconHelperCore.dll (a DLL is a library of code that a program loads). A trusted program loading a planted DLL from its own folder is called DLL sideloading. The program then contacted 198.18.0.1 over HTTPS every minute. That address is a public DNS-over-HTTPS service (DoH: website-name lookups sent inside encrypted web traffic), so the traffic blends in. It's encrypted, so the logs show its rhythm, not what it carried. On HVI-ADM-007, msiexec ran as SYSTEM under CcmExec.exe (the Configuration Manager agent that installs software for IT). The package came from C:\\Windows\\ccmcache after a download from Harborview's internal distribution server.",
  "timeline": [
   {
    "t": "2026-03-13T14:37:12Z",
-   "what": "HVI-FIN-022: explorer.exe starts powershell -w h -ep Bypass -c \"irm 3323085171/u7 ...\" as quentin.varga.",
+   "what": "HVI-FIN-022: explorer.exe starts PowerShell as quentin.varga with -w h (hidden window) and -ep Bypass (ignore the script policy), running \"irm 3323085171/u7 ...\".",
    "source": "mde-process",
    "file": "logs/HVI-FIN-022/DeviceProcessEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:13Z",
-   "what": "PowerShell connects to 198.18.65.115:80.",
+   "what": "PowerShell connects to 198.18.65.115 on port 80 (plain web).",
    "source": "mde-network",
    "file": "logs/HVI-FIN-022/DeviceNetworkEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:14Z",
-   "what": "Second PowerShell runs %TEMP%\\u7.ps1.",
+   "what": "A second PowerShell runs u7.ps1 from the temporary folder (%TEMP%).",
    "source": "mde-process",
    "file": "logs/HVI-FIN-022/DeviceProcessEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:15Z",
-   "what": "Script block: ShowWindow 0, SEE_MASK_NOZONECHECKS=1, TLS 1.2, download IconEdit2Pro.msi with a spoofed UA and 3 retries, Unblock-File, msiexec /qn, delete itself.",
+   "what": "The script's full text is logged: hide the window, turn off the downloaded-file check (SEE_MASK_NOZONECHECKS=1), use TLS 1.2, download IconEdit2Pro.msi with a fake browser name and 3 retries, remove the internet label (Unblock-File), install with msiexec /qn, delete itself.",
    "source": "powershell-scriptblock",
    "file": "logs/powershell-4104.jsonl",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:23Z",
-   "what": "The MSI lands in %TEMP% with a GUID prefix.",
+   "what": "The package lands in %TEMP%, its name starting with a long random ID (a GUID).",
    "source": "mde-file",
    "file": "logs/HVI-FIN-022/DeviceFileEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:24Z",
-   "what": "Zone.Identifier stream removed (Unblock-File).",
+   "what": "Unblock-File removes the file's internet label (its Zone.Identifier stream).",
    "source": "mde-device-events",
    "file": "logs/HVI-FIN-022/DeviceEvents.csv",
    "lane": "actor"
@@ -55,63 +55,63 @@
   },
   {
    "t": "2026-03-13T14:37:32Z",
-   "what": "IconHelper64.exe, IconHelperCore.dll and settings.dat written to %APPDATA%\\IconEdit2.",
+   "what": "IconHelper64.exe, IconHelperCore.dll and settings.dat are written to %APPDATA%\\IconEdit2, a folder in the user's profile.",
    "source": "mde-file",
    "file": "logs/HVI-FIN-022/DeviceFileEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:37Z",
-   "what": "IconHelper64.exe starts under msiexec.",
+   "what": "IconHelper64.exe starts, with msiexec as its parent.",
    "source": "mde-process",
    "file": "logs/HVI-FIN-022/DeviceProcessEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:38Z",
-   "what": "u7.ps1 deleted.",
+   "what": "u7.ps1 is deleted.",
    "source": "mde-file",
    "file": "logs/HVI-FIN-022/DeviceFileEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:37:42Z",
-   "what": "First IconHelper64.exe connection to 198.18.0.1:443 (cloudflare-dns.com); repeats every 60 s.",
+   "what": "IconHelper64.exe first connects to 198.18.0.1 port 443 (cloudflare-dns.com). It repeats every 60 seconds.",
    "source": "mde-network",
    "file": "logs/HVI-FIN-022/DeviceNetworkEvents.csv",
    "lane": "actor"
   },
   {
    "t": "2026-03-13T14:40:23Z",
-   "what": "HVI-ADM-007: CcmExec.exe connects to hvi-cm01 (10.20.0.15:443).",
+   "what": "HVI-ADM-007: CcmExec.exe connects to hvi-cm01 (10.20.0.15, port 443), Harborview's internal software distribution server.",
    "source": "mde-network",
    "file": "logs/HVI-ADM-007/DeviceNetworkEvents.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T14:40:43Z",
-   "what": "HVI-ADM-007: the package lands in C:\\Windows\\ccmcache\\4f, written by CcmExec.exe.",
+   "what": "HVI-ADM-007: CcmExec.exe writes the package into C:\\Windows\\ccmcache\\4f.",
    "source": "mde-file",
    "file": "logs/HVI-ADM-007/DeviceFileEvents.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T14:41:03Z",
-   "what": "HVI-ADM-007: msiexec /qn /norestart ALLUSERS=1 with a log in C:\\Windows\\Temp, as SYSTEM, parent CcmExec.exe.",
+   "what": "HVI-ADM-007: msiexec /qn /norestart ALLUSERS=1 (install for every user), with an install log in C:\\Windows\\Temp. It runs as SYSTEM, with CcmExec.exe as its parent.",
    "source": "mde-process",
    "file": "logs/HVI-ADM-007/DeviceProcessEvents.csv",
    "lane": "decoy"
   },
   {
    "t": "2026-03-13T14:41:33Z",
-   "what": "HVI-ADM-007: the editor installs under Program Files.",
+   "what": "HVI-ADM-007: the NotePane editor installs under Program Files.",
    "source": "mde-file",
    "file": "logs/HVI-ADM-007/DeviceFileEvents.csv",
    "lane": "decoy"
   },
   {
-   "t": "2026-03-13T15:01:42Z",
-   "what": "Last DoH connection in this export (25 in all).",
+   "t": "2026-03-13T15:59:42Z",
+   "what": "The last connection to 198.18.0.1 in this export: 83 in all, every 60 seconds to the end.",
    "source": "mde-network",
    "file": "logs/HVI-FIN-022/DeviceNetworkEvents.csv",
    "lane": "actor"
@@ -119,109 +119,109 @@
  ],
  "evidence": [
   {
-   "claim": "3323085171 = 198.18.65.115: 91x16777216 + 92x65536 + 243x256 + 115 (hex 0xC6124173).",
+   "claim": "3323085171 = 198.18.65.115. Work it out as 91x16777216 + 92x65536 + 243x256 + 115 (in hexadecimal, 0xC6124173).",
    "source": "powershell-scriptblock",
    "file": "logs/powershell-4104.jsonl",
-   "how": "Take the number from the irm line and convert it by hand; the stage-2 script then names http://198.18.65.115/app/... directly.",
-   "proves": "The 'number' is the download server's IPv4 address."
+   "how": "Take the number from the irm line and convert it by hand. The second-stage script then names http://198.18.65.115/app/... outright, which confirms it.",
+   "proves": "The long 'number' is the download server's IP address."
   },
   {
-   "claim": "On HVI-FIN-022 the parent chain is explorer.exe -> powershell (hidden) -> powershell u7.ps1 -> msiexec, all as quentin.varga.",
+   "claim": "On HVI-FIN-022 the chain of parents is explorer.exe -> hidden PowerShell -> PowerShell running u7.ps1 -> msiexec, all as quentin.varga.",
    "source": "mde-process",
    "file": "logs/HVI-FIN-022/DeviceProcessEvents.csv",
-   "how": "Read InitiatingProcessFileName for each row.",
-   "proves": "Started from the user's Run box, not by any deployment system."
+   "how": "Read InitiatingProcessFileName and AccountName on each row.",
+   "proves": "It started from the user's own desktop (explorer.exe, for example the Run box), not from any software-deployment system. Whether it was pasted isn't recorded."
   },
   {
-   "claim": "The stage-2 script hides its window, sets SEE_MASK_NOZONECHECKS, downloads with a spoofed user agent, runs Unblock-File and installs silently.",
+   "claim": "The second-stage script hides its window, turns off the downloaded-file check, downloads with a fake browser name, removes the internet label (Unblock-File) and installs quietly.",
    "source": "powershell-scriptblock",
    "file": "logs/powershell-4104.jsonl",
    "how": "Read the ScriptBlockText at 14:37:15.",
-   "proves": "Deliberate evasion of the user's view and of mark-of-the-web checks."
+   "proves": "Each step is there to keep the user from seeing it and to get past Windows' warnings for downloaded files."
   },
   {
-   "claim": "IconHelper64.exe (signed) sits beside an unsigned IconHelperCore.dll that VirusTotal tags as a sideload with DoH.",
+   "claim": "IconHelper64.exe has a valid signature. The IconHelperCore.dll next to it is unsigned, and VirusTotal labels it trojan.sideload/doh.",
    "source": "tier1-enrichment",
    "file": "../../enrichment/virustotal-file.csv",
-   "how": "Filter ticket = HV-2603-0251; compare signature fields.",
-   "proves": "DLL sideloading: a trusted binary loading an untrusted library."
+   "how": "Keep the rows where ticket is HV-2603-0251 and compare the signature column for the two files.",
+   "proves": "DLL sideloading: a trusted, signed program loading an untrusted library placed beside it."
   },
   {
-   "claim": "IconHelper64.exe contacts 198.18.0.1:443 every 60 s from 14:37:42.",
+   "claim": "IconHelper64.exe connects to 198.18.0.1 port 443 every 60 seconds from 14:37:42.",
    "source": "mde-network",
    "file": "logs/HVI-FIN-022/DeviceNetworkEvents.csv",
    "how": "Group by InitiatingProcessFileName and RemoteIP.",
-   "proves": "Command-and-control hidden in a public DNS resolver's traffic."
+   "proves": "A steady rhythm from a sideloaded program fits remote control (command and control) hidden inside traffic to a public DNS service. The traffic is encrypted, so what it carried isn't visible."
   },
   {
-   "claim": "On HVI-ADM-007, msiexec runs as SYSTEM under CcmExec.exe from C:\\Windows\\ccmcache after CcmExec talked to hvi-cm01.",
+   "claim": "On HVI-ADM-007, msiexec runs as SYSTEM under CcmExec.exe, from C:\\Windows\\ccmcache, after CcmExec.exe contacted hvi-cm01.",
    "source": "mde-process",
    "file": "logs/HVI-ADM-007/DeviceProcessEvents.csv",
-   "how": "Read AccountName, InitiatingProcessFileName and the command line; pair with the network row.",
-   "proves": "A Configuration Manager deployment from the internal distribution point."
+   "how": "Read AccountName, InitiatingProcessFileName and the command line, then pair them with the network row.",
+   "proves": "A Configuration Manager deployment from Harborview's internal distribution server."
   }
  ],
  "reasoning": [
   {
-   "question": "What decides malicious vs benign for a silent msiexec?",
+   "question": "What decides whether a quiet msiexec install is harmful or routine?",
    "looked_at": "mde-process",
-   "found": "FIN-022: explorer -> hidden PowerShell -> msiexec as the user. ADM-007: CcmExec.exe -> msiexec as SYSTEM from ccmcache.",
-   "so": "The parent and package source differ completely. Decode FIN-022's command first."
+   "found": "FIN-022: explorer -> hidden PowerShell -> msiexec, as the user. ADM-007: CcmExec.exe -> msiexec, as SYSTEM, from ccmcache.",
+   "so": "The parent program and the package's source are completely different. Decode FIN-022's command first."
   },
   {
    "question": "Where does 'irm 3323085171' go?",
    "looked_at": "powershell-scriptblock",
-   "found": "A decimal IPv4: 198.18.65.115, which stage 2 then names outright.",
-   "so": "A hosting address abroad. What did it deliver?"
+   "found": "3323085171 is an IP address written as one decimal number: 198.18.65.115. The second-stage script names it outright.",
+   "so": "An outside hosting company's address. What did it send?"
   },
   {
-   "question": "What did stage 2 do?",
+   "question": "What did the second stage do?",
    "looked_at": "powershell-scriptblock",
-   "found": "Hid its window, disabled zone checks, downloaded IconEdit2Pro.msi, ran Unblock-File, installed silently, deleted itself.",
-   "so": "A dropper. Look at what the MSI put on disk."
+   "found": "It hid its window, turned off the downloaded-file check, downloaded IconEdit2Pro.msi, removed the internet label, installed it quietly and deleted itself.",
+   "so": "It's a dropper (a script whose only job is to install something else). Look at what the package put on disk."
   },
   {
    "question": "What was installed?",
    "looked_at": "mde-file",
    "found": "IconHelper64.exe, IconHelperCore.dll and settings.dat in %APPDATA%\\IconEdit2.",
-   "so": "A signed EXE beside a DLL: check signatures and behaviour."
+   "so": "A program next to a DLL: compare their signatures and watch what the program does."
   },
   {
    "question": "What does it do afterwards?",
    "looked_at": "mde-network",
-   "found": "HTTPS to 198.18.0.1 every 60 s from IconHelper64.exe.",
-   "so": "DoH command-and-control. Don't block the resolver; hunt the process. Now confirm ADM-007."
+   "found": "IconHelper64.exe makes an HTTPS connection to 198.18.0.1 every 60 seconds.",
+   "so": "That fits remote control hidden in DNS-over-HTTPS traffic. Don't block the public DNS service; search for the program instead. Now check ADM-007."
   },
   {
-   "question": "Is ADM-007 really a deployment?",
+   "question": "Is ADM-007 really a managed deployment?",
    "looked_at": "mde-network",
-   "found": "CcmExec.exe fetched from hvi-cm01 at 14:40:23, the MSI landed in ccmcache, msiexec ran as SYSTEM with ALLUSERS=1 and a log file.",
-   "so": "Ordinary software deployment. Close it, and look for what's missing on FIN-022."
+   "found": "CcmExec.exe contacted hvi-cm01 at 14:40:23 and the package landed in ccmcache. msiexec ran as SYSTEM with ALLUSERS=1 and wrote an install log.",
+   "so": "A routine software deployment. Close it, then list what's missing for FIN-022."
   },
   {
    "question": "What isn't in these logs that you'd want?",
    "looked_at": "tier1-enrichment",
-   "found": "The MSI's hash has one prior upload and a 'suspicious' sandbox run; nothing shows the lure page or other hosts.",
-   "so": "Ask for browser history, the MSI file itself, and DNS/proxy data for other hosts reaching 198.18.65.115."
+   "found": "The package's hash had been uploaded once before, and a sandbox run rated it 'suspicious'. Nothing shows the page the user saw, or any other PC.",
+   "so": "Ask for the browser history, the package file itself, and DNS and web proxy logs showing any other PCs that reached 198.18.65.115."
   }
  ],
  "decoy": {
-  "what": "HVI-ADM-007's silent MSI install, flagged by the same rule four minutes later.",
-  "why_misleading": "Same detection, same /qn flag, same day, so it looks like the same campaign on a second host.",
-  "how_ruled_out": "Parent CcmExec.exe as SYSTEM, package from ccmcache after contact with hvi-cm01, ALLUSERS=1 and a verbose install log: the shape of a managed deployment."
+  "what": "HVI-ADM-007's quiet install, flagged by the same rule four minutes later.",
+  "why_misleading": "Same rule, same /qn flag, same day. It looks like the same attack spreading to a second PC.",
+  "how_ruled_out": "Its parent is CcmExec.exe running as SYSTEM. The package came from ccmcache after contact with hvi-cm01. ALLUSERS=1 and a detailed install log complete the pattern of a managed deployment."
  },
  "traps": [
-  "Convert the decimal IP by hand and check it against the stage-2 URL; tools often get an octet wrong.",
-  "/qn is used by both deployment systems and droppers; the parent decides.",
-  "198.18.0.1 is a public DNS resolver: blocking it breaks DNS for others and the tool can switch resolvers.",
-  "A signed EXE can still load an unsigned DLL from its own folder."
+  "Convert the decimal address by hand and check it against the address in the second-stage script. Tools often get one of the four numbers wrong.",
+  "/qn (quiet install) is used by IT deployment systems and by droppers alike. The parent program decides which.",
+  "198.18.0.1 is a public DNS service. Blocking it breaks name lookups for others, and the program can switch to another service.",
+  "A signed program can still load an unsigned DLL from its own folder."
  ],
- "lesson": "For a silent install, the parent process and where the package came from decide it, not the /qn flag.",
+ "lesson": "For a quiet install, the parent program and where the package came from decide it, not the /qn flag.",
  "next_steps": [
-  "Isolate HVI-FIN-022, collect the MSI and the IconEdit2 folder, then reimage.",
-  "Reset quentin.varga's credentials and revoke sessions.",
-  "Block 198.18.65.115; hunt for IconHelper64.exe / IconHelperCore.dll and for DoH from non-browser processes.",
-  "Ask the user what page they were on; get browser history.",
-  "Close HVI-ADM-007 as a managed deployment, citing the CcmExec parent and ccmcache source."
+  "Isolate HVI-FIN-022 from the network. Collect the install package and the IconEdit2 folder, then rebuild the PC.",
+  "Reset quentin.varga's password and sign out all their sessions.",
+  "Block 198.18.65.115. Search other PCs for IconHelper64.exe and IconHelperCore.dll, and for DNS-over-HTTPS traffic from programs that aren't web browsers.",
+  "Ask the user which page they were on, and get the browser history.",
+  "Close HVI-ADM-007 as a managed deployment, citing the CcmExec.exe parent and the ccmcache source."
  ]
 }

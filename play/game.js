@@ -209,10 +209,19 @@
     }
     return out;
   }
+  // break a long run of sentences into short paragraphs (two sentences each) so it reads with line breaks
+  function paras(text, per) {
+    per = per || 2;
+    // split only where a sentence ends AND a space follows, so "1.6 s" and "198.18.17.88" stay whole
+    const sents = String(text || "").split(/(?<=[.!?]["')\]]*)\s+/).filter(Boolean);
+    const out = [];
+    for (let i = 0; i < sents.length; i += per) out.push(el("p", { text: sents.slice(i, i + per).join(" ").trim() }));
+    return out;
+  }
   function blocks(list) {
     return (list || []).map(b => b.t === "p" ? el("p", { text: b.text })
       : b.t === "q" ? el("p", { class: "dim", text: "“" + b.text + "”" })
-      : el("p", {}, el("span", { class: "dim", text: b.t + " " }), b.text));
+      : el("div", { class: "item" }, el("span", { class: "num", text: b.t === "-" ? "•" : b.t }), el("span", { text: b.text })));
   }
 
   // ---------------------------------------------------------------- log parsing (all output is plain strings)
@@ -318,11 +327,11 @@
       el("h2", { text: "Moving around" }),
       el("p", { text: "Arrow keys move the highlight. Enter selects. Esc goes back. Number keys pick a menu line directly. PgDn and PgUp turn the page. On a phone, tap a line, and use the buttons at the bottom." }),
       el("h2", { text: "Working a case" }),
-      el("p", {}, el("span", { class: "dim", text: "1. " }), "Read the briefing: what happened, and what you need to find out."),
-      el("p", {}, el("span", { class: "dim", text: "2. " }), "Pull a log. Each one says what it is, when it helps, and where you'd find it at work."),
-      el("p", {}, el("span", { class: "dim", text: "3. " }), "In a log, press / to filter rows, Enter to see a whole row, and n to pin a row to your case board."),
-      el("p", {}, el("span", { class: "dim", text: "4. " }), "Stuck? Take a hint. Each hint gives one more step, never the answer."),
-      el("p", {}, el("span", { class: "dim", text: "5. " }), "Make your call: what happened, the rows that support it, and how sure you are. Then read the debrief."),
+      el("div", { class: "item" }, el("span", { class: "num", text: "1." }), el("span", { text: "Read the briefing: what happened, and what you need to find out." })),
+      el("div", { class: "item" }, el("span", { class: "num", text: "2." }), el("span", { text: "Pull a log. Each one says what it is, when it helps, and where you'd find it at work." })),
+      el("div", { class: "item" }, el("span", { class: "num", text: "3." }), el("span", { text: "In a log, press / to filter rows, Enter to see a whole row, and n to pin a row to your case board." })),
+      el("div", { class: "item" }, el("span", { class: "num", text: "4." }), el("span", { text: "Stuck? Take a hint. Each hint gives one more step, never the answer." })),
+      el("div", { class: "item" }, el("span", { class: "num", text: "5." }), el("span", { text: "Make your call: what happened, the rows that support it, and how sure you are. Then read the debrief." })),
       el("h2", { text: "Good habits" }),
       el("p", { text: "Check each file's time zone before comparing times. A row shows what was recorded, nothing more: if something isn't in the logs, it may not have happened, or it may not have been recorded." }),
       el("p", { text: "Your notes and pinned rows stay in this browser only." }),
@@ -416,11 +425,12 @@
           { id: "call", label: p.call ? "Change my call" : "Make my call", action: () => push(Call(t)) },
         ];
         if (p.call) items.push({ id: "debrief", label: "Read the debrief", action: () => push(Debrief(t)) });
-        menu = Menu(items, { onChange: preview });
+        const mpager = el("div", { class: "pager" });
+        menu = Menu(items, { onChange: preview, pager: mpager });
         pane = Pane(el("div"), pager);
         root.append(el("h1", { text: t.title }),
           el("div", { class: "split" },
-            el("div", { class: "col" }, el("div", { class: "box fill" }, menu.el)),
+            el("div", { class: "col" }, el("div", { class: "box fill" }, menu.el), mpager),
             el("div", { class: "col" }, el("div", { class: "box fill" }, pane.el), pager)));
         ticketSections(t).then(s => { secs = s; preview(menu.current()); }).catch(fail);
       },
@@ -433,13 +443,15 @@
 
   function sourceDetail(src, cat, extra) {
     const c = (cat.sources || {})[src.id] || {};
+    const part = (title, text) => text ? [el("h3", { text: title }), paras(text)] : null;
     return el("div", {},
       el("h2", { text: src.name }),
       el("p", { text: src.plain || c.plain || "" }),
-      c.why ? el("p", {}, el("span", { class: "dim", text: "Use it: " }), c.why) : null,
-      c.watch ? el("p", {}, el("span", { class: "dim", text: "Watch out for: " }), c.watch) : null,
-      src.here ? el("p", {}, el("span", { class: "dim", text: "In this case: " }), src.here) : null,
-      c.where ? el("p", { class: "dim" }, "At work: " + c.where + (c.table && c.table !== "n/a" ? ` (searchable as ${c.table})` : "")) : null,
+      part("Use it when", c.why),
+      part("Watch out for", c.watch),
+      part("In this case", src.here),
+      c.where ? [el("h3", { text: "Where you'd find it at work" }),
+        el("p", { class: "dim", text: c.where + (c.table && c.table !== "n/a" ? ` (searchable as ${c.table})` : "") })] : null,
       extra || null);
   }
 
@@ -767,23 +779,27 @@
             el("h3", { text: `Your pinned rows (${p.pins.length})` }), p.pins.map(x => el("p", { class: "dim", text: pinLabel(x) })),
             el("p", { class: "dim", text: "→ Press the right arrow to compare with the verdict." })];
         }
-        case 1: return [el("p", { text: d.verdict }), el("p", { text: d.summary })];
-        case 2: return d.reasoning.map((r, n) => el("div", { class: "gap" },
+        case 1: return [el("h3", { text: "Verdict" }), el("p", { text: d.verdict }), el("h3", { text: "What happened" }), paras(d.summary)];
+        case 2: return d.reasoning.map((r, n) => el("div", { class: "step" },
           el("h3", { text: `${n + 1}. ${r.question}` }),
-          el("p", {}, el("span", { class: "dim", text: "Checked: " }), srcName(r.looked_at)),
-          el("p", {}, el("span", { class: "dim", text: "Found: " }), r.found),
-          el("p", {}, el("span", { class: "dim", text: "Which means: " }), r.so)));
-        case 3: return d.timeline.map(e => el("p", {}, el("span", { class: "mono", text: (e.t || "").replace("T", " ").replace("Z", " UTC") + (e.approx ? " ≈" : "") }),
-          "  ", e.what, el("span", { class: "dim", text: "  [" + srcName(e.source) + "]" })));
-        case 4: return d.evidence.map(e => el("div", { class: "gap" }, el("h3", { text: e.claim }),
-          el("p", {}, el("span", { class: "dim", text: "Where: " }), srcName(e.source) + (e.file ? "  " + e.file : "")),
-          el("p", {}, el("span", { class: "dim", text: "How to find it: " }), e.how),
-          el("p", {}, el("span", { class: "dim", text: "Why it matters: " }), e.proves)));
-        case 5: return [el("h3", { text: d.decoy.what }), el("p", {}, el("span", { class: "dim", text: "Why it misleads: " }), d.decoy.why_misleading),
-          el("p", {}, el("span", { class: "dim", text: "How to tell: " }), d.decoy.how_ruled_out)];
-        case 6: return d.traps.map(x => el("p", {}, el("span", { class: "dim", text: "- " }), x));
-        case 7: return d.next_steps.map((x, n) => el("p", {}, el("span", { class: "dim", text: `${n + 1}. ` }), x));
-        case 8: return [el("p", { text: d.lesson }),
+          el("div", { class: "lines" },
+            el("span", { class: "lab", text: "Checked" }), el("span", { text: srcName(r.looked_at) }),
+            el("span", { class: "lab", text: "Found" }), el("span", { text: r.found }),
+            el("span", { class: "lab", text: "Which means" }), el("span", { text: r.so }))));
+        case 3: return d.timeline.map(e => el("div", { class: "tl" },
+          el("span", { class: "mono", text: (e.t || "").replace("T", " ").replace("Z", " UTC") + (e.approx ? " ≈" : "") }),
+          el("span", {}, e.what, el("span", { class: "src", text: srcName(e.source) }))));
+        case 4: return d.evidence.map(e => el("div", { class: "step" }, el("h3", { text: e.claim }),
+          el("div", { class: "lines" },
+            el("span", { class: "lab", text: "Where" }), el("span", { text: srcName(e.source) + (e.file ? " · " + e.file : "") }),
+            el("span", { class: "lab", text: "How to find it" }), el("span", { text: e.how }),
+            el("span", { class: "lab", text: "Why it matters" }), el("span", { text: e.proves }))));
+        case 5: return [el("div", { class: "step" }, el("h3", { text: d.decoy.what }), el("div", { class: "lines" },
+          el("span", { class: "lab", text: "Why it misleads" }), el("span", { text: d.decoy.why_misleading }),
+          el("span", { class: "lab", text: "How to tell" }), el("span", { text: d.decoy.how_ruled_out })))];
+        case 6: return d.traps.map(x => el("div", { class: "item" }, el("span", { class: "num", text: "•" }), el("span", { text: x })));
+        case 7: return d.next_steps.map((x, n) => el("div", { class: "item" }, el("span", { class: "num", text: `${n + 1}.` }), el("span", { text: x })));
+        case 8: return [paras(d.lesson),
           el("p", { class: "dim" }, "The full visual debrief, with the timeline by lane: ",
             el("a", { href: url(`game/debriefs/${tid}.html`).href, target: "_blank", rel: "noopener noreferrer", text: "open it in a new tab" }), ".")];
       }

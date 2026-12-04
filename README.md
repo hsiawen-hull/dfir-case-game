@@ -1,5 +1,8 @@
 # dfir-training-logs
 
+**▶ Play in your browser: [hsiawen-hull.github.io/dfir-case-game/play](https://hsiawen-hull.github.io/dfir-case-game/play/)**
+(no install, no sign-up; works on a phone too)
+
 Practice cases for learning to investigate security incidents (digital forensics and incident response,
 or DFIR). There are fifteen tickets from a made-up organisation, Harborview Institute. Each one has the
 alert or request that started it, the logs an analyst would be given, the lookups a first-line analyst

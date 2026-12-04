@@ -14,7 +14,19 @@ that does.
 
 ## Start here
 
-There are two ways to work a ticket.
+There are three ways to work a ticket.
+
+### In your browser: the case terminal
+
+Open **https://hsiawen-hull.github.io/dfir-case-game/play/**. It's a full-screen, keyboard-driven text game: arrow keys
+move a highlighted bar, Enter selects, Esc goes back, and nothing scrolls. Pick a case, pull logs from a menu (each one
+says what it is and when it helps), filter rows with `/`, pin the rows that matter to your case board with `n`, take
+hints one step at a time, make your call, then read the debrief. On a phone, tap the lines and the buttons at the
+bottom. Your notes and pins stay in your browser only. Nothing is sent anywhere.
+
+To run it from your own copy instead: in the repository folder run `python3 -m http.server 8000`, then open
+`http://localhost:8000/play/`. (Opening the file straight from disk doesn't work, because browsers block it from
+reading the case files.)
 
 ### With an AI agent, as a guided game
 
@@ -62,6 +74,7 @@ place to start if the log names are new to you.
 ## What's in a ticket
 
 ```
+play/              the browser game (open it through a web server: see "Start here")
 tickets/HV-2603-xxxx_<what-was-reported>/
   README.md        the ticket at a glance: what happened and what you need to find out
   ticket-HV-2603-xxxx.html

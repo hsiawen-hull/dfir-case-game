@@ -1,0 +1,235 @@
+{
+ "ticket": "HV-2603-0162",
+ "folder": "tickets/HV-2603-0162_suspicious-inbox-rule-alert",
+ "verdict": "roakhurst38 is compromised: someone completed the expired-password change and MFA through a relay while the owner typed in two SMS codes, then enrolled a remembered browser at GateKeep.",
+ "summary": "A dormant learner account with an expired password was reset from a consumer-VPN exit, using two SMS codes delivered to the owner's real phone 90 seconds apart. The new session hid mail with an inbox rule. Disabling the cloud account stopped it in Entra, but the session ID turned up again from a hosting address, and the GateKeep remembered-browser trust survives the disable.",
+ "timeline": [
+  {
+   "t": "2026-03-12T20:52:27Z",
+   "what": "GateKeep login fails 'Password expired' from 198.18.166.61 (consumer VPN, Dallas).",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:53:07Z",
+   "what": "SMS code #1 delivered to +15105550163, the account's registered phone.",
+   "source": "mfa-sms-gateway",
+   "file": "logs/sms-gateway.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:53:41Z",
+   "what": "GateKeep password change succeeds: 'Expired password + 2FA (SMS)' from the same VPN address.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:53:49Z",
+   "what": "The change reaches the directory via DirectorySync.",
+   "source": "entra-audit",
+   "file": "logs/entra-audit.jsonl",
+   "lane": "context"
+  },
+  {
+   "t": "2026-03-12T20:54:37Z",
+   "what": "SMS code #2 delivered to the same phone, 90 s after the first.",
+   "source": "mfa-sms-gateway",
+   "file": "logs/sms-gateway.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:55:10Z",
+   "what": "GateKeep login with '2FA (Phone)'.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:55:11Z",
+   "what": "GateKeep 'Remember Browser' enrolled for that browser.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:55:17Z",
+   "what": "Entra 50140 (keep-me-signed-in interrupt): normal flow, not a failure.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "context"
+  },
+  {
+   "t": "2026-03-12T20:55:59Z",
+   "what": "Entra sign-in to OfficeHome succeeds; SessionId 008db3e0-68c1-471b-b79a-b2eb4b23001c.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T20:56:36Z",
+   "what": "OneDrive folder 'Microsoft Copilot Chat Files' created, from a Microsoft service address acting for the session.",
+   "source": "unified-audit",
+   "file": "logs/unified-audit.jsonl",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T21:02:20Z",
+   "what": "GateKeep login with '2FA (Remembered)': the new trust is already in use.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T21:03:07Z",
+   "what": "Non-interactive sign-in to Microsoft 365 Copilot in the same session.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T21:06:18Z",
+   "what": "New-InboxRule named ',' from 198.18.166.61: delete, stop processing, words invoice;payment;password;verify.",
+   "source": "unified-audit",
+   "file": "logs/unified-audit.jsonl",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T21:09:02Z",
+   "what": "MailItemsAccessed (Bind) from an Exchange backend IPv6 address.",
+   "source": "unified-audit",
+   "file": "logs/unified-audit.jsonl",
+   "lane": "context"
+  },
+  {
+   "t": "2026-03-12T21:15:13Z",
+   "what": "Service desk (arjun.ostrander) disables the account.",
+   "source": "entra-audit",
+   "file": "logs/entra-audit.jsonl",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-12T21:17:01Z",
+   "what": "Sign-in from 198.18.166.61 refused with 50057 (account disabled).",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-12T22:22:24Z",
+   "what": "Same SessionId presented from 198.18.12.120 (hosting, Las Vegas); refused with 50057.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "actor"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "The account was dormant: last interactive sign-in 2024-09-18, password set 2024-08-30, no strong methods.",
+   "source": "directory-roster",
+   "file": "logs/account-roster.csv",
+   "how": "Read the roakhurst38 row.",
+   "proves": "Why an expired-password flow was available to abuse."
+  },
+  {
+   "claim": "Two codes went to the account's own registered phone 90 s apart while every GateKeep step came from 198.18.166.61.",
+   "source": "mfa-sms-gateway",
+   "file": "logs/sms-gateway.csv",
+   "how": "Filter To = +15105550163; compare with the roster phone and the GateKeep rows.",
+   "proves": "The owner received the codes and someone else used them within seconds: a relay."
+  },
+  {
+   "claim": "GateKeep enrolled a remembered browser at 20:55:11 and accepted it at 21:02:20.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "how": "Filter Username = roakhurst38; Event = 'Remember Browser' and Method = '2FA (Remembered)'.",
+   "proves": "Persistence at the IdP that a cloud-side disable doesn't touch."
+  },
+  {
+   "claim": "An inbox rule named ',' deletes mail containing invoice, payment, password or verify.",
+   "source": "unified-audit",
+   "file": "logs/unified-audit.jsonl",
+   "how": "Operation = New-InboxRule; read Parameters.",
+   "proves": "Concealment by the session holder."
+  },
+  {
+   "claim": "SessionId 008db3e0-68c1-471b-b79a-b2eb4b23001c is used from 198.18.166.61 and later from 198.18.12.120.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "how": "Filter the account; group on full SessionId and IPAddress.",
+   "proves": "The session artifact moved between addresses: it's in someone's hands, not the owner's."
+  },
+  {
+   "claim": "The Copilot folder events come from 198.18.3.70 and the mail read from 2001:db8:806:1f2::7, both Microsoft service addresses.",
+   "source": "unified-audit",
+   "file": "logs/unified-audit.jsonl",
+   "how": "Read ClientIP; check ownership in ip-intel.",
+   "proves": "These rows belong to the session by timing, not by IP; don't treat them as a second actor."
+  }
+ ],
+ "reasoning": [
+  {
+   "question": "What kind of account is this?",
+   "looked_at": "directory-roster",
+   "found": "Dormant since 2024-09-18, password expired, SMS only.",
+   "so": "Any activity on 03-12 is out of pattern. Start at the identity provider."
+  },
+  {
+   "question": "How did the 03-12 session start?",
+   "looked_at": "idp-federated",
+   "found": "13:52 local (20:52 UTC) password-expired failure, then a password change with SMS, a 2FA login and a remembered browser, all from 198.18.166.61.",
+   "so": "Someone reset the password and passed MFA from a consumer VPN. Who received the codes?"
+  },
+  {
+   "question": "Where did the SMS codes go?",
+   "looked_at": "mfa-sms-gateway",
+   "found": "Both to the account's registered number, 90 s apart, each used within seconds from the VPN.",
+   "so": "The owner typed codes into a page that relayed them. The intruder chose the new password, so a reset alone won't evict them."
+  },
+  {
+   "question": "What did the session do in the tenant?",
+   "looked_at": "entra-signins-interactive",
+   "found": "50140 then success at 20:55:59 in session 008db3e0, then Copilot non-interactively.",
+   "so": "Map that session's actions in the audit log."
+  },
+  {
+   "question": "What did it change?",
+   "looked_at": "unified-audit",
+   "found": "An inbox rule ',' deleting payment and password mail; a Copilot folder created ~40 s after first access, from a Microsoft address.",
+   "so": "Concealment. Attribute the Microsoft-IP rows by session timing, not IP."
+  },
+  {
+   "question": "Did disabling the account end it?",
+   "looked_at": "entra-audit",
+   "found": "Disabled 21:15:13; 50057 refusals at 21:17:01 and, with the same SessionId, from 198.18.12.120 at 22:22:24.",
+   "so": "The cloud door is shut, but the session moved hosts and GateKeep still trusts the remembered browser."
+  },
+  {
+   "question": "What survives the disable?",
+   "looked_at": "idp-federated",
+   "found": "The 21:02:20 '2FA (Remembered)' login shows the trust works without a code.",
+   "so": "Revoke it at GateKeep before the account is ever re-enabled."
+  }
+ ],
+ "decoy": {
+  "what": "The Microsoft-owned addresses on the Copilot folder and MailItemsAccessed rows, and the 50140 result.",
+  "why_misleading": "A Microsoft IP looks like either a second actor or proof that 'it was just the service'; 50140 looks like a failed attempt.",
+  "how_ruled_out": "Both addresses are Microsoft back ends acting for the 198.18.166.61 session, seconds after it started; 50140 is the keep-me-signed-in interrupt that precedes most browser sign-ins."
+ },
+ "traps": [
+  "GateKeep times are local and DST started 03-08: 01:52:27 PM is 20:52:27 UTC, not 21:52.",
+  "Entra shows 'single-factor, satisfied by claim' for every federated sign-in; MFA happened at GateKeep.",
+  "Disabling the cloud account doesn't revoke a GateKeep remembered browser.",
+  "A password reset doesn't evict someone who was present for the password change.",
+  "A mailbox read from an Exchange back-end address can't be pinned on anyone by IP."
+ ],
+ "lesson": "An SMS relay defeats one-time codes, and an expired-password reset hands the intruder the new password. Clean up at the identity provider (remembered browsers, sessions), not only in the cloud tenant.",
+ "next_steps": [
+  "Revoke GateKeep remembered browsers and sessions for roakhurst38; keep the cloud account disabled.",
+  "Reach the learner by phone; reset the password together through a verified channel and register a phishing-resistant method.",
+  "Remove the ',' inbox rule and review what the Copilot folder and the mailbox exposed.",
+  "Confirm the recovery address rhett.oak@mailbox.example really belongs to the learner.",
+  "Hunt the tenant for 198.18.166.61, 198.18.12.120 and SessionId 008db3e0-68c1-471b-b79a-b2eb4b23001c; block the two /32s short-term, not their providers."
+ ]
+}

@@ -1,0 +1,64 @@
+{
+ "ticket": "HV-2603-0196",
+ "folder": "tickets/HV-2603-0196_defender-aitm-incident",
+ "title": "Defender incident 41733: \"Possible AiTM attack\" on a staff account",
+ "sources": [
+  {
+   "id": "defender-incident",
+   "name": "Defender XDR incident / alert export",
+   "files": [
+    "logs/defender-incident.json"
+   ],
+   "here": "The Defender XDR incident as exported: title, severity, first and last activity, and four entities (an account, a cloud app, two IPs)."
+  },
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "389 interactive sign-ins for all 14 staff accounts, 03-02 to 03-15. Read ResultType, ResultDescription, AppDisplayName, UserAgent and AuthenticationDetails together."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "files": [
+    "logs/entra-signins-noninteractive.csv"
+   ],
+   "here": "502 non-interactive sign-ins (token use) for the same staff and window."
+  },
+  {
+   "id": "entra-audit",
+   "name": "Entra ID audit logs",
+   "files": [
+    "logs/entra-audit.jsonl"
+   ],
+   "here": "7 directory audit events for all staff in the window. Read OperationName and InitiatedBy."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/shodan-host.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-13 10:19 UTC: 62 addresses and 6 user agents. Filter on ticket = HV-2603-0196; ip-intel.csv gives the type (vpn, tor, hosting, residential)."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "graph-activity",
+   "name": "Microsoft Graph activity logs",
+   "why": "Microsoft Graph activity logs aren't enabled in this tenant, so API calls made with any token can't be listed."
+  },
+  {
+   "id": "entra-signins-serviceprincipal",
+   "name": "Entra ID sign-in logs (service principals)",
+   "why": "Service-principal sign-ins weren't exported with the incident."
+  }
+ ]
+}

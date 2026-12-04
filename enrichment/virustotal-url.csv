@@ -1,0 +1,9 @@
+ticket,queried_at,url,malicious,suspicious,harmless,undetected
+HV-2603-0147,2026-03-12T19:37:41Z,https://studyharbor-guides.org/,0,0,73,24
+HV-2603-0147,2026-03-12T19:37:41Z,https://sendwave-transfer.net/dl/7QpLm2RxVa/bGF6bG8uZ2FsbG93YXlAaGFyYm9ydmlldy5leGFtcGxl,0,0,69,28
+HV-2603-0147,2026-03-12T19:37:41Z,https://sendwave-transfer.net/privacy,0,0,67,30
+HV-2603-0147,2026-03-12T19:37:41Z,https://sendwave-transfer.net/dl/7QpLm2RxVa/bm9lbWkucGVtYmVydG9uQGhhcmJvcnZpZXcuZXhhbXBsZQ==,0,0,68,29
+HV-2603-0147,2026-03-12T19:37:41Z,https://sendwave-transfer.net/dl/7QpLm2RxVa/YnJhbS5ub3J0aGNvdHRAaGFyYm9ydmlldy5leGFtcGxl,0,0,66,31
+HV-2603-0239,2026-03-10T22:27:16Z,https://objects.githubusercontent.com/github-production-release-asset/7731552/ipy-3.4.2.zip,0,0,70,27
+HV-2603-0239,2026-03-10T22:27:16Z,https://stagehollow.net/k7Rq2vD9xW/t2,2,1,70,24
+HV-2603-0251,2026-03-13T15:26:38Z,http://198.18.65.115/app/5c19e0a7d3/IconEdit2Pro.msi,4,2,72,19

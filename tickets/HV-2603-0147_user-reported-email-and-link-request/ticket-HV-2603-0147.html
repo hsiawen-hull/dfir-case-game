@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HV-2603-0147 · Reported phish + a link request</title><style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bar:#1e3a5f;--accent:#2563eb;--code:#f1f5f9}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202b;--ink:#e5e7eb;--muted:#9ca3af;--line:#2a3442;--bar:#0b1d33;--accent:#60a5fa;--code:#222c3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.bar{background:var(--bar);color:#fff;padding:10px 16px;font-weight:600;letter-spacing:.2px}
+.bar span{font-weight:400;opacity:.8;margin-left:8px}
+main{max-width:960px;margin:20px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
+.num{color:var(--muted);font-size:13px}h1{font-size:21px;margin:4px 0 12px}
+.badges span{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.p1{background:#fee2e2;color:#991b1b}.p2{background:#ffedd5;color:#9a3412}.p3{background:#fef9c3;color:#854d0e}.st{background:#dbeafe;color:#1e40af}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0 0}dt{color:var(--muted)}dd{margin:0}
+h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+a{color:var(--accent)}blockquote{margin:8px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--code);border-radius:4px}
+.wn{margin:0 0 10px;font-size:14px}.notes{border:1px dashed var(--line);border-radius:6px;padding:14px;color:var(--muted);min-height:90px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style></head>
+<body>
+<div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
+<main>
+<div class="card">
+<div class="num">HV-2603-0147 &nbsp;·&nbsp; HV-2603-0147_user-reported-email-and-link-request</div>
+<h1>Reported phish + a link request</h1>
+<div class="badges"><span class="p3">Priority 3 - Moderate</span><span class="st">State: Assigned</span></div>
+<dl>
+<dt>Category</dt><dd>Security / Email</dd>
+<dt>Opened</dt><dd>2026-03-12 19:10 UTC</dd>
+<dt>Reported by</dt><dd>Shared mailbox triage (Email)</dd>
+<dt>Assigned to</dt><dd>You (Security Operations)</dd>
+<dt>Affected items</dt><dd><code>lazlo.galloway@harborview.example</code>, <code>HV-2603-0147</code></dd>
+</dl>
+</div>
+<div class="card">
+<p><strong>Source:</strong> two items in the shared mailbox on 2026-03-12.</p>
+<ol><li><code>lazlo.galloway@harborview.example</code> reported "a weird HR file share" (<a href="artifacts/reported-message.eml"><code>artifacts/reported-message.eml</code></a>). They had downloaded the PDF (<a href="artifacts/Q1-Compensation-Review.pdf"><code>artifacts/Q1-Compensation-Review.pdf</code></a>) but say they "didn't sign in to anything".</li><li>Two staff forwarded a request to link an outside study-guide website (<a href="artifacts/forwarded-link-request.eml"><code>artifacts/forwarded-link-request.eml</code></a>).</li></ol>
+<h2>Data provided</h2>
+<ul><li><code>artifacts/</code>: the reported message, the downloaded PDF, the forwarded request, tier 1's notes on the site</li><li><a href="logs/email-events.csv"><code>logs/email-events.csv</code></a>, <a href="logs/email-url-info.csv"><code>logs/email-url-info.csv</code></a>, <a href="logs/url-click-events.csv"><code>logs/url-click-events.csv</code></a>: mail telemetry, 03-02 → 03-15</li><li><a href="logs/tenant-signin-apps.csv"><code>logs/tenant-signin-apps.csv</code></a>: every application the tenant signed in to in the window</li></ul>
+<p><strong>Handling:</strong> don't open the PDF in a viewer, and don't visit any URL in this ticket. Inspect the PDF as text or with a parser.</p>
+<h2>Enrichment (Tier 1)</h2>
+<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-12 19:37 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0147</code>.</p>
+<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 4 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 4 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 4 rows</li><li><a href="../../enrichment/virustotal-domain.csv"><code>../../enrichment/virustotal-domain.csv</code></a>: VirusTotal (domain), 3 rows</li><li><a href="../../enrichment/whois-domains.csv"><code>../../enrichment/whois-domains.csv</code></a>: WHOIS, 2 rows</li><li><a href="../../enrichment/passive-dns.csv"><code>../../enrichment/passive-dns.csv</code></a>: passive DNS, 2 rows</li><li><a href="../../enrichment/crtsh-certificates.csv"><code>../../enrichment/crtsh-certificates.csv</code></a>: crt.sh, 2 rows</li><li><a href="../../enrichment/virustotal-url.csv"><code>../../enrichment/virustotal-url.csv</code></a>: VirusTotal (URL), 5 rows</li><li><a href="../../enrichment/urlscan-results.csv"><code>../../enrichment/urlscan-results.csv</code></a>: urlscan.io, 5 rows</li><li><a href="../../enrichment/virustotal-file.csv"><code>../../enrichment/virustotal-file.csv</code></a>: VirusTotal (file), 1 row</li><li><a href="../../enrichment/sandbox-reports.csv"><code>../../enrichment/sandbox-reports.csv</code></a>: sandbox reports, 1 row</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
+<h2>Analysis requested</h2>
+<p>From the SOC lead:</p>
+<ol><li>Is item 1 legitimate? Exactly where does the PDF send a user, and would a URL-reputation check catch it?</li><li>Who received it, who clicked what, and was anyone compromised? Which evidence would show it if they had been?</li><li>Is item 2 malicious? What would you advise?</li><li>What do you report, and to whom?</li></ol>
+</div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-12 19:37 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+</main></body></html>

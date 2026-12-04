@@ -1,0 +1,87 @@
+{
+ "ticket": "HV-2603-0162",
+ "folder": "tickets/HV-2603-0162_suspicious-inbox-rule-alert",
+ "title": "Suspicious inbox rule created on a learner account",
+ "sources": [
+  {
+   "id": "unified-audit",
+   "name": "Microsoft Purview unified audit log",
+   "files": [
+    "logs/unified-audit.jsonl"
+   ],
+   "here": "13 mailbox and OneDrive audit records for four learner accounts, 03-04 to 03-12. Filter on UserId; read Operation, ClientIP, ObjectId and any Parameters."
+  },
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "82 interactive sign-ins for the same four accounts, 03-02 to 03-15. Filter on UserPrincipalName; read ResultType, IPAddress and SessionId together."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "files": [
+    "logs/entra-signins-noninteractive.csv"
+   ],
+   "here": "97 token refreshes and app-to-app sign-ins for the same accounts and window."
+  },
+  {
+   "id": "idp-federated",
+   "name": "Federated IdP authentication log (third-party identity provider)",
+   "files": [
+    "logs/gatekeep-auth.csv"
+   ],
+   "here": "84 GateKeep (identity provider) events for the four accounts: logins, OTP sends, password changes, remembered browsers. Times are server local time (America/Los_Angeles); convert before comparing."
+  },
+  {
+   "id": "mfa-sms-gateway",
+   "name": "SMS / voice MFA delivery log",
+   "files": [
+    "logs/sms-gateway.csv"
+   ],
+   "here": "14 SMS one-time-code deliveries from the provider, in UTC. To is the destination number; codes are masked."
+  },
+  {
+   "id": "entra-audit",
+   "name": "Entra ID audit logs",
+   "files": [
+    "logs/entra-audit.jsonl"
+   ],
+   "here": "2 directory audit events on 03-12 for the account in scope. Read InitiatedBy."
+  },
+  {
+   "id": "directory-roster",
+   "name": "Directory / HR account export",
+   "files": [
+    "logs/account-roster.csv"
+   ],
+   "here": "Directory snapshot of the four accounts: enabled state, last sign-in, password age, registered phone, recovery email and strong methods."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-12 21:34 UTC: 2 external addresses and 5 user agents. Filter on ticket = HV-2603-0162."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "email-events",
+   "name": "Defender for Office 365 email events",
+   "why": "No message has been found yet that led to the sign-in: the learner hasn't been reached and the mailbox wasn't searched before it was disabled."
+  },
+  {
+   "id": "url-clicks",
+   "name": "Safe Links click events",
+   "why": "Learner mailboxes aren't licensed for Safe Links, so there are no click records to pull."
+  }
+ ]
+}

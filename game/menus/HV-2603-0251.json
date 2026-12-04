@@ -1,0 +1,88 @@
+{
+ "ticket": "HV-2603-0251",
+ "folder": "tickets/HV-2603-0251_silent-msi-install-detections",
+ "title": "Two hosts flagged: msiexec silently installing an MSI",
+ "sources": [
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "files": [
+    "logs/HVI-FIN-022/DeviceProcessEvents.csv",
+    "logs/HVI-ADM-007/DeviceProcessEvents.csv"
+   ],
+   "here": "Process creations for both hosts, 14:00 to 16:00 UTC on 03-13 (36 on HVI-FIN-022, 34 on HVI-ADM-007). Find each msiexec row and walk up InitiatingProcessFileName."
+  },
+  {
+   "id": "powershell-scriptblock",
+   "name": "PowerShell script block logging (event 4104)",
+   "files": [
+    "logs/powershell-4104.jsonl"
+   ],
+   "here": "32 PowerShell script blocks (event 4104) from both hosts in the same window. Filter on Computer; read ScriptBlockText."
+  },
+  {
+   "id": "mde-file",
+   "name": "Defender for Endpoint: file events",
+   "files": [
+    "logs/HVI-FIN-022/DeviceFileEvents.csv",
+    "logs/HVI-ADM-007/DeviceFileEvents.csv"
+   ],
+   "here": "File creations and deletions for both hosts (14 and 9 rows) with path, hash and writing process."
+  },
+  {
+   "id": "mde-network",
+   "name": "Defender for Endpoint: network events",
+   "files": [
+    "logs/HVI-FIN-022/DeviceNetworkEvents.csv",
+    "logs/HVI-ADM-007/DeviceNetworkEvents.csv"
+   ],
+   "here": "Outbound connections for both hosts (52 and 31 rows). Group by InitiatingProcessFileName and RemoteIP."
+  },
+  {
+   "id": "mde-device-events",
+   "name": "Defender for Endpoint: other device events",
+   "files": [
+    "logs/HVI-FIN-022/DeviceEvents.csv",
+    "logs/HVI-ADM-007/DeviceEvents.csv"
+   ],
+   "here": "Other device events for both hosts (one row in total)."
+  },
+  {
+   "id": "mde-registry",
+   "name": "Defender for Endpoint: registry events",
+   "files": [
+    "logs/HVI-FIN-022/DeviceRegistryEvents.csv",
+    "logs/HVI-ADM-007/DeviceRegistryEvents.csv"
+   ],
+   "here": "Registry changes for both hosts in the window (headers only: nothing recorded)."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/shodan-host.csv",
+    "../../enrichment/virustotal-url.csv",
+    "../../enrichment/urlscan-results.csv",
+    "../../enrichment/virustotal-file.csv",
+    "../../enrichment/sandbox-reports.csv"
+   ],
+   "here": "Tier 1's lookups at 03-13 15:26 UTC: 10 addresses, 1 URL and 6 file hashes. Filter on ticket = HV-2603-0251."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "firewall-traffic",
+   "name": "Firewall traffic log",
+   "why": "No perimeter export was attached; ask the network team which other hosts reached 198.18.65.115."
+  },
+  {
+   "id": "dns-queries",
+   "name": "DNS query log",
+   "why": "Resolver logs weren't pulled. They wouldn't show the DoH lookups anyway, which go over HTTPS."
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+%PDF-1.4
+1 0 obj
+<< /Type /Catalog /Pages 2 0 R >>
+endobj
+2 0 obj
+<< /Type /Pages /Kids [3 0 R] /Count 1 >>
+endobj
+3 0 obj
+<< /Type /Page /Parent 2 0 R /MediaBox [0 0 612 792] /Contents 4 0 R /Resources << /Font << /F1 5 0 R >> >> /Annots [6 0 R 7 0 R 8 0 R] >>
+endobj
+4 0 obj
+<< /Length 110 >>
+stream
+BT /F1 20 Tf 72 700 Td (Shared document: Q1 compensation review) Tj ET
+BT /F1 16 Tf 220 600 Td (Review) Tj ET
+endstream
+endobj
+5 0 obj
+<< /Type /Font /Subtype /Type1 /BaseFont /Helvetica >>
+endobj
+6 0 obj
+<< /Type /Annot /Subtype /Link /Rect [200 590 320 625] /Border [0 0 0] /A << /S /URI /URI (https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=4f9c2d7a-1e83-4b6a-9d05-7c3e8f1a2b94&response_type=code&scope=openid%20profile&prompt=none&redirect_uri=https%3A%2F%2Fverify-docstream.com%2Fverify%2F) >> >>
+endobj
+7 0 obj
+<< /Type /Annot /Subtype /Link /Rect [200 590 320 625] /Border [0 0 0] /A << /S /URI /URI (https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=b27e5c90-6d14-4a3f-8e71-0c9d2f6b4a18&response_type=code&scope=openid%20profile&prompt=none&redirect_uri=https%3A%2F%2Fdocstream-review.workers.dev%2Fauth%2F) >> >>
+endobj
+8 0 obj
+<< /Type /Annot /Subtype /Link /Rect [200 590 320 625] /Border [0 0 0] /A << /S /URI /URI (https://login.microsoftonline.com/common/oauth2/v2.0/authorize?client_id=4f9c2d7a-1e83-4b6a-9d05-7c3e8f1a2b94&response_type=code&scope=openid%20profile&prompt=none&redirect_uri=https%3A%2F%2Fverify-docstream.com%2Fverify%2F) >> >>
+endobj
+xref
+0 9
+0000000000 65535 f 
+0000000009 00000 n 
+0000000058 00000 n 
+0000000115 00000 n 
+0000000269 00000 n 
+0000000429 00000 n 
+0000000499 00000 n 
+0000000836 00000 n 
+0000001179 00000 n 
+trailer
+<< /Size 9 /Root 1 0 R /Info << /Producer (DocForge 4.2) /Author (HR Team) >> >>
+startxref
+1516
+%%EOF

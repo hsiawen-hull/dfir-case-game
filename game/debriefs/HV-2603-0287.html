@@ -1,0 +1,121 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0287</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0287 · <a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>&quot;Mass download by a single user&quot; on two staff accounts this week</h1>
+<div class="card verdict"><b>Verdict:</b> A&#x27;s alert is a new laptop&#x27;s first OneDrive sync (routine); B&#x27;s session was replayed from a VPN exit to browse, share and download Finance-HR files (contain now).<p style="margin:.5rem 0 0">A got a new laptop on 03-10; its first sync pulled 2,125 files through the OneDrive sync client on a compliant, freshly enrolled device from the office. B signed in at home on 03-11 with MFA; 29 hours later the same session was used from a VPN exit in a browser with no new sign-in. That session made an Anyone link on the Payroll folder and downloaded 412 files in bursts, and the link was then used from a cloud server for 61 more.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">Two alerts, same policy: what is each one actually counting?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Defender for Cloud Apps activity and alerts</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>A: 2,125 files on 03-10 from the org egress. B: 412 on 03-12 from a VPN exit plus a Microsoft address.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">The count can&#x27;t rank them; look at the shape of each account&#x27;s downloads.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">What operation, app and user agent produced A&#x27;s count?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Microsoft Purview unified audit log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>All FileSyncDownloadedFull from OneDrive SyncEngine, org egress, A&#x27;s own OneDrive and team library.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Looks like a sync client pulling everything; check whether something explains a full re-sync.</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">Is there a reason A&#x27;s sync would start from zero that day?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Notes from the people involved</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Laptop swap handed over ~8:30 am Pacific on 03-10, known folders + Facilities library.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Confirm the device and time independently rather than trusting the note.</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">Does the device and sign-in line up with the note?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Intune device inventory</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>New laptop enrolled 15:31 UTC (8:31 PDT), compliant, Windows Hello sign-in at 15:46, sync 16:02 on the same session.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">A is routine. Turn to B, where the shape is different.</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">What did B&#x27;s 03-12 activity look like?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Microsoft Purview unified audit log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Browser (Chrome) FileAccessed / FileDownloaded on Finance-HR from a VPN exit at 01:41 Pacific, in three bursts; B&#x27;s normal use is daytime from the office in Edge.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Find how that browser got a session for B.</div></div></div></div><div class="step"><div class="rail"><div class="num">6</div></div><div class="card">
+<div class="q">Was there a sign-in from that address?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>None. B&#x27;s last interactive sign-in outside the office was 03-11 03:12 UTC from home, with MFA, on a device with no ID.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Check whether the VPN-exit activity rides on that session.</div></div></div></div><div class="step"><div class="rail"><div class="num">7</div></div><div class="card">
+<div class="q">Which session did the VPN-exit token use?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (non-interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>The exact same SessionId as the home sign-in, Chrome instead of Edge, MFA satisfied by claim, no device ID.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Session replay: the home session&#x27;s token was taken and reused. Look for anything that outlives a revoke.</div></div></div></div><div class="step"><div class="rail"><div class="num">8</div></div><div class="card">
+<div class="q">Did the session change sharing?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Microsoft Purview unified audit log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>SharingSet + AnonymousLinkCreated on the Payroll folder at 09:04 (arrived 55 min late), then AnonymousLinkUsed from a cloud VPS with 61 more downloads.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Remove the link first, then revoke sessions and reset; the files are with an outside party.</div></div></div></div><div class="step"><div class="rail"><div class="num">9</div></div><div class="card">
+<div class="q">What are the Microsoft addresses in B&#x27;s activity and in the alert?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Microsoft backend: Office for the web previews (same AADSessionId) and the app@sharepoint crawler.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Service acting; don&#x27;t block or report them. The only actor addresses are the VPN exit and the VPS.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2026-03-10T15:31:07Z</time><span class="dot decoy"></span>
+<div>HV-LT-0418 enrolled in Intune for A, compliant <span class="badge">Intune device inventory</span></div></li><li><time>2026-03-10T15:46:22Z</time><span class="dot decoy"></span>
+<div>A signs in to Windows on the new laptop (Windows Hello) from the org egress <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-10T16:02:44Z</time><span class="dot decoy"></span>
+<div>First sync starts: FileSyncDownloadedFull, OneDrive SyncEngine, same session <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-10T17:12:14Z</time><span class="dot decoy"></span>
+<div>First sync ends after 2,125 files <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-10T17:35:14Z</time><span class="dot context"></span>
+<div>Alert 1 (High): 2,125 downloads for A <span class="badge">Defender for Cloud Apps activity and alerts</span></div></li><li><time>2026-03-11T03:12:48Z</time><span class="dot org"></span>
+<div>B signs in from home on a personal PC with password + Authenticator; this session is the one reused later <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-12T08:41:34Z</time><span class="dot actor"></span>
+<div>Same SessionId used non-interactively from a VPN exit, Chrome, MFA satisfied by claim <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li><li><time>2026-03-12T08:43:00Z</time><span class="dot actor"></span>
+<div>Browsing the Finance-HR site in a browser (PageViewed / FileAccessed) <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-12T09:04:37Z</time><span class="dot actor"></span>
+<div>Anyone link created on Shared Documents/Payroll (arrives in the log ~55 min later) <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-12T09:12:05Z</time><span class="dot actor"></span>
+<div>Download burst 1 (150 files), browser user agent <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-12T09:27:41Z</time><span class="dot actor"></span>
+<div>Download burst 2 (140 files) <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-12T09:44:12Z</time><span class="dot actor"></span>
+<div>Download burst 3 (122 files) <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-12T09:52:19Z</time><span class="dot actor"></span>
+<div>Anyone link used from a cloud VPS, 61 anonymous downloads <span class="badge">Microsoft Purview unified audit log</span></div></li><li><time>2026-03-12T09:58:30Z</time><span class="dot context"></span>
+<div>Alert 2 (Medium): 412 downloads for B <span class="badge">Defender for Cloud Apps activity and alerts</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane actor"><h3>Activity under investigation</h3><div class="ev actor"><time>2026-03-12T08:41:34Z</time>Same SessionId used non-interactively from a VPN exit, Chrome, MFA satisfied by claim</div><div class="ev actor"><time>2026-03-12T08:43:00Z</time>Browsing the Finance-HR site in a browser (PageViewed / FileAccessed)</div><div class="ev actor"><time>2026-03-12T09:04:37Z</time>Anyone link created on Shared Documents/Payroll (arrives in the log ~55 min later)</div><div class="ev actor"><time>2026-03-12T09:12:05Z</time>Download burst 1 (150 files), browser user agent</div><div class="ev actor"><time>2026-03-12T09:27:41Z</time>Download burst 2 (140 files)</div><div class="ev actor"><time>2026-03-12T09:44:12Z</time>Download burst 3 (122 files)</div><div class="ev actor"><time>2026-03-12T09:52:19Z</time>Anyone link used from a cloud VPS, 61 anonymous downloads</div></div><div class="lane org"><h3>Organisation / users</h3><div class="ev org"><time>2026-03-11T03:12:48Z</time>B signs in from home on a personal PC with password + Authenticator; this session is the one reused later</div></div><div class="lane decoy"><h3>Look-alike</h3><div class="ev decoy"><time>2026-03-10T15:31:07Z</time>HV-LT-0418 enrolled in Intune for A, compliant</div><div class="ev decoy"><time>2026-03-10T15:46:22Z</time>A signs in to Windows on the new laptop (Windows Hello) from the org egress</div><div class="ev decoy"><time>2026-03-10T16:02:44Z</time>First sync starts: FileSyncDownloadedFull, OneDrive SyncEngine, same session</div><div class="ev decoy"><time>2026-03-10T17:12:14Z</time>First sync ends after 2,125 files</div></div><div class="lane context"><h3>Context</h3><div class="ev context"><time>2026-03-10T17:35:14Z</time>Alert 1 (High): 2,125 downloads for A</div><div class="ev context"><time>2026-03-12T09:58:30Z</time>Alert 2 (Medium): 412 downloads for B</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>A&#x27;s downloads are the sync client</td><td><span class="badge">Microsoft Purview unified audit log</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/unified-audit-log.jsonl"><code>logs/unified-audit-log.jsonl</code></a></td>
+<td>UserId == A; group by Operation, UserAgent, AppAccessContext.ClientAppName</td><td>all 2,125 are FileSyncDownloadedFull from OneDrive SyncEngine (SkyDriveSync UA)</td></tr><tr><td>A&#x27;s sync ran on the new laptop the morning it was handed over</td><td><span class="badge">Intune device inventory</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/intune-devices.csv"><code>logs/intune-devices.csv</code></a></td>
+<td>match DeviceDetail.deviceId of A&#x27;s 03-10 sign-in to Azure AD Device ID</td><td>HV-LT-0418, enrolled 15:31 UTC, compliant: 8:30 am Pacific in the service desk note</td></tr><tr><td>B&#x27;s session was reused, not newly signed in</td><td><span class="badge">Entra ID sign-in logs (non-interactive)</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a></td>
+<td>filter SessionId == B&#x27;s home session; compare IPAddress, UserAgent</td><td>same full SessionId from home (Edge) and from a VPN exit (Chrome) 29 h later; no interactive row from the VPN exit</td></tr><tr><td>No new MFA for the VPN-exit activity</td><td><span class="badge">Entra ID sign-in logs (non-interactive)</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a></td>
+<td>AuthenticationDetails on the VPN-exit rows</td><td>&#x27;MFA requirement satisfied by claim in the token&#x27;: the token from the 03-11 home sign-in</td></tr><tr><td>B&#x27;s downloads came from a browser, not a sync client</td><td><span class="badge">Microsoft Purview unified audit log</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/unified-audit-log.jsonl"><code>logs/unified-audit-log.jsonl</code></a></td>
+<td>UserId == B, Operation == FileDownloaded, ClientIP == VPN exit</td><td>412 rows, Chrome UA, ClientAppName Office 365 SharePoint Online, AADSessionId = the replayed session</td></tr><tr><td>The device was unmanaged</td><td><span class="badge">Intune device inventory</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/intune-devices.csv"><code>logs/intune-devices.csv</code></a></td>
+<td>DeviceDetail.deviceId on the replayed rows vs the inventory</td><td>empty device ID; B&#x27;s only Intune device is the work laptop, which never used this session</td></tr><tr><td>An Anyone link was made and used</td><td><span class="badge">Microsoft Purview unified audit log</span><br><a href="../../tickets/HV-2603-0287_mass-download-alerts-two-accounts/logs/unified-audit-log.jsonl"><code>logs/unified-audit-log.jsonl</code></a></td>
+<td>Operation in (SharingSet, AnonymousLinkCreated, AnonymousLinkUsed); sort by CreationTime</td><td>link on Payroll created from the VPN exit, used 48 min later from a different hosting address</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>A&#x27;s alert: 2,125 files in about 70 minutes, rated High.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>It&#x27;s about 5 times B&#x27;s count and has the higher severity, so it gets worked first.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>Sync client app + UA, org egress, Intune enrolment that morning, Windows Hello sign-in on the same session, and the service desk&#x27;s laptop-swap ticket.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>The bigger count is the routine one: rank by shape (app, user agent, address, session), not volume.</li><li>Unified audit events arrive late and out of order: sort on CreationTime, not TimeGenerated or file order.</li><li>Microsoft backend IPs (Office for the web previews, app@sharepoint) are the service acting, even when they carry the user&#x27;s session ID.</li><li>Sync engine vs browser: FileSyncDownloadedFull + SkyDriveSync UA vs FileDownloaded + a browser UA.</li><li>The service desk note is in Pacific time (PDT from 03-08); the logs are UTC.</li><li>The alert count leaves out the anonymous downloads through the link.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Delete the Anyone link on Finance-HR Payroll and review all sharing on that site</li><li>Revoke B&#x27;s sessions and refresh tokens, then reset B&#x27;s password</li><li>Talk to B about the personal home PC; keep it off company resources until checked</li><li>Notify the Finance and HR data owners about the files that left</li><li>Restrict Anyone links and require compliant devices or token protection for SharePoint</li><li>Close A&#x27;s alert as a first sync; no action on A or the new laptop</li></ol></div></div>
+<h2>Lesson</h2><div class="card">A mass-download alert ranks by volume; analysts rank by shape. A known sync client on a freshly enrolled device is routine; a browser session with no sign-in of its own is not, whatever the count.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Microsoft Purview unified audit log</b></td><td>Purview portal &gt; Audit &gt; Search (or the Office 365 Management API)</td><td><code>Sentinel: OfficeActivity; Defender XDR: CloudAppEvents</code></td></tr><tr><td><b>Intune device inventory</b></td><td>Intune admin center &gt; Devices &gt; All devices (export)</td><td><code>Sentinel: IntuneDevices (via diagnostic settings)</code></td></tr><tr><td><b>Entra ID sign-in logs (non-interactive)</b></td><td>Entra admin center &gt; Sign-in logs &gt; User sign-ins (non-interactive)</td><td><code>Sentinel: AADNonInteractiveUserSignInLogs</code></td></tr><tr><td><b>Defender for Cloud Apps activity and alerts</b></td><td>Defender portal &gt; Cloud apps &gt; Activity log; alerts in Incidents &amp; alerts</td><td><code>Defender XDR: CloudAppEvents, AlertInfo / AlertEvidence</code></td></tr><tr><td><b>Notes from the people involved</b></td><td>The ticket thread, an email, a chat with the app owner</td><td><code>n/a</code></td></tr><tr><td><b>Entra ID sign-in logs (interactive)</b></td><td>Entra admin center &gt; Identity &gt; Monitoring &amp; health &gt; Sign-in logs &gt; User sign-ins (interactive)</td><td><code>Sentinel: SigninLogs; Defender XDR: EntraIdSignInEvents (formerly AADSignInEventsBeta)</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

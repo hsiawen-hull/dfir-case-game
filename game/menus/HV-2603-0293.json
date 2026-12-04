@@ -1,0 +1,89 @@
+{
+ "ticket": "HV-2603-0293",
+ "folder": "tickets/HV-2603-0293_new-app-credentials-weekly-review",
+ "title": "Weekly review flagged new client secrets on two app registrations",
+ "sources": [
+  {
+   "id": "risk-report",
+   "name": "Scheduled hunt or risk report",
+   "files": [
+    "logs/weekly-credential-changes.csv"
+   ],
+   "here": "The weekly review's two rule hits: app name, key display name, who made the change and what API permissions the app holds. It is the claim to test, not the answer."
+  },
+  {
+   "id": "entra-audit",
+   "name": "Entra ID audit logs",
+   "files": [
+    "logs/entra-auditlogs.jsonl"
+   ],
+   "here": "Directory changes 03-02..03-13 in Graph directoryAudits shape. Filter activityDisplayName on 'Certificates and secrets'; read initiatedBy (user vs app) and the KeyDescription old/new values."
+  },
+  {
+   "id": "team-notes",
+   "name": "Notes from the people involved",
+   "files": [
+    "logs/change-calendar.md",
+    "logs/notes-from-identity-team.md"
+   ],
+   "here": "The identity team's change calendar (Pacific time) and their notes on each app, the admin account and when Graph logging was switched on."
+  },
+  {
+   "id": "entra-signins-serviceprincipal",
+   "name": "Entra ID sign-in logs (service principals)",
+   "files": [
+    "logs/AADServicePrincipalSignInLogs.jsonl"
+   ],
+   "here": "Daemon-app sign-ins for HR-Sync, the archiver, the room display service and the rotation automation. ServicePrincipalCredentialKeyId says which secret each sign-in used."
+  },
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "Interactive sign-ins for the identity team and a sample of staff, with AuthenticationDetails and MfaDetail. Filter by UserPrincipalName and ResultType."
+  },
+  {
+   "id": "directory-roster",
+   "name": "Directory / HR account export",
+   "files": [
+    "logs/directory-users.csv"
+   ],
+   "here": "Directory export: object IDs, job titles, departments and directory roles. Use it to turn IDs in Graph request URIs into people."
+  },
+  {
+   "id": "graph-activity",
+   "name": "Microsoft Graph activity logs",
+   "files": [
+    "logs/MicrosoftGraphActivityLogs.jsonl"
+   ],
+   "here": "Microsoft Graph requests as stored in Sentinel. Filter by AppId; RequestUri shows which mailbox or object was read. Check the earliest row before trusting an absence."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv"
+   ],
+   "here": "Tier 1's lookups for every address, domain, URL and file in this ticket. Every CSV in enrichment/ has a ticket column: filter on this ticket."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "unified-audit",
+   "name": "Microsoft Purview unified audit log",
+   "why": "Mailbox access by an application (MailItemsAccessed for app-only access) depends on licence and audit settings; it isn't available in this tenant's current audit configuration, so mailbox-side proof of which messages were read doesn't exist."
+  },
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "why": "No managed device is involved: the sign-in and the app activity came from rented hosting, and Defender for Endpoint only sees devices it is installed on."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "why": "Not exported for this review; the interactive rows carry the MFA story and the app's own activity is in the service principal sign-ins."
+  }
+ ]
+}

@@ -1,0 +1,3 @@
+Timestamp,DeviceName,ActionType,FileName,FolderPath,AdditionalFields,InitiatingProcessFileName,InitiatingProcessId
+2026-03-10T21:51:03.796Z,HVI-LAB-114,GetClipboardData,explorer.exe,C:\Windows\explorer.exe,"{""ClipboardFormat"": ""CF_UNICODETEXT""}",explorer.exe,2412
+2026-03-10T23:13:02.399Z,HVI-LAB-114,AntivirusDetection,WhiteTeal.vbs,C:\Users\ryardley44\AppData\Local\SilverMoth\WhiteTeal.vbs,"{""ThreatName"": ""CustomEnterpriseBlock"", ""Action"": ""Remove"", ""WasRemediated"": true}",,0

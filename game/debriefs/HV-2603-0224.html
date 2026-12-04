@@ -1,0 +1,105 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0224</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0224 · <a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>Repeated VPN-portal login failures from a satellite-ISP address. Block it?</h1>
+<div class="card verdict"><b>Verdict:</b> Not an attack: an authorized external test by Ventorix, with one finding against the tester (started 19 minutes early and touched ports outside scope).<p style="margin:.5rem 0 0">The letter authorizes the VPN portal on 443/10443, the hvi-pentest account and 18:00-22:00 UTC on 03-10; the tester emailed the source address at 17:38. All 263 events from 198.18.127.71 run 17:41:03 to 21:53:04. The only successful tunnel is hvi-pentest, 20:12:44 to 20:31:05; the failures are hvi-pentest and guesses at generic names. Ports 22, 4433 and 8443 were probed too. The address is a satellite ISP&#x27;s shared CGNAT pool, so blocking the provider would cut off real users.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">Is there an authorization on file?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Original artefacts (emails, documents, letters)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>A signed letter (VPN portal, 443/10443, hvi-pentest, 03-10 18:00-22:00 UTC) and an email naming 198.18.127.71 at 17:38.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Probably an authorized test. Check it against account, scope and time.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">Did it stay inside the window?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Firewall VPN / portal log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>First packet 17:41:03, first login attempt 17:48:10; last packet 21:53:04.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Started 19 minutes early: a rules-of-engagement slip to raise with the vendor.</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">Did it stay inside the scope?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Firewall VPN / portal log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Ports 22, 4433 and 8443 were probed, some accepted.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Out of scope for the tester, and a finding for our own firewall policy. What got in?</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">What succeeded?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Firewall VPN / portal log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>One tunnel for hvi-pentest, 20:12:44 to 20:31:05; every other username failed.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Within the letter: one tunnel on the test account. Now the block request.</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">Should the address or the provider be blocked?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>A satellite CGNAT pool shared by many subscribers.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Don&#x27;t block the provider; at most block the /32 after the window.</div></div></div></div><div class="step"><div class="rail"><div class="num">6</div></div><div class="card">
+<div class="q">What&#x27;s the rest of the traffic?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Firewall VPN / portal log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Policy-0 denies from scanners on common ports every day, plus normal staff logins.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Ordinary background, unrelated to this ticket.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2026-03-02T00:03:37Z</time><span class="dot context"></span>
+<div>Background: an internet scanner denied on port 22 by policy 0, as happens all fortnight. <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T17:38:00Z ≈</time><span class="dot org"></span>
+<div>Tester emails today&#x27;s source address, 198.18.127.71 (the email gives minutes only). <span class="badge">Original artefacts (emails, documents, letters)</span></div></li><li><time>2026-03-10T17:41:03Z</time><span class="dot actor"></span>
+<div>First connection from 198.18.127.71 to the portal on 443. <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T17:41:10Z</time><span class="dot actor"></span>
+<div>Port 22 probed (accepted by policy 4): outside the letter&#x27;s 443/10443. <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T17:48:10Z</time><span class="dot actor"></span>
+<div>First VPN login failure (user hvi-pentest). <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T18:00:00Z ≈</time><span class="dot org"></span>
+<div>Authorized window opens (letter). <span class="badge">Original artefacts (emails, documents, letters)</span></div></li><li><time>2026-03-10T20:12:44Z</time><span class="dot actor"></span>
+<div>The one successful tunnel: user hvi-pentest. <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T20:31:05Z</time><span class="dot actor"></span>
+<div>Tunnel down for hvi-pentest. <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T21:51:41Z</time><span class="dot actor"></span>
+<div>Last of 77 login failures (admin, vpnuser, test.account, hvi-pentest). <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T21:53:04Z</time><span class="dot actor"></span>
+<div>Last packet from the tester (port 22, denied). <span class="badge">Firewall VPN / portal log</span></div></li><li><time>2026-03-10T22:00:00Z ≈</time><span class="dot org"></span>
+<div>Authorized window closes (letter). <span class="badge">Original artefacts (emails, documents, letters)</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane actor"><h3>Activity under investigation</h3><div class="ev actor"><time>2026-03-10T17:41:03Z</time>First connection from 198.18.127.71 to the portal on 443.</div><div class="ev actor"><time>2026-03-10T17:41:10Z</time>Port 22 probed (accepted by policy 4): outside the letter&#x27;s 443/10443.</div><div class="ev actor"><time>2026-03-10T17:48:10Z</time>First VPN login failure (user hvi-pentest).</div><div class="ev actor"><time>2026-03-10T20:12:44Z</time>The one successful tunnel: user hvi-pentest.</div><div class="ev actor"><time>2026-03-10T20:31:05Z</time>Tunnel down for hvi-pentest.</div><div class="ev actor"><time>2026-03-10T21:51:41Z</time>Last of 77 login failures (admin, vpnuser, test.account, hvi-pentest).</div><div class="ev actor"><time>2026-03-10T21:53:04Z</time>Last packet from the tester (port 22, denied).</div></div><div class="lane org"><h3>Organisation / users</h3><div class="ev org"><time>2026-03-10T17:38:00Z</time>Tester emails today&#x27;s source address, 198.18.127.71 (the email gives minutes only).</div><div class="ev org"><time>2026-03-10T18:00:00Z</time>Authorized window opens (letter).</div><div class="ev org"><time>2026-03-10T22:00:00Z</time>Authorized window closes (letter).</div></div><div class="lane context"><h3>Context</h3><div class="ev context"><time>2026-03-02T00:03:37Z</time>Background: an internet scanner denied on port 22 by policy 0, as happens all fortnight.</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>The letter covers vpn.harborview.example on 443 and 10443, test account hvi-pentest, 03-10 18:00-22:00 UTC; the tester&#x27;s email names 198.18.127.71.</td><td><span class="badge">Original artefacts (emails, documents, letters)</span><br><a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/artifacts/authorization-letter-ventorix.md"><code>artifacts/authorization-letter-ventorix.md</code></a></td>
+<td>Read scope, window, account and source sections.</td><td>What &#x27;authorized&#x27; means, so the activity can be checked against it.</td></tr><tr><td>Activity from 198.18.127.71 runs 17:41:03 to 21:53:04.</td><td><span class="badge">Firewall VPN / portal log</span><br><a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/logs/fortigate-vpn-portal.log"><code>logs/fortigate-vpn-portal.log</code></a></td>
+<td>Filter srcip = 198.18.127.71; first and last line.</td><td>The test began 19 minutes before the window (ended inside it).</td></tr><tr><td>Ports 22, 4433 and 8443 were contacted, and several of those connections were accepted by policy 4.</td><td><span class="badge">Firewall VPN / portal log</span><br><a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/logs/fortigate-vpn-portal.log"><code>logs/fortigate-vpn-portal.log</code></a></td>
+<td>Same filter; group by dstport and action.</td><td>Out-of-scope probing by the tester, and ports our own policy shouldn&#x27;t be accepting.</td></tr><tr><td>The only ssl-login-success from the address is hvi-pentest at 20:12:44; failures are for admin (23), vpnuser (21), test.account (15) and hvi-pentest (18).</td><td><span class="badge">Firewall VPN / portal log</span><br><a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/logs/fortigate-vpn-portal.log"><code>logs/fortigate-vpn-portal.log</code></a></td>
+<td>type=event; group by action and user.</td><td>One tunnel, on the authorized account, as the letter allows.</td></tr><tr><td>198.18.127.71 belongs to a satellite ISP&#x27;s CGNAT pool; its abuse reports come from other subscribers sharing it.</td><td><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span><br><a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a></td>
+<td>Look up the address in ip-intel and abuseipdb-check.</td><td>Blocking the ASN or the range would hit unrelated users, including staff.</td></tr><tr><td>All other sources are policy-0 denies on 443/22/3389/8443/10443 plus ordinary staff VPN logins.</td><td><span class="badge">Firewall VPN / portal log</span><br><a href="../../tickets/HV-2603-0224_vpn-portal-login-failures/logs/fortigate-vpn-portal.log"><code>logs/fortigate-vpn-portal.log</code></a></td>
+<td>Exclude the tester&#x27;s address; group by policyid, dstport and action.</td><td>Background internet noise, unrelated to the test.</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>Hundreds of failed logins and probes from a satellite-ISP address, with one successful tunnel.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>Volume, a reputation hit and a success look like a brute force that worked.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>The letter and email match the address, account and target; the success is the authorized test account.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>Authorized activity still has to be checked against its window and scope: it started 19 minutes early and touched 22, 4433 and 8443.</li><li>A satellite ISP uses carrier-grade NAT: the address and its reputation are shared by many customers.</li><li>The internet background (policy-0 denies) is constant and unrelated.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Tell the firewall team not to block the provider; a /32 block after 22:00 is the most that&#x27;s justified.</li><li>Raise the early start and the out-of-scope ports with Ventorix.</li><li>Review why policy 4 accepts 22, 4433 and 8443 on the VPN portal.</li><li>Confirm hvi-pentest is disabled after the engagement.</li></ol></div></div>
+<h2>Lesson</h2><div class="card">Check authorization records before calling an attack, then check the authorized activity against its own window and scope.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Original artefacts (emails, documents, letters)</b></td><td>Collected from the mailbox or the reporter, saved to the ticket</td><td><code>n/a</code></td></tr><tr><td><b>Firewall VPN / portal log</b></td><td>The firewall&#x27;s VPN event log, forwarded via CEF/Syslog</td><td><code>Sentinel: CommonSecurityLog</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

@@ -1,0 +1,211 @@
+{
+ "ticket": "HV-2603-0293",
+ "folder": "tickets/HV-2603-0293_new-app-credentials-weekly-review",
+ "verdict": "HR-Sync rotation routine; Legacy Mailbox Archiver secret added from a push-fatigued admin session and used to read executive mail.",
+ "summary": "Someone with Lucian Thornbury's password sent push prompts until one was approved at 2 a.m., then used the account's Application Administrator role to add a secret to a forgotten app that already had Mail.Read. That secret signs in from a cloud VPS every night and reads four executives' mailboxes. Graph logs only start on 03-09, so the first four nights are known only from sign-ins.",
+ "timeline": [
+  {
+   "t": "2026-03-03T18:11:42.363Z",
+   "what": "Rotation automation signs in from the sync server with its certificate",
+   "source": "entra-signins-serviceprincipal",
+   "file": "logs/AADServicePrincipalSignInLogs.jsonl",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-03T18:12:09.729Z",
+   "what": "Automation adds hrsync-2026Q1 to HR-Sync Connector inside CHG-2603-011",
+   "source": "entra-audit",
+   "file": "logs/entra-auditlogs.jsonl",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-03T18:21:37.204Z",
+   "what": "Automation removes the old hrsync-2025Q4 secret",
+   "source": "entra-audit",
+   "file": "logs/entra-auditlogs.jsonl",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-05T09:38:12.546Z",
+   "what": "lucian.thornbury@harborview.example from 198.18.160.38: password correct, push denied (1 of 4)",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-05T09:57:41.828Z",
+   "what": "Fourth denied push from the same hosting address",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-05T10:06:18.612Z",
+   "what": "Fifth push approved at 02:06 PST; Azure Portal session from hosting",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-05T10:19:26.257Z",
+   "what": "Same account and IP adds archiver-sync to Legacy Mailbox Archiver (Mail.Read app)",
+   "source": "entra-audit",
+   "file": "logs/entra-auditlogs.jsonl",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-05T11:02:37.910Z",
+   "what": "First sign-in with the new key, from 198.18.103.191",
+   "source": "entra-signins-serviceprincipal",
+   "file": "logs/AADServicePrincipalSignInLogs.jsonl",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-08T02:31:40.038Z",
+   "what": "Fourth sign-in with the key; still no Graph log exists",
+   "source": "entra-signins-serviceprincipal",
+   "file": "logs/AADServicePrincipalSignInLogs.jsonl",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-09T16:30:00.000Z",
+   "what": "Graph activity logging switched on (CHG-2603-017)",
+   "source": "team-notes",
+   "file": "logs/change-calendar.md",
+   "lane": "context"
+  },
+  {
+   "t": "2026-03-10T03:05:32.020Z",
+   "what": "Earliest visible Graph call by the archiver: user enumeration, then inbox reads",
+   "source": "graph-activity",
+   "file": "logs/MicrosoftGraphActivityLogs.jsonl",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-10T17:04:50.837Z",
+   "what": "Identity team renews a SAML signing certificate (planned, CHG-2603-019)",
+   "source": "entra-audit",
+   "file": "logs/entra-auditlogs.jsonl",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-13T03:09:51.248Z",
+   "what": "Latest sign-in with the key; secret still in place when the ticket opens",
+   "source": "entra-signins-serviceprincipal",
+   "file": "logs/AADServicePrincipalSignInLogs.jsonl",
+   "lane": "actor"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "The HR-Sync change is the planned rotation",
+   "source": "entra-audit",
+   "file": "logs/entra-auditlogs.jsonl",
+   "how": "activityDisplayName contains 'Certificates and secrets'; targetResources HR-Sync; compare KeyDescription old/new",
+   "proves": "Added hrsync-2026Q1 then removed hrsync-2025Q4 by the rotation automation, inside the change window"
+  },
+  {
+   "claim": "The HR-Sync app switched to the new key from its usual host",
+   "source": "entra-signins-serviceprincipal",
+   "file": "logs/AADServicePrincipalSignInLogs.jsonl",
+   "how": "AppId = HR-Sync; group by ServicePrincipalCredentialKeyId, IPAddress",
+   "proves": "Old key until the window, new key after, all from the sync server"
+  },
+  {
+   "claim": "The admin account approved a push after four denials, from hosting",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "how": "UserPrincipalName = lucian.thornbury@harborview.example; IPAddress = 198.18.160.38; AuthenticationDetails",
+   "proves": "Password was known; MFA was worn down, not bypassed"
+  },
+  {
+   "claim": "The archiver secret was added in that session",
+   "source": "entra-audit",
+   "file": "logs/entra-auditlogs.jsonl",
+   "how": "initiatedBy.user.ipAddress on the archiver credential change",
+   "proves": "Same IP, 13 minutes after the approved push"
+  },
+  {
+   "claim": "The new key is the one in use, and only from a different hosting IP",
+   "source": "entra-signins-serviceprincipal",
+   "file": "logs/AADServicePrincipalSignInLogs.jsonl",
+   "how": "ServicePrincipalCredentialKeyId = cfb749cd-965e-4c0e-9671-6bbe8f05c0ca",
+   "proves": "Eight sign-ins from 198.18.103.191, first on 03-05, none with the old key"
+  },
+  {
+   "claim": "The app reads executive mailboxes",
+   "source": "graph-activity",
+   "file": "logs/MicrosoftGraphActivityLogs.jsonl",
+   "how": "AppId = archiver; RequestUri like '/users/*/messages'; map IDs via the directory export",
+   "proves": "Four executives' mail read nightly, from the same IP as the sign-ins"
+  }
+ ],
+ "reasoning": [
+  {
+   "question": "What exactly changed on each app, and who did it?",
+   "looked_at": "entra-audit",
+   "found": "HR-Sync: automation added a key and removed the old one. Archiver: a named admin added a key and nothing was removed.",
+   "so": "The scary-looking actor (a service principal) did a tidy rotation; the trustworthy-looking actor left an extra live secret. Check both against the plan."
+  },
+  {
+   "question": "Was either change planned?",
+   "looked_at": "team-notes",
+   "found": "CHG-2603-011 covers HR-Sync at 10:00-11:00 PST = 18:00-19:00 UTC; nothing covers the archiver, and the admin is unreachable.",
+   "so": "HR-Sync is probably routine pending key-use confirmation; the archiver change needs its session examined."
+  },
+  {
+   "question": "What did the session that made the archiver change look like?",
+   "looked_at": "entra-signins-interactive",
+   "found": "Four denied pushes from 198.18.160.38 (hosting, London) at 01:38-01:57 PST, then an approval at 02:06; the audit row's IP matches.",
+   "so": "The admin account's password was in someone else's hands and MFA was fatigued. Treat the admin account as compromised and follow the new secret."
+  },
+  {
+   "question": "Has the new secret been used, and from where?",
+   "looked_at": "entra-signins-serviceprincipal",
+   "found": "Key cfb749cd-965e-4c0e-9671-6bbe8f05c0ca signs in eight times from 198.18.103.191 starting 03-05 11:02; HR-Sync's new key is only used from the sync server.",
+   "so": "The archiver is being driven from outside; find out what it does with its token."
+  },
+  {
+   "question": "What did the app do with Graph?",
+   "looked_at": "graph-activity",
+   "found": "From 03-10, user enumeration then inbox and message reads for four object IDs, from the same VPS.",
+   "so": "Resolve the IDs to people, and check how far back the log goes."
+  },
+  {
+   "question": "Whose mail is it?",
+   "looked_at": "directory-roster",
+   "found": "The four IDs are the President, VP Finance, General Counsel and HR Director; the room IDs read by the room app are disabled room accounts.",
+   "so": "This is a mail-access incident on executive mailboxes, with legal and notification consequences."
+  },
+  {
+   "question": "When did the mail reading start?",
+   "looked_at": "team-notes",
+   "found": "Graph logging began 03-09 16:30 UTC; the app signed in four times before that.",
+   "so": "The absence of Graph rows on 03-05..03-08 is a logging gap, not innocence: scope the incident from 03-05 11:02."
+  }
+ ],
+ "decoy": {
+  "what": "Scheduled rotation of the HR-Sync Connector secret by the IdM Credential Rotation service principal.",
+  "why_misleading": "A service principal creating credentials looks like automation run amok or a stolen app, and it was flagged by the same rule.",
+  "how_ruled_out": "Change calendar window matches, the automation signs in with its certificate from the sync server just before, the old key is removed, and the new key is used only from the sync server."
+ },
+ "traps": [
+  "initiatedBy is a real Application Administrator who does this work: judge the session, not the name.",
+  "A service principal as the actor is normal for automated rotation.",
+  "Only ServicePrincipalCredentialKeyId ties a sign-in to a specific secret; app name alone doesn't.",
+  "Graph activity logs start at 03-09 16:30 UTC: no rows before then means no logging, not no activity.",
+  "Change calendar is in Pacific time (PST on 03-03, PDT from 03-08).",
+  "A single denied push followed quickly by an approval from home during work hours is a fat finger; four denials from hosting at 2 a.m. is not.",
+  "Room Display Service also reads /users/{id}/... paths, but for disabled room accounts and only calendars."
+ ],
+ "lesson": "A trusted name in initiatedBy doesn't make the session trusted, and a log that starts mid-incident marks when logging began, not when the activity began.",
+ "next_steps": [
+  "Remove archiver-sync and migration-2023 from Legacy Mailbox Archiver and disable its service principal",
+  "Revoke sessions and reset credentials for lucian.thornbury@harborview.example; re-register MFA with number matching or phishing-resistant methods",
+  "Review every audit event from 198.18.160.38 and every change by the admin account since 03-05",
+  "Block 198.18.160.38 and 198.18.103.191 (single hosts, not their providers) and hunt for them tenant-wide",
+  "Notify the four mailbox owners and legal; scope exposure from 03-05 11:02 UTC",
+  "Inventory application permissions like Mail.Read tenant-wide and restrict with an application access policy",
+  "Enable app-access mailbox auditing where licensing allows"
+ ]
+}

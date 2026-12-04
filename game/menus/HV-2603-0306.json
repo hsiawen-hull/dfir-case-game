@@ -1,0 +1,101 @@
+{
+ "ticket": "HV-2603-0306",
+ "folder": "tickets/HV-2603-0306_defender-for-cloud-php-alert-on-news-site",
+ "title": "Defender for Cloud alert on the public news site: PHP execution from an upload folder",
+ "sources": [
+  {
+   "id": "defender-cloud-alerts",
+   "name": "Microsoft Defender for Cloud alerts",
+   "files": [
+    "logs/defender-for-cloud-alerts.csv"
+   ],
+   "here": "Two Defender for Cloud alerts on the app in the window: one High on 03-11, one Low on 03-10. Read the entities and extended properties, and check what kind of address the source IP is."
+  },
+  {
+   "id": "app-service-files",
+   "name": "Azure App Service file change audit",
+   "files": [
+    "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv"
+   ],
+   "here": "File creates, changes and deletes under /home/site/wwwroot for 03-10 to 03-11 05:30 UTC, with the writing process. Filter on Path containing /uploads/ or /plugins/, and on Process."
+  },
+  {
+   "id": "waf-logs",
+   "name": "Web application firewall logs (Front Door / Application Gateway)",
+   "files": [
+    "logs/front-door/FrontDoorWebApplicationFirewallLog.csv"
+   ],
+   "here": "Front Door WAF matches for the site: rule, action, policy mode, the client and socket IP, the full request URI. Only requests that matched a rule appear here."
+  },
+  {
+   "id": "app-service-http",
+   "name": "Azure App Service HTTP logs",
+   "files": [
+    "logs/app-hv-news-prod/AppServiceHTTPLogs.csv"
+   ],
+   "here": "Every request that reached App Service: method, URI, query, status, bytes, user agent, cookie. Look at what CIp holds before you filter on it."
+  },
+  {
+   "id": "app-service-console",
+   "name": "Azure App Service console and platform logs",
+   "files": [
+    "logs/app-hv-news-prod/AppServiceConsoleLogs.csv"
+   ],
+   "here": "Container stdout/stderr: php-fpm warnings with file paths, and container start/stop. The text's own timestamps are in the container's clock."
+  },
+  {
+   "id": "mysql-audit",
+   "name": "Azure Database for MySQL audit log",
+   "files": [
+    "logs/mysql-hv-news-prod/MySqlAuditLogs.csv"
+   ],
+   "here": "Connections and statements on the site's MySQL flexible server (CONNECTION, DML, DDL). Search sql_text_s for writes to wp_users and wp_usermeta, and for DDL."
+  },
+  {
+   "id": "azure-activity",
+   "name": "Azure activity log (control plane)",
+   "files": [
+    "logs/azure-activity.csv"
+   ],
+   "here": "Control-plane operations in the resource group from 03-05: who changed what on the app, database and Front Door."
+  },
+  {
+   "id": "team-notes",
+   "name": "Notes from the people involved",
+   "files": [
+    "logs/notes-from-web-agency.md"
+   ],
+   "here": "The web agency's account of its maintenance, its IP and what it believes about the alert."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv"
+   ],
+   "here": "Tier 1's lookups for every address, domain, URL and file in this ticket. Every CSV in enrichment/ has a ticket column: filter on this ticket."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "why": "App Service is a managed platform: there is no Defender for Endpoint sensor inside the container, so there is no process tree. Defender for Cloud's alert is the only process-level signal."
+  },
+  {
+   "id": "graph-activity",
+   "name": "Microsoft Graph activity logs",
+   "why": "Nothing here goes through Microsoft Graph: WordPress accounts live in the site's own database."
+  },
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "why": "WordPress logins are local to the site's database; Entra never sees a wp-admin sign-in."
+  },
+  {
+   "id": "linux-web-logs",
+   "name": "Linux web server access log (Apache / nginx)",
+   "why": "No raw nginx access log with X-Forwarded-For was kept; the container filesystem was not collected and App Service log streaming was off. The WAF log is the only place with the client IP."
+  }
+ ]
+}

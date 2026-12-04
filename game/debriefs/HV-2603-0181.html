@@ -1,0 +1,118 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0181</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0181 · <a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>Odd .aspx files in the facilities-request app&#x27;s attachments folder</h1>
+<div class="card verdict"><b>Verdict:</b> FRAPP-01 is compromised: an anonymous attachment upload planted an executable page, which ran commands, reached SYSTEM, took a copy of the database and turned the server against web-04.<p style="margin:.5rem 0 0">From 198.18.2.147 (a public-cloud tenant address), someone used the anonymous request form to upload note.aspx and relay.aspx into the attachments folder, where IIS executes them. Commands ran as the app pool, a dropped ep.exe ran as SYSTEM, the SAM hive save failed, but a 48 MB zip of the database and a staff contact export left. FRAPP-01 then tried 180 logins on web-04, and that kept going after internet access was cut.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">How did the .aspx files get there?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">IIS web server logs (W3C)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>198.18.2.147 opened the anonymous request form, POSTed attachments for req 41207 and 41210, then requested note.aspx (200).</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">An anonymous upload stored a page that IIS runs. Confirm on the host.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">Did the server write it, and what ran through it?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Sysmon (System Monitor) events</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>w3wp.exe wrote note.aspx and relay.aspx; cmd.exe children of w3wp.exe ran recon and read web.config as FacReqAppPool.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Code execution as the app pool. Did it go higher?</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">Did anything run as SYSTEM, and was a hive taken?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Sysmon (System Monitor) events</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>ep.exe ran as SYSTEM at 18:52:12; reg save HKLM\SAM failed with exit code 1.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">SYSTEM yes, hive no, unless it was fetched another way. Check the downloads.</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">What left the server?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">IIS web server logs (W3C)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>s.hiv 404; d.zip 48 MB and Staff-Contacts.xlsx 19 KB both 200.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Assume the database and the staff contacts are out. Did it reach other systems?</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">Is there activity from FRAPP-01 towards other systems?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Application authentication log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>180 failed web-04 logins from 10.30.8.21, with harvested names and the database account.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">The server was used for lateral guessing; nothing succeeded. Separate the expected traffic next.</div></div></div></div><div class="step"><div class="rail"><div class="num">6</div></div><div class="card">
+<div class="q">Which traffic is known and expected?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Notes from the people involved</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>198.18.52.30 is the team lead (user &#x27;webteam&#x27;); 10.30.0.250 is the Wednesday scan; the 2021 file shows frdb_backup.zip taken from the web root.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Exclude the first two; report the 2021 exposure separately. Parse each file&#x27;s #Fields.</div></div></div></div><div class="step"><div class="rail"><div class="num">7</div></div><div class="card">
+<div class="q">Was containment complete at 20:41?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Application authentication log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>130 web-04 failures after 20:41, the last at 00:04:48; w3wp.exe still connects to web-04; IIS still serves internet clients after 20:41.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Only outbound internet was cut. Isolate the host and block east-west traffic now.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2021-05-01T09:08:00Z</time><span class="dot context"></span>
+<div>Older log: frdb_backup.zip downloaded from the web root by 198.18.19.208. A separate, pre-existing exposure. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-11T02:00:03Z</time><span class="dot decoy"></span>
+<div>The authorized weekly scan from 10.30.0.250 starts (700 requests in an hour, mostly 404). <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T18:41:10Z</time><span class="dot actor"></span>
+<div>198.18.2.147 requests /FacReq/, then the anonymous Request/Create.aspx. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T18:42:20Z</time><span class="dot actor"></span>
+<div>POST to AddAttachment.aspx?req=41207. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T18:42:21Z</time><span class="dot actor"></span>
+<div>w3wp.exe writes Attachments\41207\note.aspx: the upload stored an executable page. <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T18:42:28Z</time><span class="dot actor"></span>
+<div>GET note.aspx returns 200: the page runs. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T18:44:11Z</time><span class="dot actor"></span>
+<div>w3wp.exe starts cmd.exe /c whoami as IIS APPPOOL\FacReqAppPool; ipconfig, dir and type web.config follow at two-minute intervals. <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T18:51:10Z</time><span class="dot actor"></span>
+<div>w3wp.exe writes C:\Windows\Temp\ep.exe. <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T18:52:12Z</time><span class="dot actor"></span>
+<div>ep.exe -c whoami runs as NT AUTHORITY\SYSTEM (integrity System). <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T18:54:12Z</time><span class="dot actor"></span>
+<div>reg save HKLM\SAM under SYSTEM fails: ExitCode 1, &#x27;Access is denied&#x27;. <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T18:58:10Z</time><span class="dot actor"></span>
+<div>d.zip (Compress-Archive of App_Data\frdb.mdf) written to the attachments folder. <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T19:00:10Z</time><span class="dot actor"></span>
+<div>GET s.hiv returns 404: the hive never existed to take. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T19:02:10Z</time><span class="dot actor"></span>
+<div>GET d.zip returns 200 with 48,311,902 bytes. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T19:03:10Z</time><span class="dot actor"></span>
+<div>GET /FacReq/Exports/Staff-Contacts.xlsx, 19,204 bytes. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T19:05:10Z</time><span class="dot actor"></span>
+<div>POSTs to relay.aspx every 20 s begin (60 until 19:24:50): the HTTP-to-TCP tunnel in use. <span class="badge">IIS web server logs (W3C)</span></div></li><li><time>2026-03-12T19:10:25Z</time><span class="dot actor"></span>
+<div>First failed web-04 login from FRAPP-01&#x27;s address 10.30.8.21. <span class="badge">Application authentication log</span></div></li><li><time>2026-03-12T19:11:10Z</time><span class="dot actor"></span>
+<div>Sysmon: w3wp.exe connects to web-04 (10.30.8.44:443). <span class="badge">Sysmon (System Monitor) events</span></div></li><li><time>2026-03-12T20:41:00Z ≈</time><span class="dot org"></span>
+<div>Firewall team cuts the server&#x27;s internet access (the notes give the minute only). <span class="badge">Notes from the people involved</span></div></li><li><time>2026-03-13T00:04:48Z</time><span class="dot actor"></span>
+<div>Last failed web-04 login from 10.30.8.21: 130 of the 180 came after the cut. <span class="badge">Application authentication log</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane actor"><h3>Activity under investigation</h3><div class="ev actor"><time>2026-03-12T18:41:10Z</time>198.18.2.147 requests /FacReq/, then the anonymous Request/Create.aspx.</div><div class="ev actor"><time>2026-03-12T18:42:20Z</time>POST to AddAttachment.aspx?req=41207.</div><div class="ev actor"><time>2026-03-12T18:42:21Z</time>w3wp.exe writes Attachments\41207\note.aspx: the upload stored an executable page.</div><div class="ev actor"><time>2026-03-12T18:42:28Z</time>GET note.aspx returns 200: the page runs.</div><div class="ev actor"><time>2026-03-12T18:44:11Z</time>w3wp.exe starts cmd.exe /c whoami as IIS APPPOOL\FacReqAppPool; ipconfig, dir and type web.config follow at two-minute intervals.</div><div class="ev actor"><time>2026-03-12T18:51:10Z</time>w3wp.exe writes C:\Windows\Temp\ep.exe.</div><div class="ev actor"><time>2026-03-12T18:52:12Z</time>ep.exe -c whoami runs as NT AUTHORITY\SYSTEM (integrity System).</div><div class="ev actor"><time>2026-03-12T18:54:12Z</time>reg save HKLM\SAM under SYSTEM fails: ExitCode 1, &#x27;Access is denied&#x27;.</div><div class="ev actor"><time>2026-03-12T18:58:10Z</time>d.zip (Compress-Archive of App_Data\frdb.mdf) written to the attachments folder.</div><div class="ev actor"><time>2026-03-12T19:00:10Z</time>GET s.hiv returns 404: the hive never existed to take.</div><div class="ev actor"><time>2026-03-12T19:02:10Z</time>GET d.zip returns 200 with 48,311,902 bytes.</div><div class="ev actor"><time>2026-03-12T19:03:10Z</time>GET /FacReq/Exports/Staff-Contacts.xlsx, 19,204 bytes.</div><div class="ev actor"><time>2026-03-12T19:05:10Z</time>POSTs to relay.aspx every 20 s begin (60 until 19:24:50): the HTTP-to-TCP tunnel in use.</div><div class="ev actor"><time>2026-03-12T19:10:25Z</time>First failed web-04 login from FRAPP-01&#x27;s address 10.30.8.21.</div><div class="ev actor"><time>2026-03-12T19:11:10Z</time>Sysmon: w3wp.exe connects to web-04 (10.30.8.44:443).</div><div class="ev actor"><time>2026-03-13T00:04:48Z</time>Last failed web-04 login from 10.30.8.21: 130 of the 180 came after the cut.</div></div><div class="lane org"><h3>Organisation / users</h3><div class="ev org"><time>2026-03-12T20:41:00Z</time>Firewall team cuts the server&#x27;s internet access (the notes give the minute only).</div></div><div class="lane decoy"><h3>Look-alike</h3><div class="ev decoy"><time>2026-03-11T02:00:03Z</time>The authorized weekly scan from 10.30.0.250 starts (700 requests in an hour, mostly 404).</div></div><div class="lane context"><h3>Context</h3><div class="ev context"><time>2021-05-01T09:08:00Z</time>Older log: frdb_backup.zip downloaded from the web root by 198.18.19.208. A separate, pre-existing exposure.</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>An anonymous POST wrote an .aspx page into a folder IIS executes.</td><td><span class="badge">Sysmon (System Monitor) events</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/logs/frapp-01/sysmon.jsonl"><code>logs/frapp-01/sysmon.jsonl</code></a></td>
+<td>EventID 11 with Image w3wp.exe and TargetFilename under \Attachments\; pair with the POST one second earlier in IIS.</td><td>The upload path stores executable content.</td></tr><tr><td>Commands ran as the app pool: cmd.exe children of w3wp.exe for whoami, ipconfig, dir and type web.config.</td><td><span class="badge">Sysmon (System Monitor) events</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/logs/frapp-01/sysmon.jsonl"><code>logs/frapp-01/sysmon.jsonl</code></a></td>
+<td>EventID 1, ParentImage = w3wp.exe.</td><td>Code execution through note.aspx, and the database connection string was read.</td></tr><tr><td>ep.exe ran as NT AUTHORITY\SYSTEM; its reg save HKLM\SAM exited 1 with &#x27;Access is denied&#x27;.</td><td><span class="badge">Sysmon (System Monitor) events</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/logs/frapp-01/sysmon.jsonl"><code>logs/frapp-01/sysmon.jsonl</code></a></td>
+<td>EventID 1 for Image ep.exe and reg.exe; read User, ExitCode, Result.</td><td>SYSTEM was reached, but the hive save failed.</td></tr><tr><td>s.hiv is 404; d.zip is 200 with 48,311,902 bytes; Staff-Contacts.xlsx is 200 with 19,204 bytes.</td><td><span class="badge">IIS web server logs (W3C)</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/logs/frapp-01/iis/u_ex260312.log"><code>logs/frapp-01/iis/u_ex260312.log</code></a></td>
+<td>c-ip = 198.18.2.147; read sc-status and sc-bytes.</td><td>What left the server and what didn&#x27;t.</td></tr><tr><td>180 failed web-04 logins from 10.30.8.21, 19:10:25 to 00:04:48, for lucian.thornbury, webteam, frdbuser, thaddeus.merriweather, svc_reports and admin.</td><td><span class="badge">Application authentication log</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/logs/web-04/app-auth.jsonl"><code>logs/web-04/app-auth.jsonl</code></a></td>
+<td>source_ip = 10.30.8.21; count by username and result.</td><td>Lateral password guessing with harvested names (frdbuser is the database account); all failed, and it outlived the 20:41 cut.</td></tr><tr><td>198.18.52.30 signs in as &#x27;webteam&#x27;; 10.30.0.250 uses the HVI-VulnScan agent on 03-11 02:00-03:00.</td><td><span class="badge">IIS web server logs (W3C)</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/logs/frapp-01/iis/u_ex260311.log"><code>logs/frapp-01/iis/u_ex260311.log</code></a></td>
+<td>Filter c-ip; read cs-username and cs(User-Agent).</td><td>Both match the team&#x27;s notes and never touch the attachment pages.</td></tr><tr><td>198.18.2.147 is a public-cloud tenant address.</td><td><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span><br><a href="../../tickets/HV-2603-0181_unexpected-aspx-files-on-web-server/../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a></td>
+<td>Look up the address.</td><td>Block and report the /32, not the provider range.</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>The team lead&#x27;s home traffic, the authorized Wednesday scan, and the 2021 log.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>Each is an external or scanner-like source in the same logs; the 2021 file even shows a database backup leaving.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>The lead and scan match the notes, user and agent, and never touch the attachment pages. The 2021 download is five years older than this activity: a real but separate exposure.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>The 2021 log has a different #Fields line with no sc-bytes column; parse each header.</li><li>&#x27;Ran as SYSTEM&#x27; isn&#x27;t &#x27;took the hive&#x27;: reg save failed and s.hiv is 404.</li><li>Cutting internet access didn&#x27;t stop the server attacking inward; web-04 guessing continued to 00:04.</li><li>198.18.2.147 is a cloud tenant address: block the /32 and report it, don&#x27;t block the provider.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Isolate FRAPP-01 fully (internal and inbound), then image it before any rebuild.</li><li>Rotate the database credential from web.config and every account named in the web-04 attempts.</li><li>Request firewall logs for FRAPP-01 before and after 20:41 and for 198.18.2.147.</li><li>Hunt other hosts for ep.exe and for logons from 10.30.8.21.</li><li>Fix the upload path (no execution in Attachments, extension allow-list) and remove frdb_backup.zip exposure; report the 2021 download separately.</li></ol></div></div>
+<h2>Lesson</h2><div class="card">An upload feature that stores files in an executable folder is a door. Prove each step on the host (Sysmon) and prove each loss in the web log&#x27;s status and bytes.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Sysmon (System Monitor) events</b></td><td>On the host: Microsoft-Windows-Sysmon/Operational; collected by Azure Monitor Agent</td><td><code>Sentinel: Event / SysmonEvent parser (ASim)</code></td></tr><tr><td><b>IIS web server logs (W3C)</b></td><td>On the server: C:\inetpub\logs\LogFiles\W3SVC&lt;n&gt;\; collected by Azure Monitor Agent</td><td><code>Sentinel: W3CIISLog</code></td></tr><tr><td><b>Application authentication log</b></td><td>The application&#x27;s own log (file, database or its admin page)</td><td><code>Usually custom; sometimes forwarded to Sentinel</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr><tr><td><b>Notes from the people involved</b></td><td>The ticket thread, an email, a chat with the app owner</td><td><code>n/a</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

@@ -1,0 +1,81 @@
+{
+ "ticket": "HV-2603-0147",
+ "folder": "tickets/HV-2603-0147_user-reported-email-and-link-request",
+ "title": "Reported phish + a link request",
+ "sources": [
+  {
+   "id": "artifacts",
+   "name": "Original artefacts (emails, documents, letters)",
+   "files": [
+    "artifacts/reported-message.eml",
+    "artifacts/Q1-Compensation-Review.pdf",
+    "artifacts/forwarded-link-request.eml",
+    "artifacts/studyharbor-guides-site-notes.md"
+   ],
+   "here": "The two messages as received (.eml with full headers), the PDF the reporter downloaded, and Tier 1's notes on the outside website. Read the PDF as text: look for /Annot and /URI objects. Never open it in a viewer or visit its links."
+  },
+  {
+   "id": "email-events",
+   "name": "Defender for Office 365 email events",
+   "files": [
+    "logs/email-events.csv"
+   ],
+   "here": "265 delivery rows for the tenant, 03-02 to 03-15. Filter on SenderFromAddress or Subject to find every copy of a message and who got it; AuthenticationDetails holds SPF, DKIM and DMARC."
+  },
+  {
+   "id": "email-urls",
+   "name": "URLs in email",
+   "files": [
+    "logs/email-url-info.csv"
+   ],
+   "here": "9 URLs pulled from 5 message bodies on 03-10 and 03-12. Join to the delivery rows on NetworkMessageId and compare the URL paths per recipient."
+  },
+  {
+   "id": "url-clicks",
+   "name": "Safe Links click events",
+   "files": [
+    "logs/url-click-events.csv"
+   ],
+   "here": "Safe Links click records for the window (a single row). Match Url and AccountUpn back to the messages."
+  },
+  {
+   "id": "app-signin-summary",
+   "name": "Enterprise application sign-in summary",
+   "files": [
+    "logs/tenant-signin-apps.csv"
+   ],
+   "here": "5 rows: every application ID the tenant's users signed in to during the window, with counts. Compare any client_id you find elsewhere against this list."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/whois-domains.csv",
+    "../../enrichment/crtsh-certificates.csv",
+    "../../enrichment/passive-dns.csv",
+    "../../enrichment/virustotal-domain.csv",
+    "../../enrichment/virustotal-url.csv",
+    "../../enrichment/urlscan-results.csv",
+    "../../enrichment/virustotal-file.csv",
+    "../../enrichment/sandbox-reports.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv"
+   ],
+   "here": "Tier 1's lookups run at 03-12 19:37 UTC: 4 addresses, 3 domains, 5 URLs and the PDF's hash. Filter every file on ticket = HV-2603-0147; ip-intel.csv covers every address."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "why": "The mail team attached mail telemetry and the tenant-wide app summary only. Per-user sign-in rows for the recipients would have to be requested from the identity team."
+  },
+  {
+   "id": "entra-audit",
+   "name": "Entra ID audit logs",
+   "why": "The directory audit (consent grants, new service principals) wasn't exported for this ticket. Ask for AuditLogs filtered on 'Consent to application' if an app ID needs checking."
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0196</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0196 · <a href="../../tickets/HV-2603-0196_defender-aitm-incident/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>Defender incident 41733: &quot;Possible AiTM attack&quot; on a staff account</h1>
+<div class="card verdict"><b>Verdict:</b> silas.winterbourne was not taken over; this is a failed password spray. beatrix.lindqvist&#x27;s password was guessed correctly and stopped only by MFA.<p style="margin:.5rem 0 0">118 attempts from 55 addresses against silas.winterbourne all failed at the password step (50126 wrong password, 50053 locked), using python-requests and rotating first-party client IDs. No spray address ever appears in the non-interactive log, so no token was issued. The &#x27;Azure CLI app&#x27; is the client ID the tool claimed, not a consent grant. One attempt against beatrix.lindqvist returned 50074 with &#x27;Correct password&#x27;.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">What exactly does the incident claim?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Defender XDR incident / alert export</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>&#x27;Possible AiTM&#x27;, the account, &#x27;Microsoft Azure CLI&#x27; as a suspicious cloud app, two IPs.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">That&#x27;s the detection&#x27;s hypothesis. Test whether any of this activity got a session.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">Did any attempt on silas succeed?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>118 attempts, 55 addresses, all 50126 or 50053; python-requests with rotating client IDs.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">A failed spray at the password step. Make sure no token appeared anyway.</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">Was any token issued to those addresses?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (non-interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>None of them appears; silas&#x27;s own use is one home session all fortnight.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">silas was not taken over. Now the &#x27;Azure CLI app&#x27;.</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">Is there a consent grant behind the &#x27;suspicious Azure CLI app&#x27;?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID audit logs</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>No consent or service-principal operations; Azure CLI is the client the tool claimed.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">No evidence of consent abuse in this window. Who else did the infrastructure hit?</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">Did the spray land anywhere else?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Other staff got 50126s, but beatrix.lindqvist got 50074 with &#x27;Correct password&#x27;.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Her password is compromised even though the row says Failure. Reset it.</div></div></div></div><div class="step"><div class="rail"><div class="num">6</div></div><div class="card">
+<div class="q">Which Azure CLI use is legitimate?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>lucian.thornbury from the office egress with azsdk-python-identity: typo, MFA, success.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Normal admin use. Exclude by identity and egress, never by client ID.</div></div></div></div><div class="step"><div class="rail"><div class="num">7</div></div><div class="card">
+<div class="q">What can be blocked?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>One Tor exit; many shared consumer-VPN exits; one residential address.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Block the Tor exit and tighten sign-in policy; monitor, don&#x27;t block, the VPN and residential ranges.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2026-03-05T16:39:00Z</time><span class="dot org"></span>
+<div>silas.winterbourne&#x27;s normal use: home 198.18.51.176, SessionId 007fc419-... <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li><li><time>2026-03-06T03:30:02Z</time><span class="dot actor"></span>
+<div>First attempt on silas: Azure CLI client, python-requests, from 198.18.242.218; 50053. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-07T12:13:41Z</time><span class="dot actor"></span>
+<div>Attempt from Tor exit 198.18.249.199 (OfficeHome, browser UA); 50126. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-07T16:44:50Z</time><span class="dot actor"></span>
+<div>198.18.73.144 (AT&amp;T residential, one of the incident&#x27;s IPs) tries beatrix.lindqvist; 50126. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-09T04:12:40Z</time><span class="dot actor"></span>
+<div>beatrix.lindqvist from 198.18.158.247: 50074, step detail &#x27;Correct password&#x27;. The password works; MFA stopped it. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-10T15:02:10Z</time><span class="dot decoy"></span>
+<div>lucian.thornbury runs az login from the office egress (azsdk-python-identity): 50126, a typo. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-10T15:02:55Z</time><span class="dot decoy"></span>
+<div>lucian.thornbury: 50076, MFA required. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-10T15:03:31Z</time><span class="dot decoy"></span>
+<div>lucian.thornbury: success. Normal admin use of the same client ID. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-10T17:01:47Z</time><span class="dot actor"></span>
+<div>198.18.143.4 sends Azure CLI and, one second later, Azure AD Connect attempts for silas: one tool rotating client IDs. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-10T21:18:00Z</time><span class="dot context"></span>
+<div>beatrix.lindqvist registers security info (self-initiated). Worth confirming with her, given 03-09. <span class="badge">Entra ID audit logs</span></div></li><li><time>2026-03-13T09:40:59Z</time><span class="dot actor"></span>
+<div>Burst starts: 12 attempts on silas, one new VPN address each, ~32 s apart. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-13T09:46:52Z</time><span class="dot actor"></span>
+<div>Last attempt of the burst; still 50126. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-13T09:47:00Z</time><span class="dot context"></span>
+<div>Incident 41733 LastActivity; the incident is raised as &#x27;Possible AiTM&#x27;. <span class="badge">Defender XDR incident / alert export</span></div></li><li><time>2026-03-15T22:33:00Z</time><span class="dot org"></span>
+<div>silas still working from home in the same SessionId. <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane actor"><h3>Activity under investigation</h3><div class="ev actor"><time>2026-03-06T03:30:02Z</time>First attempt on silas: Azure CLI client, python-requests, from 198.18.242.218; 50053.</div><div class="ev actor"><time>2026-03-07T12:13:41Z</time>Attempt from Tor exit 198.18.249.199 (OfficeHome, browser UA); 50126.</div><div class="ev actor"><time>2026-03-07T16:44:50Z</time>198.18.73.144 (AT&amp;T residential, one of the incident&#x27;s IPs) tries beatrix.lindqvist; 50126.</div><div class="ev actor"><time>2026-03-09T04:12:40Z</time>beatrix.lindqvist from 198.18.158.247: 50074, step detail &#x27;Correct password&#x27;. The password works; MFA stopped it.</div><div class="ev actor"><time>2026-03-10T17:01:47Z</time>198.18.143.4 sends Azure CLI and, one second later, Azure AD Connect attempts for silas: one tool rotating client IDs.</div><div class="ev actor"><time>2026-03-13T09:40:59Z</time>Burst starts: 12 attempts on silas, one new VPN address each, ~32 s apart.</div><div class="ev actor"><time>2026-03-13T09:46:52Z</time>Last attempt of the burst; still 50126.</div></div><div class="lane org"><h3>Organisation / users</h3><div class="ev org"><time>2026-03-05T16:39:00Z</time>silas.winterbourne&#x27;s normal use: home 198.18.51.176, SessionId 007fc419-...</div><div class="ev org"><time>2026-03-15T22:33:00Z</time>silas still working from home in the same SessionId.</div></div><div class="lane decoy"><h3>Look-alike</h3><div class="ev decoy"><time>2026-03-10T15:02:10Z</time>lucian.thornbury runs az login from the office egress (azsdk-python-identity): 50126, a typo.</div><div class="ev decoy"><time>2026-03-10T15:02:55Z</time>lucian.thornbury: 50076, MFA required.</div><div class="ev decoy"><time>2026-03-10T15:03:31Z</time>lucian.thornbury: success. Normal admin use of the same client ID.</div></div><div class="lane context"><h3>Context</h3><div class="ev context"><time>2026-03-10T21:18:00Z</time>beatrix.lindqvist registers security info (self-initiated). Worth confirming with her, given 03-09.</div><div class="ev context"><time>2026-03-13T09:47:00Z</time>Incident 41733 LastActivity; the incident is raised as &#x27;Possible AiTM&#x27;.</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>118 attempts on silas from 55 addresses: 97 x 50126 and 21 x 50053, no success.</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>UserPrincipalName = silas.winterbourne and IPAddress != 198.18.51.176; count ResultType and distinct IPAddress.</td><td>Every attempt failed at the first factor; none reached MFA.</td></tr><tr><td>None of the 55 addresses appears in the non-interactive log.</td><td><span class="badge">Entra ID sign-in logs (non-interactive)</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a></td>
+<td>Join the spray IP list against IPAddress.</td><td>No token or session was ever issued to them.</td></tr><tr><td>All 24 of silas&#x27;s successful rows come from home 198.18.51.176 in one SessionId.</td><td><span class="badge">Entra ID sign-in logs (non-interactive)</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a></td>
+<td>Filter silas, ResultType = 0; group by IPAddress and SessionId.</td><td>His own activity is continuous and local.</td></tr><tr><td>The tool rotates Azure CLI, OfficeHome, Azure AD Connect, Azure PowerShell and AAD PowerShell client IDs, mostly with UserAgent python-requests/2.32.3.</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>Group the failures by AppDisplayName and UserAgent.</td><td>A scripted password spray, not a proxy capturing a live session.</td></tr><tr><td>The directory audit holds only &#x27;User registered security info&#x27; and &#x27;Update user&#x27; events.</td><td><span class="badge">Entra ID audit logs</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/logs/entra-audit.jsonl"><code>logs/entra-audit.jsonl</code></a></td>
+<td>List OperationName.</td><td>No evidence of a consent grant or new service principal in this window.</td></tr><tr><td>beatrix.lindqvist&#x27;s 50074 at 04:12:40 on 03-09 carries authenticationStepResultDetail &#x27;Correct password&#x27;.</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>Read AuthenticationDetails on that row.</td><td>Her password is known to the sprayer.</td></tr><tr><td>198.18.249.199 is a Tor exit; the other spray addresses are consumer-VPN exits and hosting.</td><td><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span><br><a href="../../tickets/HV-2603-0196_defender-aitm-incident/../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a></td>
+<td>Look up type for each address.</td><td>Which addresses can be blocked (Tor) and which are shared (VPN).</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>The incident&#x27;s &#x27;AiTM&#x27; title and its &#x27;suspicious Azure CLI app&#x27;, plus a real admin&#x27;s az login.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>A high-severity title and an app entity suggest a stolen session and a consent grant; an admin using the same client ID looks like part of the attack.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>No spray address ever got a token; the audit log has no consent operations; the admin signs in from the office egress with the SDK user agent and completes MFA.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>50126 is a wrong password, 50053 a lockout, 50074 means the password was right and MFA was required.</li><li>A row marked Failure can hide a correct password: read AuthenticationDetails.</li><li>AppDisplayName is whatever client ID the caller presents; it isn&#x27;t proof an app was granted anything.</li><li>Tokens show up in the non-interactive log; that&#x27;s where a real takeover would appear.</li><li>Say &#x27;no evidence of consent abuse in this export&#x27;, not &#x27;no consent abuse&#x27;.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Reset beatrix.lindqvist&#x27;s password and confirm her 03-10 security-info registration was hers.</li><li>Close silas.winterbourne as not compromised, with the evidence above.</li><li>Block the Tor exit 198.18.249.199; consider blocking legacy/ROPC flows in Conditional Access.</li><li>Don&#x27;t block the consumer-VPN or residential ASNs; watch them.</li><li>Tune the detection to exclude admin az login by identity plus office egress, not by client ID.</li></ol></div></div>
+<h2>Lesson</h2><div class="card">Read the result codes before the incident title: a spray that never passes the first factor issues no tokens, and the account at risk may be one the alert never named.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Entra ID sign-in logs (interactive)</b></td><td>Entra admin center &gt; Identity &gt; Monitoring &amp; health &gt; Sign-in logs &gt; User sign-ins (interactive)</td><td><code>Sentinel: SigninLogs; Defender XDR: EntraIdSignInEvents (formerly AADSignInEventsBeta)</code></td></tr><tr><td><b>Entra ID sign-in logs (non-interactive)</b></td><td>Entra admin center &gt; Sign-in logs &gt; User sign-ins (non-interactive)</td><td><code>Sentinel: AADNonInteractiveUserSignInLogs</code></td></tr><tr><td><b>Entra ID audit logs</b></td><td>Entra admin center &gt; Identity &gt; Monitoring &amp; health &gt; Audit logs</td><td><code>Sentinel: AuditLogs; Defender XDR: CloudAppEvents (partly)</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr><tr><td><b>Defender XDR incident / alert export</b></td><td>Defender portal &gt; Investigation &amp; response &gt; Incidents &amp; alerts</td><td><code>Defender XDR: AlertInfo, AlertEvidence; Sentinel: SecurityIncident, SecurityAlert</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

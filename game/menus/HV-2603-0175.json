@@ -1,0 +1,63 @@
+{
+ "ticket": "HV-2603-0175",
+ "folder": "tickets/HV-2603-0175_multi-country-session-report",
+ "title": "Weekly multi-country session report, please review",
+ "sources": [
+  {
+   "id": "risk-report",
+   "name": "Scheduled hunt or risk report",
+   "files": [
+    "logs/weekly-multicountry-report.csv"
+   ],
+   "here": "The weekly hunt that started the ticket: 2 groups keyed on an 8-character SessionId prefix, with accounts, countries, row counts and the analyst's note."
+  },
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "272 interactive sign-ins for a 14-account cohort, 03-02 to 03-15. Group on the full SessionId; LocationDetails holds country and city."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "files": [
+    "logs/entra-signins-noninteractive.csv"
+   ],
+   "here": "533 non-interactive sign-ins (token refreshes) for the same cohort and window. Same columns."
+  },
+  {
+   "id": "idp-federated",
+   "name": "Federated IdP authentication log (third-party identity provider)",
+   "files": [
+    "logs/gatekeep-auth.csv"
+   ],
+   "here": "272 GateKeep logins for the cohort, server local time (America/Los_Angeles). Match on Username and Client IP, then convert the time."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-15 17:24 UTC: 3 external addresses and 4 user agents. Filter on ticket = HV-2603-0175."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "intune-devices",
+   "name": "Intune device inventory",
+   "why": "Learner devices are personal and not enrolled, so there's no device inventory to tie a session to a machine."
+  },
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "why": "No endpoint telemetry exists for personal devices; finding the infected machine means talking to the learner."
+  }
+ ]
+}

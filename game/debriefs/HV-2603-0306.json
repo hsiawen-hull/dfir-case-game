@@ -1,0 +1,257 @@
+{
+ "ticket": "HV-2603-0306",
+ "folder": "tickets/HV-2603-0306_defender-for-cloud-php-alert-on-news-site",
+ "verdict": "Real intrusion: an unauthenticated flyer upload ran PHP from the uploads folder, added a WordPress admin through the database and downloaded the member export.",
+ "summary": "An autonomous tool at 198.18.17.88 found the Tidewell Event Forms upload action, got `flyer.jpg.php` accepted on the third try and ran it from wp-content/uploads. It read wp-config.php, used the DB credentials to insert an administrator (svc_feedsync), logged in, exported the member list, planted a copy in uploads/2026/02 and deleted the original, all in about 33 seconds. The agency's plugin update and a noisy WordPress scanner happened in the same window and explain none of it.",
+ "timeline": [
+  {
+   "t": "2026-03-10T08:02:01.167Z",
+   "what": "Commodity scanner starts its first burst: xmlrpc, wp-login, readme and backup-file probes",
+   "source": "waf-logs",
+   "file": "logs/front-door/FrontDoorWebApplicationFirewallLog.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-10T17:12:19.026Z",
+   "what": "Agency signs in to wp-admin as lanternwick_ops from its office IP",
+   "source": "app-service-http",
+   "file": "logs/app-hv-news-prod/AppServiceHTTPLogs.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-10T17:14:34.062Z",
+   "what": "Plugin update writes hundreds of .php files under wp-content/plugins and upgrade/",
+   "source": "app-service-files",
+   "file": "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-10T17:15:03.911Z",
+   "what": "Keelson plugin migration runs ALTER TABLE wp_kmd_members as the app's DB account",
+   "source": "mysql-audit",
+   "file": "logs/mysql-hv-news-prod/MySqlAuditLogs.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-10T22:04:58.443Z",
+   "what": "Agency service principal swaps staging into production; the last change to the app in AzureActivity",
+   "source": "azure-activity",
+   "file": "logs/azure-activity.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-11T04:29:38.214Z",
+   "what": "New client starts reading the site: home page, robots.txt, /wp-json/, events pages, the plugin's JS",
+   "source": "app-service-http",
+   "file": "logs/app-hv-news-prod/AppServiceHTTPLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:29:45.417Z",
+   "what": "flyer.php then flyer.phtml rejected (400); WAF matches 933110 but only logs",
+   "source": "waf-logs",
+   "file": "logs/front-door/FrontDoorWebApplicationFirewallLog.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:29:47.314Z",
+   "what": "File audit: Create uploads/2026/03/eventflyer_6f3a91.jpg.php by php-fpm",
+   "source": "app-service-files",
+   "file": "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:29:48.020Z",
+   "what": "PHP warning raised inside eventflyer_6f3a91.jpg.php: the file ran as PHP",
+   "source": "app-service-console",
+   "file": "logs/app-hv-news-prod/AppServiceConsoleLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:29:52.065Z",
+   "what": "?c=cat .../wp-config.php through the uploaded file",
+   "source": "waf-logs",
+   "file": "logs/front-door/FrontDoorWebApplicationFirewallLog.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:29:55.324Z",
+   "what": "Failed wp-login for hvn-webadmin seconds after the config read",
+   "source": "mysql-audit",
+   "file": "logs/mysql-hv-news-prod/MySqlAuditLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:29:57.244Z",
+   "what": "INSERT INTO wp_users 'svc_feedsync' plus administrator capability, as hvnews_app",
+   "source": "mysql-audit",
+   "file": "logs/mysql-hv-news-prod/MySqlAuditLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:30:03.314Z",
+   "what": "Logged in as svc_feedsync; member export CSV, 3,846,912 bytes",
+   "source": "app-service-http",
+   "file": "logs/app-hv-news-prod/AppServiceHTTPLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:30:08.454Z",
+   "what": "File audit: Create uploads/2026/02/.thumb-cache.php by process cp",
+   "source": "app-service-files",
+   "file": "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:30:10.794Z",
+   "what": "File audit: Delete eventflyer_6f3a91.jpg.php by process rm; next request for it returns 404",
+   "source": "app-service-files",
+   "file": "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-11T04:46:51.000Z",
+   "what": "Defender for Cloud High alert, naming Front Door address 198.18.163.15 and only the first file",
+   "source": "defender-cloud-alerts",
+   "file": "logs/defender-for-cloud-alerts.csv",
+   "lane": "context"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "A PHP file was written into the uploads folder by the flyer upload action",
+   "source": "app-service-files",
+   "file": "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv",
+   "how": "OperationName == 'Create' and Path has '/uploads/' and Path endswith '.php'",
+   "proves": "eventflyer_6f3a91.jpg.php created 2026-03-11T04:29:47.314Z, 160 ms after a 200 on admin-ajax.php?action=tef_attach_flyer"
+  },
+  {
+   "claim": "The file executed as PHP",
+   "source": "app-service-console",
+   "file": "logs/app-hv-news-prod/AppServiceConsoleLogs.csv",
+   "how": "ResultDescription has 'uploads'",
+   "proves": "A PHP warning raised from inside the uploaded file: it ran, whatever the agency believed"
+  },
+  {
+   "claim": "The real client is not the address in the alert",
+   "source": "waf-logs",
+   "file": "logs/front-door/FrontDoorWebApplicationFirewallLog.csv",
+   "how": "requestUri_s has 'eventflyer_6f3a91.jpg.php' | distinct clientIP_s, socketIP_s",
+   "proves": "Every request to the file came from 198.18.17.88; AppServiceHTTPLogs CIp only ever shows Front Door backends"
+  },
+  {
+   "claim": "The WAF saw it and blocked nothing",
+   "source": "waf-logs",
+   "file": "logs/front-door/FrontDoorWebApplicationFirewallLog.csv",
+   "how": "summarize count() by action_s, policyMode_s",
+   "proves": "Only AnomalyScoring and Log actions in Detection mode"
+  },
+  {
+   "claim": "A WordPress administrator was created through the database",
+   "source": "mysql-audit",
+   "file": "logs/mysql-hv-news-prod/MySqlAuditLogs.csv",
+   "how": "sql_text_s has 'INSERT INTO wp_users' or has 'wp_capabilities'",
+   "proves": "svc_feedsync (ID 37) inserted as hvnews_app from the app's outbound IP seconds after the config read"
+  },
+  {
+   "claim": "The new admin downloaded the member export",
+   "source": "app-service-http",
+   "file": "logs/app-hv-news-prod/AppServiceHTTPLogs.csv",
+   "how": "CsUriQuery has 'tab=export' | project TimeGenerated, Cookie, ScBytes, UserAgent",
+   "proves": "Cookie names svc_feedsync; 3.8 MB response; same UA as the shell requests"
+  },
+  {
+   "claim": "A second copy is still in place",
+   "source": "app-service-files",
+   "file": "logs/app-hv-news-prod/AppServiceFileAuditLogs.csv",
+   "how": "Process in ('cp','rm')",
+   "proves": "uploads/2026/02/.thumb-cache.php created by cp and never deleted; the original was removed by rm"
+  },
+  {
+   "claim": "Nobody changed the App Service configuration",
+   "source": "azure-activity",
+   "file": "logs/azure-activity.csv",
+   "how": "CategoryValue == 'Administrative' and TimeGenerated > 2026-03-10",
+   "proves": "Only the agency's 22:05 slot swap; nothing touched the app after it"
+  }
+ ],
+ "reasoning": [
+  {
+   "question": "The alert names one file and one IP. Did that file really run, and is that IP the client?",
+   "looked_at": "defender-cloud-alerts",
+   "found": "File eventflyer_6f3a91.jpg.php in uploads/2026/03; source IP 198.18.163.15",
+   "so": "ip-intel lists that address as an Azure Front Door backend, so the alert's IP is the proxy. Find when and how the file appeared."
+  },
+  {
+   "question": "When was the file written, and by what?",
+   "looked_at": "app-service-files",
+   "found": "Create at 2026-03-11T04:29:47.314Z by php-fpm, among ordinary eventflyer_* uploads but ending .php and with no -thumb sibling",
+   "so": "Something uploaded it through PHP. Which request was answered at that moment?"
+  },
+  {
+   "question": "Which request wrote it, and did the WAF stop it?",
+   "looked_at": "waf-logs",
+   "found": "933110 matches on flyer.php, flyer.phtml, flyer.jpg.php from 198.18.17.88; action AnomalyScoring then Log",
+   "so": "Detection mode: it passed. The client is the WAF's clientIP_s. Now see what that client did with the file."
+  },
+  {
+   "question": "Did the file execute, and what was run?",
+   "looked_at": "app-service-console",
+   "found": "'Undefined array key \"c\"' raised from inside the uploads file (Pacific clock in the text)",
+   "so": "It ran. Read the ?c= commands in HTTP/WAF: id, ls, then cat wp-config.php. Did the DB credentials get used?"
+  },
+  {
+   "question": "What did the DB credentials do?",
+   "looked_at": "mysql-audit",
+   "found": "Admin lookup, a failed login lookup for hvn-webadmin, then INSERT svc_feedsync with administrator capability",
+   "so": "A new admin exists. Did anyone log in with it and read data?"
+  },
+  {
+   "question": "What did the new admin do?",
+   "looked_at": "app-service-http",
+   "found": "wp-login 302, then admin.php?page=keelson-members&tab=export, 3.8 MB, cookie svc_feedsync",
+   "so": "The member list left the site. Is anything still in place after the original file vanished?"
+  },
+  {
+   "question": "Is there a surviving foothold?",
+   "looked_at": "app-service-files",
+   "found": "cp created uploads/2026/02/.thumb-cache.php; rm deleted only the original and the test PNGs",
+   "so": "Something remains. Could the agency's work or the scanner explain any of this?"
+  },
+  {
+   "question": "Do the agency's update and the scanner account for any of it?",
+   "looked_at": "team-notes",
+   "found": "Agency churn is 03-10 17:14 from their IP, plugins dir only, never Tidewell; the scanner never used the upload action",
+   "so": "Neither explains it. Last check: did anyone change the Azure resource itself?"
+  },
+  {
+   "question": "Was the App Service or database configuration changed?",
+   "looked_at": "azure-activity",
+   "found": "Only the agency's slot swap at 22:05; nothing after; the audit settings date from 03-05",
+   "so": "The intrusion stayed inside the app and its data. Contain at the app, rotate secrets, block the WAF client IP."
+  }
+ ],
+ "decoy": {
+  "what": "The agency's plugin update (hundreds of .php creates/deletes, a DDL migration, a WAF hit) and a WordPress scanner at 198.18.247.57 that produced far more WAF rows and its own Defender alert.",
+  "why_misleading": "The file audit churn and ALTER TABLE look like tampering, and the scanner is the loudest thing in the WAF log, so the quiet 33-second chain is easy to file as 'more of the same'.",
+  "how_ruled_out": "The churn is in plugins/ and upgrade/, all inside the agency's stated window from their IP, and the plugins match their note. The scanner never touched the upload action and got only 403/404 and failed logins."
+ },
+ "traps": [
+  "AppServiceHTTPLogs CIp and the Defender alert's source IP are Front Door backend addresses; the client is in the WAF log's clientIP_s.",
+  "WAF in Detection mode: AnomalyScoring/Log rows are matches, not blocks.",
+  "The uploaded file has an image-like name in /uploads/; only the last extension (.php) matters.",
+  "Every DB statement uses the app's own account from the app's outbound IPs; the admin was created in SQL, so there is no registration request and no Entra sign-in.",
+  "php-fpm timestamps in the console text are Pacific; TimeGenerated is UTC.",
+  "The alert lists only the first file; the surviving copy in uploads/2026/02 is visible only in the file audit."
+ ],
+ "lesson": "Behind a reverse proxy, the alert's IP and the web log's client IP are the proxy; the client lives in the WAF log. A quiet, fast, adaptive chain can hide under a much louder scanner.",
+ "next_steps": [
+  "Remove uploads/2026/02/.thumb-cache.php and sweep wp-content/uploads for any *.php*; deny PHP execution under uploads",
+  "Delete WP user svc_feedsync and review every administrator and recent wp_users/wp_usermeta change",
+  "Rotate the MySQL password and the WordPress salts/keys; invalidate all sessions",
+  "Disable or patch Tidewell Event Forms (unauthenticated upload with a contains-'.jpg' extension check)",
+  "Switch the WAF policy to Prevention and block 198.18.17.88 there (not Front Door addresses); lock the origin to Front Door",
+  "Treat the member export (names, emails, phones) as disclosed and start the data-exposure process",
+  "Snapshot the app content and logs before cleanup"
+ ]
+}

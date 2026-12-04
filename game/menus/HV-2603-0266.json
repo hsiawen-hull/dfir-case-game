@@ -1,0 +1,63 @@
+{
+ "ticket": "HV-2603-0266",
+ "folder": "tickets/HV-2603-0266_unfamiliar-signin-properties-alert",
+ "title": "Unfamiliar sign-in properties, two learner accounts",
+ "sources": [
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "228 interactive sign-ins for a 12-account learner cohort, 03-02 to 03-15. Filter on the two named accounts; read SessionId, RiskLevelDuringSignIn and UserAgent."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "files": [
+    "logs/entra-signins-noninteractive.csv"
+   ],
+   "here": "438 non-interactive sign-ins for the same cohort and window."
+  },
+  {
+   "id": "idp-federated",
+   "name": "Federated IdP authentication log (third-party identity provider)",
+   "files": [
+    "logs/gatekeep-auth.csv"
+   ],
+   "here": "228 GateKeep events for the cohort, server local time (America/Los_Angeles). Event and Method show OTP sends and how each login was satisfied."
+  },
+  {
+   "id": "entra-audit",
+   "name": "Entra ID audit logs",
+   "files": [
+    "logs/entra-audit.jsonl"
+   ],
+   "here": "2 directory audit events for the two accounts on 03-11. Read modifiedProperties."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-11 06:38 UTC: 3 external addresses and 4 user agents. Filter on ticket = HV-2603-0266."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "unified-audit",
+   "name": "Microsoft Purview unified audit log",
+   "why": "The learner's mailbox audit wasn't pulled, so you can't yet see who read the GateKeep OTP email."
+  },
+  {
+   "id": "risk-report",
+   "name": "Scheduled hunt or risk report",
+   "why": "Only the alert's title came across; the identity-protection risk detail (which properties were unfamiliar) wasn't exported."
+  }
+ ]
+}

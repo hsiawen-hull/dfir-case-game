@@ -1,0 +1,58 @@
+ticket,queried_at,user_agent,family,version,os,device,note
+HV-2603-0162,2026-03-12T21:34:24Z,Microsoft Office/16.0,unknown,,,Desktop,
+HV-2603-0162,2026-03-12T21:34:24Z,"Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",Chrome Mobile,146.0.0.0,Android 16,Phone,major version 146 released 2026-02-24
+HV-2603-0162,2026-03-12T21:34:24Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",Chrome,141.0.0.0,Windows 10/11,Desktop,major version 141 released 2025-09-30
+HV-2603-0162,2026-03-12T21:34:24Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0162,2026-03-12T21:34:24Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0175,2026-03-15T17:24:15Z,"Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",Chrome Mobile,146.0.0.0,Android 16,Phone,major version 146 released 2026-02-24
+HV-2603-0175,2026-03-15T17:24:15Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",Chrome,141.0.0.0,Windows 10/11,Desktop,major version 141 released 2025-09-30
+HV-2603-0175,2026-03-15T17:24:15Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0175,2026-03-15T17:24:15Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0181,2026-03-12T20:46:09Z,"Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Safari/605.1.15",Safari,19.3,macOS,Desktop,
+HV-2603-0181,2026-03-12T20:46:09Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0181,2026-03-12T20:46:09Z,Mozilla/5.0 (compatible; HVI-VulnScan/7.2),unknown,7.2,,,custom string; no public match (Harborview's scanner names itself this)
+HV-2603-0181,2026-03-12T20:46:09Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0196,2026-03-13T10:19:57Z,"Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",Chrome Mobile,146.0.0.0,Android 16,Phone,major version 146 released 2026-02-24
+HV-2603-0196,2026-03-13T10:19:57Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",Chrome,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0196,2026-03-13T10:19:57Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0196,2026-03-13T10:19:57Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0196,2026-03-13T10:19:57Z,azsdk-python-identity/1.19.0 Python/3.12.4 (Windows-10-10.0.19045-SP0),Azure SDK for Python (identity),1.19.0,Windows 10,,SDK client (az CLI and scripts use it)
+HV-2603-0196,2026-03-13T10:19:57Z,python-requests/2.32.3,python-requests,2.32.3,,,"HTTP library, not a browser"
+HV-2603-0203,2026-03-09T18:27:57Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0218,2026-03-15T16:56:47Z,Mozilla/5.0,unknown,,,Desktop,
+HV-2603-0218,2026-03-15T16:56:47Z,Mozilla/5.0 (Linux; Android 16),unknown,,Android 16,Desktop,
+HV-2603-0218,2026-03-15T16:56:47Z,Mozilla/5.0 (Windows NT 10.0; Win64; x64),unknown,,Windows 10/11,Desktop,
+HV-2603-0218,2026-03-15T16:56:47Z,Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html),Googlebot,2.1,,Crawler,search-engine crawler (verify by reverse DNS)
+HV-2603-0218,2026-03-15T16:56:47Z,Mozilla/5.0 (compatible; bingbot/2.0; +http://www.bing.com/bingbot.htm),Bingbot,2.0,,Crawler,search-engine crawler (verify by reverse DNS)
+HV-2603-0266,2026-03-11T06:38:22Z,"Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",Chrome Mobile,146.0.0.0,Android 16,Phone,major version 146 released 2026-02-24
+HV-2603-0266,2026-03-11T06:38:22Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",Chrome,141.0.0.0,Windows 10/11,Desktop,major version 141 released 2025-09-30
+HV-2603-0266,2026-03-11T06:38:22Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0266,2026-03-11T06:38:22Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0281,2026-03-14T02:43:58Z,"Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Safari/605.1.15",Safari,19.3,macOS,Desktop,
+HV-2603-0281,2026-03-14T02:43:58Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0281,2026-03-14T02:43:58Z,"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/146.0.0.0 Safari/537.36",Headless Chrome,146.0.0.0,Linux,Desktop,automation: headless browser (scripted)
+HV-2603-0281,2026-03-14T02:43:58Z,Mozilla/5.0 (compatible; zgrab/0.x),ZGrab,0.x,,,internet-wide scanner
+HV-2603-0281,2026-03-14T02:43:58Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0287,2026-03-12T10:34:32Z,Microsoft Office Online (WOPI host),Office for the web (server side),,,,Microsoft service rendering a file for a session
+HV-2603-0287,2026-03-12T10:34:32Z,Microsoft SkyDriveSync 25.031.0217.0003 ship; Windows NT 10.0 (26100),OneDrive sync client,,Windows 10/11,Desktop,Microsoft OneDrive desktop sync app
+HV-2603-0287,2026-03-12T10:34:32Z,"Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",Chrome Mobile,146.0.0.0,Android 16,Phone,major version 146 released 2026-02-24
+HV-2603-0287,2026-03-12T10:34:32Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",Chrome,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0287,2026-03-12T10:34:32Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0287,2026-03-12T10:34:32Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0287,2026-03-12T10:34:32Z,Windows-AzureAD-Authentication-Provider/1.0,Windows token broker,1.0,Windows 10/11,Desktop,Windows sign-in / Web Account Manager
+HV-2603-0287,2026-03-12T10:34:32Z,python-requests/2.32.3,python-requests,2.32.3,,,"HTTP library, not a browser"
+HV-2603-0293,2026-03-13T18:16:05Z,HRSync/4.2 (+https://hr-sync.harborview.example),unknown,4.2,,,custom string; no public match (names an internal harborview.example host)
+HV-2603-0293,2026-03-13T18:16:05Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",Chrome,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0293,2026-03-13T18:16:05Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0293,2026-03-13T18:16:05Z,Python/3.11 msgraph-sdk-python/1.12.0,Microsoft Graph SDK for Python,1.12.0,,,"SDK client: scripts and services, not a browser"
+HV-2603-0293,2026-03-13T18:16:05Z,RoomDisplay/1.8,unknown,1.8,,,custom string; no public match
+HV-2603-0306,2026-03-11T05:50:43Z,Edge Health Probe,Azure Front Door health probe,,,,Front Door checking the origin is up
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (Linux; Android 16; Pixel 9) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Mobile Safari/537.36",Chrome Mobile,146.0.0.0,Android 16,Phone,major version 146 released 2026-02-24
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (Macintosh; Intel Mac OS X 15_3) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Safari/605.1.15",Safari,19.3,macOS,Desktop,
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/141.0.0.0 Safari/537.36",Chrome,141.0.0.0,Windows 10/11,Desktop,major version 141 released 2025-09-30
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",Chrome,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36 Edg/146.0.0.0",Edge,146.0.0.0,Windows 10/11,Desktop,major version 146 released 2026-02-24
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/146.0.0.0 Safari/537.36",Chrome,146.0.0.0,Linux,Desktop,major version 146 released 2026-02-24
+HV-2603-0306,2026-03-11T05:50:43Z,Mozilla/5.0 (compatible; PressAudit/3.2; +https://pressaudit-scan.example/bot),unknown bot,3.2,,,self-identified crawler; the URL in it is not a known vendor
+HV-2603-0306,2026-03-11T05:50:43Z,"Mozilla/5.0 (iPhone; CPU iPhone OS 19_3 like Mac OS X) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/19.3 Mobile/15E148 Safari/604.1",Mobile Safari,19.3,iOS 19.3,Phone,
+HV-2603-0306,2026-03-11T05:50:43Z,WordPress/6.9; https://news.harborview.example,WordPress (server-side HTTP),6.9,,,"WordPress making requests itself, e.g. cron or update checks"

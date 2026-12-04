@@ -1,0 +1,82 @@
+{
+ "ticket": "HV-2603-0281",
+ "folder": "tickets/HV-2603-0281_rapid-exploitation-alert-on-grants-portal",
+ "title": "WAF burst alert on the grants portal - \"probably just a scanner\"?",
+ "sources": [
+  {
+   "id": "team-notes",
+   "name": "Notes from the people involved",
+   "files": [
+    "logs/notes-from-appsec.md"
+   ],
+   "here": "AppSec's notes: what the portal is, when the alert fired, which sources they think they know, and what's new this quarter."
+  },
+  {
+   "id": "artifacts",
+   "name": "Original artefacts (emails, documents, letters)",
+   "files": [
+    "artifacts/authorization-letter-ventorix.md",
+    "artifacts/email-from-tester.txt"
+   ],
+   "here": "The tester's authorization letter (scope, window, source address) and their day-1 email."
+  },
+  {
+   "id": "iis-logs",
+   "name": "IIS web server logs (W3C)",
+   "files": [
+    "logs/gapp-01/iis/u_ex260313.log",
+    "logs/gapp-01/iis/u_ex260314.log"
+   ],
+   "here": "GAPP-01 IIS logs for 03-13 and 03-14 (about 1,440 requests, UTC). Filter on c-ip; read cs-uri-query, sc-status, sc-bytes and time-taken (ms)."
+  },
+  {
+   "id": "app-auth-log",
+   "name": "Application authentication log",
+   "files": [
+    "logs/gapp-01/app-auth.jsonl"
+   ],
+   "here": "141 events from the portal's own authentication log, 03-13 to 03-14: logins and session events with role and source_ip."
+  },
+  {
+   "id": "sysmon",
+   "name": "Sysmon (System Monitor) events",
+   "files": [
+    "logs/gapp-01/sysmon.jsonl"
+   ],
+   "here": "312 Sysmon events from GAPP-01, 03-13 to 03-14: process creation (1), network connection (3), file creation (11). Filter on ParentImage and DestinationIp."
+  },
+  {
+   "id": "firewall-traffic",
+   "name": "Firewall traffic log",
+   "files": [
+    "logs/fortigate-edge.log"
+   ],
+   "here": "146 perimeter sessions involving the portal, 03-13 to 03-14 (UTC), with action and bytes each way. Check both directions."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/shodan-host.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-14 02:43 UTC: 3 external addresses and 5 user agents. Filter on ticket = HV-2603-0281."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "waf-logs",
+   "name": "Web application firewall logs (Front Door / Application Gateway)",
+   "why": "The WAF raised the burst alert, but its own match log wasn't exported with the ticket."
+  },
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "why": "GAPP-01 isn't onboarded to Defender for Endpoint; Sysmon is the process telemetry."
+  }
+ ]
+}

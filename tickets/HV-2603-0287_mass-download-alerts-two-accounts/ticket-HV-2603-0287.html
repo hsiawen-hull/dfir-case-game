@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>HV-2603-0287 · &quot;Mass download by a single user&quot; on two staff accounts this week</title><style>
+:root{--bg:#f3f4f6;--card:#fff;--ink:#1f2937;--muted:#6b7280;--line:#e5e7eb;--bar:#1e3a5f;--accent:#2563eb;--code:#f1f5f9}
+@media (prefers-color-scheme:dark){:root{--bg:#0f141b;--card:#18202b;--ink:#e5e7eb;--muted:#9ca3af;--line:#2a3442;--bar:#0b1d33;--accent:#60a5fa;--code:#222c3a}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+.bar{background:var(--bar);color:#fff;padding:10px 16px;font-weight:600;letter-spacing:.2px}
+.bar span{font-weight:400;opacity:.8;margin-left:8px}
+main{max-width:960px;margin:20px auto;padding:0 16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:18px 20px;margin-bottom:16px}
+.num{color:var(--muted);font-size:13px}h1{font-size:21px;margin:4px 0 12px}
+.badges span{display:inline-block;font-size:12px;padding:2px 8px;border-radius:999px;margin-right:6px;border:1px solid var(--line)}
+.p1{background:#fee2e2;color:#991b1b}.p2{background:#ffedd5;color:#9a3412}.p3{background:#fef9c3;color:#854d0e}.st{background:#dbeafe;color:#1e40af}
+dl{display:grid;grid-template-columns:max-content 1fr;gap:6px 18px;margin:14px 0 0}dt{color:var(--muted)}dd{margin:0}
+h2{font-size:16px;margin:18px 0 6px;border-bottom:1px solid var(--line);padding-bottom:4px}
+code{background:var(--code);padding:1px 5px;border-radius:4px;font-size:13px;word-break:break-all}
+a{color:var(--accent)}blockquote{margin:8px 0;padding:8px 14px;border-left:3px solid var(--accent);background:var(--code);border-radius:4px}
+.wn{margin:0 0 10px;font-size:14px}.notes{border:1px dashed var(--line);border-radius:6px;padding:14px;color:var(--muted);min-height:90px}
+footer{color:var(--muted);font-size:12px;text-align:center;margin:24px 0}
+@media (max-width:600px){dl{grid-template-columns:1fr}dt{margin-top:6px}}
+</style></head>
+<body>
+<div class="bar">Harborview Service Desk<span>Security incident queue</span></div>
+<main>
+<div class="card">
+<div class="num">HV-2603-0287 &nbsp;·&nbsp; HV-2603-0287_mass-download-alerts-two-accounts</div>
+<h1>&quot;Mass download by a single user&quot; on two staff accounts this week</h1>
+<div class="badges"><span class="p2">Priority 2 - High</span><span class="st">State: Assigned</span></div>
+<dl>
+<dt>Category</dt><dd>Security / Cloud apps</dd>
+<dt>Opened</dt><dd>2026-03-12 10:05 UTC</dd>
+<dt>Reported by</dt><dd>Defender for Cloud Apps (automated) (Alert)</dd>
+<dt>Assigned to</dt><dd>You (Security Operations)</dd>
+<dt>Affected items</dt><dd><code>sunita.vasquezreyes@harborview.example</code>, <code>lazlo.galloway@harborview.example</code>, <code>HV-2603-0287</code></dd>
+</dl>
+</div>
+<div class="card">
+<p><strong>Source:</strong> Defender for Cloud Apps (automated), two alerts, the second at 2026-03-12 09:58 UTC. Accounts: <code>sunita.vasquezreyes@harborview.example</code> and <code>lazlo.galloway@harborview.example</code>. The queue merged them into one ticket because the policy and the week are the same. Tier 1 pulled the audit, sign-in and device data for both accounts for 03-09 → 03-12.</p>
+<h2>Data provided</h2>
+<ul><li><a href="logs/mdca-alerts.csv"><code>logs/mdca-alerts.csv</code></a>: the two Defender for Cloud Apps alerts as exported</li><li><a href="logs/unified-audit-log.jsonl"><code>logs/unified-audit-log.jsonl</code></a>: Purview unified audit (SharePoint / OneDrive), staff accounts, 03-09 → 03-12</li><li><a href="logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a>, <a href="logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a>: staff sign-ins, same period</li><li><a href="logs/intune-devices.csv"><code>logs/intune-devices.csv</code></a>: Intune device inventory export</li><li><a href="logs/notes-from-it-service-desk.md"><code>logs/notes-from-it-service-desk.md</code></a>: what the service desk had on file this week</li></ul>
+<h2>Enrichment (Tier 1)</h2>
+<p>Tier 1 ran this ticket's external addresses, domains, URLs, file hashes and user agents through the usual lookups at 2026-03-12 10:34 UTC. The results are in the shared enrichment exports: filter on <code>ticket</code> = <code>HV-2603-0287</code>.</p>
+<ul><li><a href="../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a>: owner, ASN and type for every address (internal register)</li><li><a href="../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a>: AbuseIPDB, 2 rows</li><li><a href="../../enrichment/greynoise-community.csv"><code>../../enrichment/greynoise-community.csv</code></a>: GreyNoise, 2 rows</li><li><a href="../../enrichment/virustotal-ip.csv"><code>../../enrichment/virustotal-ip.csv</code></a>: VirusTotal (IP), 2 rows</li><li><a href="../../enrichment/shodan-host.csv"><code>../../enrichment/shodan-host.csv</code></a>: Shodan, 1 row</li><li><a href="../../enrichment/useragent-parse.csv"><code>../../enrichment/useragent-parse.csv</code></a>: user-agent parser, 8 rows</li><li><a href="../../enrichment/README.md"><code>../../enrichment/README.md</code></a>: what each export holds and how to read it</li></ul>
+<h2>Analysis requested</h2>
+<p>From the SOC lead:</p>
+<ol><li>For each account, is the download activity explained by normal use, or does it need containment?</li><li>The alert counts differ a lot. Which alert should be worked first, and what in the logs (not the count) supports that?</li><li>For any activity you can't explain: which session, device, application and address did it come from, and how was that session established? Was MFA performed for it?</li><li>Was anything made reachable from outside the organisation, and was it used? From where?</li><li>Some addresses in the audit log belong to Microsoft. What are they doing there?</li><li>What would you contain, revoke or follow up, in what order? What should not be blocked or escalated?</li></ol>
+</div>
+<div class="card"><h2>Work notes</h2><p class="wn"><strong>2026-03-12 10:34 UTC · Tier 1 (triage):</strong> Pulled enrichment for the indicators in this ticket; exports listed under Enrichment above. Not reviewed beyond the lookups. Reassigned to Security Operations for analysis.</p><div class="notes">Add your findings, the rows you rely on, and your recommended actions.</div></div>
+</main></body></html>

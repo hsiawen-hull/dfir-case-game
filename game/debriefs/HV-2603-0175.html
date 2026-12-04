@@ -1,0 +1,110 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0175</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0175 · <a href="../../tickets/HV-2603-0175_multi-country-session-report/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>Weekly multi-country session report, please review</h1>
+<div class="card verdict"><b>Verdict:</b> grasmussen28 is compromised by session replay; aokonkwo35 (a trip) and mszabo32 (their own VPN) are not.<p style="margin:.5rem 0 0">The report merged two different sessions because their first eight characters match. grasmussen28&#x27;s full SessionId is used every day from a residential address in Dhaka, by one app and an older browser, with no GateKeep login behind it, while the learner keeps working in the US: a stolen session being replayed. aokonkwo35&#x27;s India sign-ins each have a fresh GateKeep login and their own session, and mszabo32 simply toggles a consumer VPN.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">How was the report built, and can I trust its groups?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Scheduled hunt or risk report</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Sign-ins grouped by the first 8 characters of SessionId; two groups flagged.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Re-run the grouping on the full SessionId before believing any group.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">Is &#x27;007b3e1c&#x27; really one session across two accounts?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Two full IDs, one per account; aokonkwo35&#x27;s is US only.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Look at each account separately, starting with the session that leaves the US.</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">Where else does grasmussen28&#x27;s session appear?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (non-interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>14 refreshes from Dhaka, one app, an older browser, interleaved with normal US use.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Two places at once. Did anyone actually log in from Dhaka?</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">Is there a fresh login behind the Dhaka use?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>None from 198.18.95.37; the US logins line up with the US sign-ins.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Replay of a stolen session: compromised. Now test the other flags the same way.</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">Are aokonkwo35&#x27;s India sign-ins the same pattern?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Each has its own GateKeep login from the same Delhi address seconds before, in a new session, from an iPhone, with no overlapping US use.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">A trip. What about the VPN flag?</div></div></div></div><div class="step"><div class="rail"><div class="num">6</div></div><div class="card">
+<div class="q">Is mszabo32&#x27;s VPN-and-home session replay?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (non-interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Same device and browser, alternating between home and a shared US VPN exit within minutes, all apps, nothing foreign.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Their own VPN. A shared session alone isn&#x27;t theft.</div></div></div></div><div class="step"><div class="rail"><div class="num">7</div></div><div class="card">
+<div class="q">What should the hunt do differently?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Scheduled hunt or risk report</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>It truncated IDs and couldn&#x27;t see the IdP.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Group on full SessionId; flag single-app foreign use with no matching IdP login; recompute every count.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2026-03-02T18:21:00Z</time><span class="dot decoy"></span>
+<div>mszabo32 signs in to LearnHub from home 198.18.68.2, SessionId 00355534-... <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-02T18:23:00Z</time><span class="dot decoy"></span>
+<div>Two minutes later the same session refreshes Teams from the consumer-VPN exit 198.18.165.14. <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li><li><time>2026-03-03T20:11:04Z</time><span class="dot org"></span>
+<div>GateKeep login for grasmussen28 from home 198.18.76.160 (12:11:04 PM local). <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-03T20:11:07Z</time><span class="dot org"></span>
+<div>grasmussen28 interactive LearnHub sign-in, SessionId 007b3e1c-5f2a-4d8e-b1c9-6a2e0d7f4b18. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-03T20:52:07Z</time><span class="dot actor"></span>
+<div>41 min later, the same SessionId refreshes HVI Mobile from 198.18.95.37 (residential, Dhaka) with Chrome 141 on Windows. No GateKeep login from there. <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li><li><time>2026-03-09T03:27:57Z</time><span class="dot decoy"></span>
+<div>GateKeep login for aokonkwo35 from 198.18.126.40 (Delhi), iPhone (08:27:57 PM local on 03-08). <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-09T03:28:00Z</time><span class="dot decoy"></span>
+<div>aokonkwo35 signs in to Outlook from Delhi in a new session 00212daf-... <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-09T05:17:00Z</time><span class="dot actor"></span>
+<div>Dhaka refresh of grasmussen28&#x27;s session continues. <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li><li><time>2026-03-09T22:43:56Z</time><span class="dot org"></span>
+<div>grasmussen28 logs in at GateKeep from home in the US the same day. <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-11T03:25:54Z</time><span class="dot decoy"></span>
+<div>aokonkwo35&#x27;s last GateKeep login from Delhi. <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-11T03:26:00Z</time><span class="dot decoy"></span>
+<div>aokonkwo35&#x27;s last sign-in from Delhi; US use resumes afterwards. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-15T03:16:00Z</time><span class="dot actor"></span>
+<div>14th and last Dhaka use of grasmussen28&#x27;s session in the window. <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane actor"><h3>Activity under investigation</h3><div class="ev actor"><time>2026-03-03T20:52:07Z</time>41 min later, the same SessionId refreshes HVI Mobile from 198.18.95.37 (residential, Dhaka) with Chrome 141 on Windows. No GateKeep login from there.</div><div class="ev actor"><time>2026-03-09T05:17:00Z</time>Dhaka refresh of grasmussen28&#x27;s session continues.</div><div class="ev actor"><time>2026-03-15T03:16:00Z</time>14th and last Dhaka use of grasmussen28&#x27;s session in the window.</div></div><div class="lane org"><h3>Organisation / users</h3><div class="ev org"><time>2026-03-03T20:11:04Z</time>GateKeep login for grasmussen28 from home 198.18.76.160 (12:11:04 PM local).</div><div class="ev org"><time>2026-03-03T20:11:07Z</time>grasmussen28 interactive LearnHub sign-in, SessionId 007b3e1c-5f2a-4d8e-b1c9-6a2e0d7f4b18.</div><div class="ev org"><time>2026-03-09T22:43:56Z</time>grasmussen28 logs in at GateKeep from home in the US the same day.</div></div><div class="lane decoy"><h3>Look-alike</h3><div class="ev decoy"><time>2026-03-02T18:21:00Z</time>mszabo32 signs in to LearnHub from home 198.18.68.2, SessionId 00355534-...</div><div class="ev decoy"><time>2026-03-02T18:23:00Z</time>Two minutes later the same session refreshes Teams from the consumer-VPN exit 198.18.165.14.</div><div class="ev decoy"><time>2026-03-09T03:27:57Z</time>GateKeep login for aokonkwo35 from 198.18.126.40 (Delhi), iPhone (08:27:57 PM local on 03-08).</div><div class="ev decoy"><time>2026-03-09T03:28:00Z</time>aokonkwo35 signs in to Outlook from Delhi in a new session 00212daf-...</div><div class="ev decoy"><time>2026-03-11T03:25:54Z</time>aokonkwo35&#x27;s last GateKeep login from Delhi.</div><div class="ev decoy"><time>2026-03-11T03:26:00Z</time>aokonkwo35&#x27;s last sign-in from Delhi; US use resumes afterwards.</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>The &#x27;007b3e1c&#x27; group is two sessions: 007b3e1c-5f2a-... (grasmussen28) and 007b3e1c-91d4-... (aokonkwo35, US only).</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0175_multi-country-session-report/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>Group both sign-in logs on the full SessionId instead of its first 8 characters.</td><td>The &#x27;ring&#x27; across two accounts is a prefix collision.</td></tr><tr><td>grasmussen28&#x27;s session is used 14 times from 198.18.95.37, HVI Mobile only, Chrome 141 on Windows, 03-03 to 03-15, while US use continues.</td><td><span class="badge">Entra ID sign-in logs (non-interactive)</span><br><a href="../../tickets/HV-2603-0175_multi-country-session-report/logs/entra-signins-noninteractive.csv"><code>logs/entra-signins-noninteractive.csv</code></a></td>
+<td>Filter SessionId = 007b3e1c-5f2a-4d8e-b1c9-6a2e0d7f4b18; group by IPAddress, AppDisplayName, UserAgent.</td><td>One session in two places with a different client profile.</td></tr><tr><td>GateKeep has no login at all from 198.18.95.37.</td><td><span class="badge">Federated IdP authentication log (third-party identity provider)</span><br><a href="../../tickets/HV-2603-0175_multi-country-session-report/logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a></td>
+<td>Search Client IP for 198.18.95.37.</td><td>No fresh authentication: the Dhaka use rides a stolen session.</td></tr><tr><td>Each of aokonkwo35&#x27;s Delhi sign-ins follows a GateKeep &#x27;2FA (Remembered)&#x27; login from 198.18.126.40 seconds earlier.</td><td><span class="badge">Federated IdP authentication log (third-party identity provider)</span><br><a href="../../tickets/HV-2603-0175_multi-country-session-report/logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a></td>
+<td>Convert the GateKeep times (PDT after 03-08) and match to the Entra rows.</td><td>Fresh logins in their own session: travel.</td></tr><tr><td>mszabo32 has one session, one Edge user agent, two US addresses (home and 198.18.165.14) alternating minutes apart, across all four apps.</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0175_multi-country-session-report/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>Filter the account; group by IPAddress and UserAgent.</td><td>Their own VPN toggling, not replay.</td></tr><tr><td>198.18.165.14 is a consumer-VPN exit shared by many customers; 198.18.95.37 is residential broadband in Dhaka.</td><td><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span><br><a href="../../tickets/HV-2603-0175_multi-country-session-report/../../enrichment/ip-intel.csv"><code>../../enrichment/ip-intel.csv</code></a></td>
+<td>Look up both addresses.</td><td>Context for which shared address means what.</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>The report&#x27;s two-account &#x27;007b3e1c&#x27; group, aokonkwo35&#x27;s week in India, and mszabo32&#x27;s VPN toggling.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>Three countries under one &#x27;session&#x27;, and a session that hops between a VPN and home within minutes, both read like token theft.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>Full SessionIds split the group; the India sign-ins each have a fresh GateKeep login in their own session; mszabo32&#x27;s flips share one device and browser and never leave the US.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>SessionIds in this tenant all start with &#x27;00&#x27;, so short prefixes collide.</li><li>Re-derive the report&#x27;s numbers: the 119 rows behind prefix 007b3e1c are US and Bangladesh only; the India rows belong to a different session (00212daf-...).</li><li>GateKeep is local time and DST started 03-08: 08:27:57 PM on 03-08 is 03:27:57 UTC on 03-09.</li><li>Replay shows up in the non-interactive log; an interactive-only hunt misses it.</li><li>A consumer-VPN exit is shared; its reputation says nothing about this user.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Revoke grasmussen28&#x27;s sessions and refresh tokens, then reset the password (a reset alone leaves the stolen session alive).</li><li>Ask the learner which devices they use and look for an infostealer on each.</li><li>Block 198.18.95.37 as a /32 short-term; don&#x27;t block the ISP.</li><li>Close the aokonkwo35 and mszabo32 flags with the evidence above.</li><li>Rewrite the hunt to group on the full SessionId and join GateKeep logins.</li></ol></div></div>
+<h2>Lesson</h2><div class="card">A session used from two places is theft only when the far-away use has no fresh IdP login behind it. Compare full SessionIds, then check the IdP.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Entra ID sign-in logs (interactive)</b></td><td>Entra admin center &gt; Identity &gt; Monitoring &amp; health &gt; Sign-in logs &gt; User sign-ins (interactive)</td><td><code>Sentinel: SigninLogs; Defender XDR: EntraIdSignInEvents (formerly AADSignInEventsBeta)</code></td></tr><tr><td><b>Entra ID sign-in logs (non-interactive)</b></td><td>Entra admin center &gt; Sign-in logs &gt; User sign-ins (non-interactive)</td><td><code>Sentinel: AADNonInteractiveUserSignInLogs</code></td></tr><tr><td><b>Federated IdP authentication log (third-party identity provider)</b></td><td>The IdP&#x27;s own admin console export (here: GateKeep), or its connector into Sentinel</td><td><code>Sentinel: custom table or CommonSecurityLog, depending on the connector</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr><tr><td><b>Scheduled hunt or risk report</b></td><td>A workbook, Identity Protection report or a scheduled hunting query someone exported</td><td><code>Derived from SigninLogs / AADUserRiskEvents</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

@@ -1,0 +1,2 @@
+Timestamp,DeviceName,ActionType,RegistryKey,RegistryValueName,RegistryValueData,InitiatingProcessFileName,InitiatingProcessId
+2026-03-10T21:51:49.396Z,HVI-LAB-114,RegistryValueSet,HKEY_CURRENT_USER\Software\Microsoft\Windows\CurrentVersion\Run,SilverMothBox,"wscript.exe ""C:\Users\ryardley44\AppData\Local\SilverMoth\WhiteTeal.vbs""",node.exe,16388

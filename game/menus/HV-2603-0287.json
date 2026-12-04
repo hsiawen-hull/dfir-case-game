@@ -1,0 +1,90 @@
+{
+ "ticket": "HV-2603-0287",
+ "folder": "tickets/HV-2603-0287_mass-download-alerts-two-accounts",
+ "title": "\"Mass download by a single user\" on two staff accounts this week",
+ "sources": [
+  {
+   "id": "cloud-app-events",
+   "name": "Defender for Cloud Apps activity and alerts",
+   "files": [
+    "logs/mdca-alerts.csv"
+   ],
+   "here": "Two 'Mass download by a single user' alerts (03-10 and 03-12): account, count, activity window, IP addresses the alert attributed. Start here for the claim; check its maths in the audit log."
+  },
+  {
+   "id": "team-notes",
+   "name": "Notes from the people involved",
+   "files": [
+    "logs/notes-from-it-service-desk.md"
+   ],
+   "here": "The service desk's notes for the week: one hardware-refresh ticket and a line about the other account. Times in the notes are local."
+  },
+  {
+   "id": "unified-audit",
+   "name": "Microsoft Purview unified audit log",
+   "files": [
+    "logs/unified-audit-log.jsonl"
+   ],
+   "here": "About 3,244 SharePoint/OneDrive audit records for all staff, 03-09 → 03-12. Filter on UserId, then group by Operation, UserAgent, ClientIP and AppAccessContext.AADSessionId. CreationTime is when it happened; TimeGenerated is when it arrived."
+  },
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "Interactive staff sign-ins, 03-09 → 03-12, with SessionId, AuthenticationDetails and DeviceDetail."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "files": [
+    "logs/entra-signins-noninteractive.csv"
+   ],
+   "here": "Token refreshes and app sign-ins for the same staff and period. Join to the interactive file and to the audit log on the full SessionId."
+  },
+  {
+   "id": "intune-devices",
+   "name": "Intune device inventory",
+   "files": [
+    "logs/intune-devices.csv"
+   ],
+   "here": "15 managed staff devices: owner, enrolment date, last check-in, compliance and the Entra device ID to match against DeviceDetail.deviceId."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv"
+   ],
+   "here": "Owner, ASN and type for every address in the ticket, plus Tier 1's reputation lookups."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "graph-activity",
+   "name": "Microsoft Graph activity logs",
+   "why": "Microsoft Graph activity logs were never switched on in this tenant, so there is no record of API calls a token may have made outside SharePoint's own audit."
+  },
+  {
+   "id": "mde-file",
+   "name": "Defender for Endpoint: file events",
+   "why": "The machine behind the 03-12 downloads is not a managed device: no Intune record, no Defender for Endpoint sensor, so no file events show where the downloads landed."
+  },
+  {
+   "id": "mde-network",
+   "name": "Defender for Endpoint: network events",
+   "why": "Same reason: no endpoint telemetry exists for an unmanaged device. A's new laptop is onboarded, but its sync traffic is ordinary HTTPS to Microsoft and wasn't pulled."
+  },
+  {
+   "id": "idp-federated",
+   "name": "Federated IdP authentication log (third-party identity provider)",
+   "why": "Staff accounts authenticate directly against Entra (password hash sync). There is no third-party identity provider log for them; Entra's sign-in logs are the record."
+  },
+  {
+   "id": "firewall-traffic",
+   "name": "Firewall traffic log",
+   "why": "The 03-12 activity never crossed the organisation's network, so the perimeter firewall has nothing to add."
+  }
+ ]
+}

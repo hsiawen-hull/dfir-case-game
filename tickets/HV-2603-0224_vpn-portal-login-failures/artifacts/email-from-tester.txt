@@ -1,0 +1,5 @@
+From: on-call engineer <oncall@ventorix-labs.net>
+Date: Tue, 10 Mar 2026 17:38 UTC
+Subject: HVI-EXT-2026-03: today's source IP
+
+Hi, our source address for today's window is 198.18.127.71. We'll start shortly.

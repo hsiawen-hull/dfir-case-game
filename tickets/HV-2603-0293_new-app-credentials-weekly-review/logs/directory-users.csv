@@ -1,0 +1,18 @@
+ObjectId,UserPrincipalName,DisplayName,JobTitle,Department,DirectoryRoles,AccountEnabled,UserType
+b170abf3-95c0-47a5-9cea-59f5628984bd,arjun.ostrander@harborview.example,Arjun Ostrander,Staff,Library,,True,Member
+a43ca05f-8071-4424-bc3a-061166b1e6a6,beatrix.lindqvist@harborview.example,Beatrix Lindqvist,General Counsel,Executive Office,,True,Member
+52833324-1e7d-497a-a701-a9df17a28c93,bram.northcott@harborview.example,Bram Northcott,Director of Human Resources,Executive Office,,True,Member
+0f1b37a6-a6a9-4557-b8a9-7045de25e225,desmond.whitlock@harborview.example,Desmond Whitlock,Staff,Research Office,,True,Member
+981cb081-14e4-4d3c-a1bc-3319334c9672,farah.kowalczyk@harborview.example,Farah Kowalczyk,President,Executive Office,,True,Member
+cf57398b-3819-4141-985c-547cb071a2dc,lazlo.galloway@harborview.example,Lazlo Galloway,Identity Engineer,Identity & Access,Privileged Role Reader,True,Member
+8b06a970-11e2-4eac-a6ff-5171b5f57b39,lucian.thornbury@harborview.example,Lucian Thornbury,Identity Engineer,Identity & Access,Application Administrator,True,Member
+21b5c2a6-b6c9-4e80-8329-bf5f29120f3e,noemi.pemberton@harborview.example,Noemi Pemberton,Staff,Library,,True,Member
+a807a9d5-f53f-409c-a35f-303a96305258,priya.ashgrove@harborview.example,Priya Ashgrove,Staff,Facilities,,True,Member
+78815332-156f-4c2a-aa26-706d1702dfbe,quentin.varga@harborview.example,Quentin Varga,Staff,Facilities,,True,Member
+3ce1dd35-4c09-42de-aa2f-d1140ad1318c,rafael.abernathy@harborview.example,Rafael Abernathy,"Vice President, Finance",Executive Office,,True,Member
+c7ac1ab9-00cb-4d0b-bed2-048a78f08331,room-harbor@harborview.example,Room Harbor,,Facilities,,False,Member (room mailbox)
+cf6d6fa4-1261-417a-a337-82a00572b07c,room-lighthouse@harborview.example,Room Lighthouse,,Facilities,,False,Member (room mailbox)
+94591daf-4d32-45cc-bafb-6cf2d06a89bb,room-pier@harborview.example,Room Pier,,Facilities,,False,Member (room mailbox)
+b6d907f3-5d4c-4ea7-b126-ec62851c9a5f,silas.winterbourne@harborview.example,Silas Winterbourne,Staff,Finance,,True,Member
+16cb8f0f-221a-4ea1-86d9-3b344d3039de,sunita.vasquezreyes@harborview.example,Sunita Vasquez-Reyes,Identity Engineer,Identity & Access,Privileged Role Reader,True,Member
+2c1c51f6-f144-4c87-b763-d215b5cdf614,thaddeus.merriweather@harborview.example,Thaddeus Merriweather,Staff,Research Office,,True,Member

@@ -1,0 +1,95 @@
+{
+ "ticket": "HV-2603-0239",
+ "folder": "tickets/HV-2603-0239_finger-exe-edr-alert",
+ "title": "EDR alert: finger.exe network connection on HVI-LAB-114",
+ "sources": [
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "files": [
+    "logs/defender/DeviceProcessEvents.csv"
+   ],
+   "here": "62 process creations on HVI-LAB-114, 03-10 21:20 to 00:00 UTC. Follow ProcessId and InitiatingProcessId to build the tree around finger.exe."
+  },
+  {
+   "id": "mde-network",
+   "name": "Defender for Endpoint: network events",
+   "files": [
+    "logs/defender/DeviceNetworkEvents.csv"
+   ],
+   "here": "80 outbound connections from the device in the same window: RemoteIP, RemotePort, RemoteUrl and the initiating process."
+  },
+  {
+   "id": "mde-file",
+   "name": "Defender for Endpoint: file events",
+   "files": [
+    "logs/defender/DeviceFileEvents.csv"
+   ],
+   "here": "15 file creations with path, SHA256, size and the process that wrote them."
+  },
+  {
+   "id": "mde-registry",
+   "name": "Defender for Endpoint: registry events",
+   "files": [
+    "logs/defender/DeviceRegistryEvents.csv"
+   ],
+   "here": "1 registry value change in the window."
+  },
+  {
+   "id": "mde-device-events",
+   "name": "Defender for Endpoint: other device events",
+   "files": [
+    "logs/defender/DeviceEvents.csv"
+   ],
+   "here": "2 other device events (clipboard access and an antivirus action), with AdditionalFields."
+  },
+  {
+   "id": "dns-queries",
+   "name": "DNS query log",
+   "files": [
+    "logs/dns-queries.csv"
+   ],
+   "here": "306 lookups from the lab VLAN's resolver, 21:20 to 23:59 UTC. Filter on client = the device's address."
+  },
+  {
+   "id": "firewall-traffic",
+   "name": "Firewall traffic log",
+   "files": [
+    "logs/fortigate-traffic.log"
+   ],
+   "here": "442 perimeter sessions for the lab VLAN, 21:21 to 23:59 UTC, with bytes each way. Filter on srcip and dstport."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/shodan-host.csv",
+    "../../enrichment/virustotal-domain.csv",
+    "../../enrichment/whois-domains.csv",
+    "../../enrichment/passive-dns.csv",
+    "../../enrichment/crtsh-certificates.csv",
+    "../../enrichment/virustotal-url.csv",
+    "../../enrichment/urlscan-results.csv",
+    "../../enrichment/virustotal-file.csv",
+    "../../enrichment/sandbox-reports.csv"
+   ],
+   "here": "Tier 1's lookups at 03-10 22:27 UTC: 14 addresses, 6 domains, 2 URLs and 10 file hashes. Filter on ticket = HV-2603-0239."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "sysmon",
+   "name": "Sysmon (System Monitor) events",
+   "why": "Open-lab PCs don't run Sysmon; Defender for Endpoint is the only endpoint telemetry."
+  },
+  {
+   "id": "defender-incident",
+   "name": "Defender XDR incident / alert export",
+   "why": "The alert auto-resolved as 'remediated' and only its summary was copied into the ticket; the full incident wasn't exported."
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+ticket,queried_at,domain,created,updated,expires,age_days_at_query,registrar,registrant,name_servers,status
+HV-2603-0147,2026-03-12T19:37:41Z,sendwave-transfer.net,2011-08-19,2011-08-21,2012-08-19,5319,MarkMonitor Inc.,REDACTED FOR PRIVACY,ns-1121.awsdns-12.org; ns-77.awsdns-09.com,clientTransferProhibited
+HV-2603-0147,2026-03-12T19:37:41Z,studyharbor-guides.org,2026-01-20,2026-01-22,2027-01-20,51,Porkbun LLC,REDACTED FOR PRIVACY,curitiba.ns.porkbun.com; fortaleza.ns.porkbun.com,clientTransferProhibited
+HV-2603-0224,2026-03-10T22:42:56Z,ventorix-labs.net,2014-02-03,2014-02-05,2015-02-03,4418,Gandi SAS,REDACTED FOR PRIVACY,ns-cloud-a1.googledomains.com; ns-cloud-a2.googledomains.com,clientTransferProhibited
+HV-2603-0239,2026-03-10T22:27:16Z,cobaltmesa-update.com,2026-03-04,2026-03-06,2027-03-04,6,"NameSilo, LLC",REDACTED FOR PRIVACY,ns1.dnsowl.com; ns2.dnsowl.com,clientTransferProhibited
+HV-2603-0239,2026-03-10T22:27:16Z,lumenrelay-cdn.com,2026-03-02,2026-03-04,2027-03-02,8,"NameCheap, Inc.",REDACTED FOR PRIVACY,kira.ns.cloudflare.com; rob.ns.cloudflare.com,clientTransferProhibited
+HV-2603-0239,2026-03-10T22:27:16Z,quickfix-helpdesk.net,2019-06-11,2019-06-13,2020-06-11,2464,"GoDaddy.com, LLC",REDACTED FOR PRIVACY,ns1.bluehost.com; ns2.bluehost.com,clientTransferProhibited
+HV-2603-0239,2026-03-10T22:27:16Z,stagehollow.net,2026-02-27,2026-03-01,2027-02-27,11,Porkbun LLC,REDACTED FOR PRIVACY,curitiba.ns.porkbun.com; fortaleza.ns.porkbun.com,clientTransferProhibited

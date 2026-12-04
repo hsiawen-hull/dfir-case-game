@@ -1,0 +1,200 @@
+{
+ "ticket": "HV-2603-0175",
+ "folder": "tickets/HV-2603-0175_multi-country-session-report",
+ "verdict": "grasmussen28 is compromised by session replay; aokonkwo35 (a trip) and mszabo32 (their own VPN) are not.",
+ "summary": "The report merged two different sessions because their first eight characters match. grasmussen28's full SessionId is used every day from a residential address in Dhaka, by one app and an older browser, with no GateKeep login behind it, while the learner keeps working in the US: a stolen session being replayed. aokonkwo35's India sign-ins each have a fresh GateKeep login and their own session, and mszabo32 simply toggles a consumer VPN.",
+ "timeline": [
+  {
+   "t": "2026-03-02T18:21:00Z",
+   "what": "mszabo32 signs in to LearnHub from home 198.18.68.2, SessionId 00355534-...",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-02T18:23:00Z",
+   "what": "Two minutes later the same session refreshes Teams from the consumer-VPN exit 198.18.165.14.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-03T20:11:04Z",
+   "what": "GateKeep login for grasmussen28 from home 198.18.76.160 (12:11:04 PM local).",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-03T20:11:07Z",
+   "what": "grasmussen28 interactive LearnHub sign-in, SessionId 007b3e1c-5f2a-4d8e-b1c9-6a2e0d7f4b18.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-03T20:52:07Z",
+   "what": "41 min later, the same SessionId refreshes HVI Mobile from 198.18.95.37 (residential, Dhaka) with Chrome 141 on Windows. No GateKeep login from there.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-09T03:27:57Z",
+   "what": "GateKeep login for aokonkwo35 from 198.18.126.40 (Delhi), iPhone (08:27:57 PM local on 03-08).",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-09T03:28:00Z",
+   "what": "aokonkwo35 signs in to Outlook from Delhi in a new session 00212daf-...",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-09T05:17:00Z",
+   "what": "Dhaka refresh of grasmussen28's session continues.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "lane": "actor"
+  },
+  {
+   "t": "2026-03-09T22:43:56Z",
+   "what": "grasmussen28 logs in at GateKeep from home in the US the same day.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-11T03:25:54Z",
+   "what": "aokonkwo35's last GateKeep login from Delhi.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-11T03:26:00Z",
+   "what": "aokonkwo35's last sign-in from Delhi; US use resumes afterwards.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-15T03:16:00Z",
+   "what": "14th and last Dhaka use of grasmussen28's session in the window.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "lane": "actor"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "The '007b3e1c' group is two sessions: 007b3e1c-5f2a-... (grasmussen28) and 007b3e1c-91d4-... (aokonkwo35, US only).",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "how": "Group both sign-in logs on the full SessionId instead of its first 8 characters.",
+   "proves": "The 'ring' across two accounts is a prefix collision."
+  },
+  {
+   "claim": "grasmussen28's session is used 14 times from 198.18.95.37, HVI Mobile only, Chrome 141 on Windows, 03-03 to 03-15, while US use continues.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "how": "Filter SessionId = 007b3e1c-5f2a-4d8e-b1c9-6a2e0d7f4b18; group by IPAddress, AppDisplayName, UserAgent.",
+   "proves": "One session in two places with a different client profile."
+  },
+  {
+   "claim": "GateKeep has no login at all from 198.18.95.37.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "how": "Search Client IP for 198.18.95.37.",
+   "proves": "No fresh authentication: the Dhaka use rides a stolen session."
+  },
+  {
+   "claim": "Each of aokonkwo35's Delhi sign-ins follows a GateKeep '2FA (Remembered)' login from 198.18.126.40 seconds earlier.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "how": "Convert the GateKeep times (PDT after 03-08) and match to the Entra rows.",
+   "proves": "Fresh logins in their own session: travel."
+  },
+  {
+   "claim": "mszabo32 has one session, one Edge user agent, two US addresses (home and 198.18.165.14) alternating minutes apart, across all four apps.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "how": "Filter the account; group by IPAddress and UserAgent.",
+   "proves": "Their own VPN toggling, not replay."
+  },
+  {
+   "claim": "198.18.165.14 is a consumer-VPN exit shared by many customers; 198.18.95.37 is residential broadband in Dhaka.",
+   "source": "tier1-enrichment",
+   "file": "../../enrichment/ip-intel.csv",
+   "how": "Look up both addresses.",
+   "proves": "Context for which shared address means what."
+  }
+ ],
+ "reasoning": [
+  {
+   "question": "How was the report built, and can I trust its groups?",
+   "looked_at": "risk-report",
+   "found": "Sign-ins grouped by the first 8 characters of SessionId; two groups flagged.",
+   "so": "Re-run the grouping on the full SessionId before believing any group."
+  },
+  {
+   "question": "Is '007b3e1c' really one session across two accounts?",
+   "looked_at": "entra-signins-interactive",
+   "found": "Two full IDs, one per account; aokonkwo35's is US only.",
+   "so": "Look at each account separately, starting with the session that leaves the US."
+  },
+  {
+   "question": "Where else does grasmussen28's session appear?",
+   "looked_at": "entra-signins-noninteractive",
+   "found": "14 refreshes from Dhaka, one app, an older browser, interleaved with normal US use.",
+   "so": "Two places at once. Did anyone actually log in from Dhaka?"
+  },
+  {
+   "question": "Is there a fresh login behind the Dhaka use?",
+   "looked_at": "idp-federated",
+   "found": "None from 198.18.95.37; the US logins line up with the US sign-ins.",
+   "so": "Replay of a stolen session: compromised. Now test the other flags the same way."
+  },
+  {
+   "question": "Are aokonkwo35's India sign-ins the same pattern?",
+   "looked_at": "idp-federated",
+   "found": "Each has its own GateKeep login from the same Delhi address seconds before, in a new session, from an iPhone, with no overlapping US use.",
+   "so": "A trip. What about the VPN flag?"
+  },
+  {
+   "question": "Is mszabo32's VPN-and-home session replay?",
+   "looked_at": "entra-signins-noninteractive",
+   "found": "Same device and browser, alternating between home and a shared US VPN exit within minutes, all apps, nothing foreign.",
+   "so": "Their own VPN. A shared session alone isn't theft."
+  },
+  {
+   "question": "What should the hunt do differently?",
+   "looked_at": "risk-report",
+   "found": "It truncated IDs and couldn't see the IdP.",
+   "so": "Group on full SessionId; flag single-app foreign use with no matching IdP login; recompute every count."
+  }
+ ],
+ "decoy": {
+  "what": "The report's two-account '007b3e1c' group, aokonkwo35's week in India, and mszabo32's VPN toggling.",
+  "why_misleading": "Three countries under one 'session', and a session that hops between a VPN and home within minutes, both read like token theft.",
+  "how_ruled_out": "Full SessionIds split the group; the India sign-ins each have a fresh GateKeep login in their own session; mszabo32's flips share one device and browser and never leave the US."
+ },
+ "traps": [
+  "SessionIds in this tenant all start with '00', so short prefixes collide.",
+  "Re-derive the report's numbers: the 119 rows behind prefix 007b3e1c are US and Bangladesh only; the India rows belong to a different session (00212daf-...).",
+  "GateKeep is local time and DST started 03-08: 08:27:57 PM on 03-08 is 03:27:57 UTC on 03-09.",
+  "Replay shows up in the non-interactive log; an interactive-only hunt misses it.",
+  "A consumer-VPN exit is shared; its reputation says nothing about this user."
+ ],
+ "lesson": "A session used from two places is theft only when the far-away use has no fresh IdP login behind it. Compare full SessionIds, then check the IdP.",
+ "next_steps": [
+  "Revoke grasmussen28's sessions and refresh tokens, then reset the password (a reset alone leaves the stolen session alive).",
+  "Ask the learner which devices they use and look for an infostealer on each.",
+  "Block 198.18.95.37 as a /32 short-term; don't block the ISP.",
+  "Close the aokonkwo35 and mszabo32 flags with the evidence above.",
+  "Rewrite the hunt to group on the full SessionId and join GateKeep logins."
+ ]
+}

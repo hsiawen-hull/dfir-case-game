@@ -1,0 +1,98 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0203</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0203 · <a href="../../tickets/HV-2603-0203_possible-token-theft-escalation/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>Escalation: possible token theft on `amoreau41@learn.harborview.example`</h1>
+<div class="card verdict"><b>Verdict:</b> Not compromised: the flagged sign-in is the user&#x27;s own federated login with password and SMS at GateKeep, four seconds earlier.<p style="margin:.5rem 0 0">Learner accounts authenticate at GateKeep, so Entra only sees a SAML assertion: every learner sign-in reads single-factor, &#x27;satisfied by claim in the token&#x27;, saml11, with no MFA method. Those fields can&#x27;t separate theft from normal use here. GateKeep shows a password + SMS login from the user&#x27;s home address at 10:14:27 local, which is 17:14:27 UTC once DST is applied.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">What does the flagged row actually say?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>17:14:31, Outlook, single-factor, &#x27;satisfied by claim in the token&#x27;, saml11, from 198.18.88.91.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Are those fields unusual for this user? Compare with the rest of the fortnight.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">Is the pattern unusual?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (non-interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Every row for this user, every day, has the same single-factor/claim pattern.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">The fields describe federation. The identity provider decides it.</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">What did GateKeep see at that moment?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>10:14:27 AM: Password + 2FA (SMS) from 198.18.88.91.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Convert with UTC-7 (DST since 03-08): 17:14:27 UTC, 4 s before. A fixed -8 h makes it look missing.</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">Does the session tell a consistent story?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Entra ID sign-in logs (interactive)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>A new SessionId starts at exactly this login and stays on home and on-site addresses.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">No second place or device. Check the address itself.</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">Whose address is 198.18.88.91?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Residential, clean, and the user&#x27;s GateKeep home address since 03-02.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Normal use. Reply to Tier 1: no action.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2026-03-02T16:08:55Z</time><span class="dot org"></span>
+<div>GateKeep: Password + 2FA (SMS) from on-site 198.18.252.18 (08:08:55 AM PST). <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-02T16:09:00Z</time><span class="dot org"></span>
+<div>Entra sign-in five seconds later: single-factor, &#x27;satisfied by claim&#x27;, saml11, SessionId 0005d650-... <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-08T16:42:56Z</time><span class="dot context"></span>
+<div>GateKeep login on the day DST starts: 09:42:56 AM is now UTC-7. <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-08T16:43:00Z</time><span class="dot org"></span>
+<div>Matching Entra sign-in, same single-factor pattern. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-09T17:14:27Z</time><span class="dot org"></span>
+<div>GateKeep: Password + 2FA (SMS) from home 198.18.88.91 (10:14:27 AM PDT). <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-09T17:14:31Z</time><span class="dot decoy"></span>
+<div>The flagged Entra sign-in to Outlook: single-factor, &#x27;satisfied by claim&#x27;, unbound, and a new SessionId 000d3c20-... <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-09T17:47:00Z</time><span class="dot org"></span>
+<div>The new session refreshes from on-site; same user, same browser. <span class="badge">Entra ID sign-in logs (non-interactive)</span></div></li><li><time>2026-03-09T18:04:56Z</time><span class="dot org"></span>
+<div>GateKeep &#x27;2FA (Remembered)&#x27; from home. <span class="badge">Federated IdP authentication log (third-party identity provider)</span></div></li><li><time>2026-03-09T18:05:00Z</time><span class="dot org"></span>
+<div>Matching Entra LearnHub sign-in in the same session. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li><li><time>2026-03-15T21:04:00Z</time><span class="dot org"></span>
+<div>Last sign-in of the window: still home or on-site only. <span class="badge">Entra ID sign-in logs (interactive)</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane org"><h3>Organisation / users</h3><div class="ev org"><time>2026-03-02T16:08:55Z</time>GateKeep: Password + 2FA (SMS) from on-site 198.18.252.18 (08:08:55 AM PST).</div><div class="ev org"><time>2026-03-02T16:09:00Z</time>Entra sign-in five seconds later: single-factor, &#x27;satisfied by claim&#x27;, saml11, SessionId 0005d650-...</div><div class="ev org"><time>2026-03-08T16:43:00Z</time>Matching Entra sign-in, same single-factor pattern.</div><div class="ev org"><time>2026-03-09T17:14:27Z</time>GateKeep: Password + 2FA (SMS) from home 198.18.88.91 (10:14:27 AM PDT).</div><div class="ev org"><time>2026-03-09T17:47:00Z</time>The new session refreshes from on-site; same user, same browser.</div><div class="ev org"><time>2026-03-09T18:04:56Z</time>GateKeep &#x27;2FA (Remembered)&#x27; from home.</div><div class="ev org"><time>2026-03-09T18:05:00Z</time>Matching Entra LearnHub sign-in in the same session.</div><div class="ev org"><time>2026-03-15T21:04:00Z</time>Last sign-in of the window: still home or on-site only.</div></div><div class="lane decoy"><h3>Look-alike</h3><div class="ev decoy"><time>2026-03-09T17:14:31Z</time>The flagged Entra sign-in to Outlook: single-factor, &#x27;satisfied by claim&#x27;, unbound, and a new SessionId 000d3c20-...</div></div><div class="lane context"><h3>Context</h3><div class="ev context"><time>2026-03-08T16:42:56Z</time>GateKeep login on the day DST starts: 09:42:56 AM is now UTC-7.</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>GateKeep records &#x27;Password + 2FA (SMS)&#x27; from 198.18.88.91 at 10:14:27 AM local on 03-09.</td><td><span class="badge">Federated IdP authentication log (third-party identity provider)</span><br><a href="../../tickets/HV-2603-0203_possible-token-theft-escalation/logs/gatekeep-auth.csv"><code>logs/gatekeep-auth.csv</code></a></td>
+<td>Filter Username = amoreau41; convert with UTC-7 (DST from 03-08).</td><td>A fresh, MFA&#x27;d login 4 s before the flagged sign-in.</td></tr><tr><td>All 60 of the user&#x27;s Entra rows show singleFactorAuthentication and &#x27;First factor requirement satisfied by claim in the token&#x27;; the interactive ones also show saml11.</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0203_possible-token-theft-escalation/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>Group both logs by AuthenticationRequirement and IncomingTokenType.</td><td>The escalated fields are a property of federation, not of this event.</td></tr><tr><td>Only two SessionIds in two weeks: 0005d650-... until 03-08 and 000d3c20-... from the flagged login onward, from home and on-site only.</td><td><span class="badge">Entra ID sign-in logs (interactive)</span><br><a href="../../tickets/HV-2603-0203_possible-token-theft-escalation/logs/entra-signins-interactive.csv"><code>logs/entra-signins-interactive.csv</code></a></td>
+<td>Group on SessionId and IPAddress.</td><td>No second device or location shares the session.</td></tr><tr><td>198.18.88.91 is a residential line with no abuse reports.</td><td><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span><br><a href="../../tickets/HV-2603-0203_possible-token-theft-escalation/../../enrichment/abuseipdb-check.csv"><code>../../enrichment/abuseipdb-check.csv</code></a></td>
+<td>Filter ticket = HV-2603-0203.</td><td>Consistent with the user&#x27;s home.</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>The escalation&#x27;s three fields: single-factor, &#x27;satisfied by claim in the token&#x27;, unbound token protection.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>Read alone they look like a replayed token that skipped MFA.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>Every federated learner sign-in carries them; GateKeep shows the user&#x27;s own password + SMS login 4 s earlier from their home address.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>GateKeep is local time and DST started 03-08: subtract 7 hours after that, not 8.</li><li>In a federated tenant, Entra&#x27;s MFA columns describe the token, not what the user did at the IdP.</li><li>The same &#x27;satisfied by claim&#x27; artifact appears in real replay; the test is an IdP login plus a consistent full SessionId.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Reply to Tier 1: &#x27;Normal federated sign-in; GateKeep shows the user&#x27;s own password + SMS login from home 4 s earlier. The single-factor/claim/unbound fields appear on every federated sign-in. No action.&#x27;</li><li>Don&#x27;t disable the account.</li><li>Add the GateKeep join (with DST-aware conversion) to the triage runbook for learner sign-ins.</li></ol></div></div>
+<h2>Lesson</h2><div class="card">For federated users, the identity provider&#x27;s log decides fresh login versus replay; Entra&#x27;s single-factor fields can&#x27;t.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Federated IdP authentication log (third-party identity provider)</b></td><td>The IdP&#x27;s own admin console export (here: GateKeep), or its connector into Sentinel</td><td><code>Sentinel: custom table or CommonSecurityLog, depending on the connector</code></td></tr><tr><td><b>Entra ID sign-in logs (interactive)</b></td><td>Entra admin center &gt; Identity &gt; Monitoring &amp; health &gt; Sign-in logs &gt; User sign-ins (interactive)</td><td><code>Sentinel: SigninLogs; Defender XDR: EntraIdSignInEvents (formerly AADSignInEventsBeta)</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr><tr><td><b>Entra ID sign-in logs (non-interactive)</b></td><td>Entra admin center &gt; Sign-in logs &gt; User sign-ins (non-interactive)</td><td><code>Sentinel: AADNonInteractiveUserSignInLogs</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

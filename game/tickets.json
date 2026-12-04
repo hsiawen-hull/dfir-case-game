@@ -1,0 +1,107 @@
+[
+ {
+  "ticket": "HV-2603-0147",
+  "folder": "tickets/HV-2603-0147_user-reported-email-and-link-request",
+  "title": "Reported phish + a link request",
+  "menu": "game/menus/HV-2603-0147.json",
+  "debrief": "game/debriefs/HV-2603-0147.html"
+ },
+ {
+  "ticket": "HV-2603-0162",
+  "folder": "tickets/HV-2603-0162_suspicious-inbox-rule-alert",
+  "title": "Suspicious inbox rule created on a learner account",
+  "menu": "game/menus/HV-2603-0162.json",
+  "debrief": "game/debriefs/HV-2603-0162.html"
+ },
+ {
+  "ticket": "HV-2603-0175",
+  "folder": "tickets/HV-2603-0175_multi-country-session-report",
+  "title": "Weekly multi-country session report, please review",
+  "menu": "game/menus/HV-2603-0175.json",
+  "debrief": "game/debriefs/HV-2603-0175.html"
+ },
+ {
+  "ticket": "HV-2603-0181",
+  "folder": "tickets/HV-2603-0181_unexpected-aspx-files-on-web-server",
+  "title": "Odd .aspx files in the facilities-request app's attachments folder",
+  "menu": "game/menus/HV-2603-0181.json",
+  "debrief": "game/debriefs/HV-2603-0181.html"
+ },
+ {
+  "ticket": "HV-2603-0196",
+  "folder": "tickets/HV-2603-0196_defender-aitm-incident",
+  "title": "Defender incident 41733: \"Possible AiTM attack\" on a staff account",
+  "menu": "game/menus/HV-2603-0196.json",
+  "debrief": "game/debriefs/HV-2603-0196.html"
+ },
+ {
+  "ticket": "HV-2603-0203",
+  "folder": "tickets/HV-2603-0203_possible-token-theft-escalation",
+  "title": "Escalation: possible token theft on `amoreau41@learn.harborview.example`",
+  "menu": "game/menus/HV-2603-0203.json",
+  "debrief": "game/debriefs/HV-2603-0203.html"
+ },
+ {
+  "ticket": "HV-2603-0218",
+  "folder": "tickets/HV-2603-0218_spam-pdfs-in-search-results",
+  "title": "Search results show our forms site hosting \"free streaming\" PDFs",
+  "menu": "game/menus/HV-2603-0218.json",
+  "debrief": "game/debriefs/HV-2603-0218.html"
+ },
+ {
+  "ticket": "HV-2603-0224",
+  "folder": "tickets/HV-2603-0224_vpn-portal-login-failures",
+  "title": "Repeated VPN-portal login failures from a satellite-ISP address. Block it?",
+  "menu": "game/menus/HV-2603-0224.json",
+  "debrief": "game/debriefs/HV-2603-0224.html"
+ },
+ {
+  "ticket": "HV-2603-0239",
+  "folder": "tickets/HV-2603-0239_finger-exe-edr-alert",
+  "title": "EDR alert: finger.exe network connection on HVI-LAB-114",
+  "menu": "game/menus/HV-2603-0239.json",
+  "debrief": "game/debriefs/HV-2603-0239.html"
+ },
+ {
+  "ticket": "HV-2603-0251",
+  "folder": "tickets/HV-2603-0251_silent-msi-install-detections",
+  "title": "Two hosts flagged: msiexec silently installing an MSI",
+  "menu": "game/menus/HV-2603-0251.json",
+  "debrief": "game/debriefs/HV-2603-0251.html"
+ },
+ {
+  "ticket": "HV-2603-0266",
+  "folder": "tickets/HV-2603-0266_unfamiliar-signin-properties-alert",
+  "title": "Unfamiliar sign-in properties, two learner accounts",
+  "menu": "game/menus/HV-2603-0266.json",
+  "debrief": "game/debriefs/HV-2603-0266.html"
+ },
+ {
+  "ticket": "HV-2603-0281",
+  "folder": "tickets/HV-2603-0281_rapid-exploitation-alert-on-grants-portal",
+  "title": "WAF burst alert on the grants portal - \"probably just a scanner\"?",
+  "menu": "game/menus/HV-2603-0281.json",
+  "debrief": "game/debriefs/HV-2603-0281.html"
+ },
+ {
+  "ticket": "HV-2603-0287",
+  "folder": "tickets/HV-2603-0287_mass-download-alerts-two-accounts",
+  "title": "\"Mass download by a single user\" on two staff accounts this week",
+  "menu": "game/menus/HV-2603-0287.json",
+  "debrief": "game/debriefs/HV-2603-0287.html"
+ },
+ {
+  "ticket": "HV-2603-0293",
+  "folder": "tickets/HV-2603-0293_new-app-credentials-weekly-review",
+  "title": "Weekly review flagged new client secrets on two app registrations",
+  "menu": "game/menus/HV-2603-0293.json",
+  "debrief": "game/debriefs/HV-2603-0293.html"
+ },
+ {
+  "ticket": "HV-2603-0306",
+  "folder": "tickets/HV-2603-0306_defender-for-cloud-php-alert-on-news-site",
+  "title": "Defender for Cloud alert on the public news site: PHP execution from an upload folder",
+  "menu": "game/menus/HV-2603-0306.json",
+  "debrief": "game/debriefs/HV-2603-0306.html"
+ }
+]

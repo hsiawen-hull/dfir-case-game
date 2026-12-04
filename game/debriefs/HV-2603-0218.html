@@ -1,0 +1,104 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Debrief HV-2603-0218</title><style>
+:root{--bg:#f7f7f5;--card:#fff;--ink:#1d1f23;--mute:#5d636e;--line:#d9dbe0;--accent:#2457c5;--actor:#c2410c;
+--org:#2563eb;--decoy:#7c3aed;--context:#64748b;--ok:#15803d;--warn:#b45309;--code:#eef0f3}
+@media (prefers-color-scheme:dark){:root{--bg:#121417;--card:#1b1e23;--ink:#e6e8eb;--mute:#9aa1ad;--line:#2c3038;
+--accent:#7aa2ff;--actor:#fb923c;--org:#60a5fa;--decoy:#a78bfa;--context:#94a3b8;--ok:#4ade80;--warn:#fbbf24;--code:#23272e}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",
+Roboto,sans-serif}main{max-width:1100px;margin:0 auto;padding:24px 16px 64px}h1{font-size:1.5rem;margin:.2rem 0}
+h2{font-size:1.1rem;margin:2rem 0 .6rem;border-bottom:1px solid var(--line);padding-bottom:.3rem}
+.mute{color:var(--mute)}.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:14px 16px}
+.verdict{border-left:5px solid var(--accent);font-size:1.05rem}code{background:var(--code);padding:1px 5px;border-radius:4px;
+font-size:.88em;word-break:break-word}a{color:var(--accent)}
+.path{display:grid;gap:0}.step{display:grid;grid-template-columns:34px 1fr;gap:12px}.num{width:28px;height:28px;border-radius:50%;
+background:var(--accent);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:600;font-size:.85rem}
+.rail{display:flex;flex-direction:column;align-items:center}.rail::after{content:"";flex:1;width:2px;background:var(--line);
+margin:4px 0}.step:last-child .rail::after{display:none}.step .card{margin-bottom:12px}
+.q{font-weight:600}.row{display:grid;grid-template-columns:92px 1fr;gap:6px;margin-top:6px}.lbl{color:var(--mute);font-size:.8rem;
+text-transform:uppercase;letter-spacing:.04em;padding-top:2px}.so{color:var(--ok);font-weight:600}
+.badge{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:0 8px;font-size:.78rem;background:var(--code)}
+.lanes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.lane h3{font-size:.85rem;margin:0 0 6px;
+padding:4px 8px;border-radius:6px;color:#fff}.ev{border-left:4px solid var(--line);background:var(--card);border-radius:6px;
+padding:6px 8px;margin-bottom:6px;font-size:.88rem}.ev time{display:block;font-family:ui-monospace,Menlo,Consolas,monospace;
+font-size:.78rem;color:var(--mute)}
+.lane.actor h3{background:var(--actor)}.lane.org h3{background:var(--org)}.lane.decoy h3{background:var(--decoy)}
+.lane.context h3{background:var(--context)}.ev.actor{border-color:var(--actor)}.ev.org{border-color:var(--org)}
+.ev.decoy{border-color:var(--decoy)}.ev.context{border-color:var(--context)}
+.seq{list-style:none;padding:0;margin:0}.seq li{display:grid;grid-template-columns:205px 14px 1fr;gap:10px;align-items:start;
+padding:4px 0}.dot{width:12px;height:12px;border-radius:50%;margin-top:5px}.dot.actor{background:var(--actor)}
+.dot.org{background:var(--org)}.dot.decoy{background:var(--decoy)}.dot.context{background:var(--context)}
+.seq time{font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.8rem;color:var(--mute)}
+table{border-collapse:collapse;width:100%;font-size:.88rem}th,td{border-bottom:1px solid var(--line);padding:7px 8px;
+text-align:left;vertical-align:top}th{color:var(--mute);font-weight:600;font-size:.8rem;text-transform:uppercase}
+.twocol{display:grid;grid-template-columns:1fr 1fr;gap:12px}.decoy-box{border-left:5px solid var(--decoy)}
+.trap{border-left:5px solid var(--warn)}ul{margin:.3rem 0 .3rem 1.1rem;padding:0}
+.tabs{display:flex;gap:6px;flex-wrap:wrap;margin:.4rem 0 .8rem}.tabs button{border:1px solid var(--line);background:var(--card);
+color:var(--ink);border-radius:999px;padding:3px 12px;cursor:pointer;font:inherit;font-size:.85rem}
+.tabs button[aria-pressed=true]{background:var(--accent);color:#fff;border-color:var(--accent)}
+.fam{margin-top:1.4rem}.src{margin-bottom:10px}.src h3{margin:0 0 4px;font-size:1rem}.kv{display:grid;
+grid-template-columns:110px 1fr;gap:4px 10px;font-size:.9rem}.kv div:nth-child(odd){color:var(--mute)}
+@media (max-width:760px){.lanes,.twocol{grid-template-columns:1fr}.seq li{grid-template-columns:1fr;gap:2px}.seq .dot{display:none}
+.row,.kv{grid-template-columns:1fr}}
+</style></head><body><main>
+<p class="mute">Debrief · HV-2603-0218 · <a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/README.md">ticket folder</a> · <a href="../log-sources.html">log-source reference</a></p>
+<h1>Search results show our forms site hosting &quot;free streaming&quot; PDFs</h1>
+<div class="card verdict"><b>Verdict:</b> Abuse of an upload feature, not a server compromise: spam PDFs are being stored and publicly served through the contact form&#x27;s file-upload step.<p style="margin:.5rem 0 0">Hosting and VPN addresses load the contact form, then POST only the AJAX file-upload endpoint and never submit the form. The CMS stores each upload as a temporary file before submission, under a path containing the literal &#x27;_sid_&#x27; because no submission ID exists. CAPTCHA and the honeypot only run on submit. Search engines crawl the PDFs and visitors arrive from search results. Nothing shows a login, change or code on the server, but cron hasn&#x27;t run since 01-08, so the temporary files are never cleaned up.</p></div>
+<h2>How an analyst works it</h2><p class="mute">Each step's conclusion decides the next question.</p>
+<div class="path"><div class="step"><div class="rail"><div class="num">1</div></div><div class="card">
+<div class="q">What is actually on disk?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">File listing / integrity snapshot</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>76 PDFs under webform/contact/_sid_/, all temporary, none linked to a submission, from 03-04 onward.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Find the requests that wrote them.</div></div></div></div><div class="step"><div class="rail"><div class="num">2</div></div><div class="card">
+<div class="q">Which requests created them?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Linux web server access log (Apache / nginx)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Each upload time matches an AJAX POST to the attachment element right after a GET of the form, and no form is ever submitted.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">The upload widget saves files before submit. That explains &#x27;_sid_&#x27;.</div></div></div></div><div class="step"><div class="rail"><div class="num">3</div></div><div class="card">
+<div class="q">Why doesn&#x27;t CAPTCHA or the honeypot stop it?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Linux web server access log (Apache / nginx)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Those checks only run on the final submit, which never happens.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">The upload endpoint is effectively unauthenticated file hosting. How do people find the files?</div></div></div></div><div class="step"><div class="rail"><div class="num">4</div></div><div class="card">
+<div class="q">How do the PDFs reach search results?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Linux web server access log (Apache / nginx)</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Googlebot and bingbot fetch them, then visitors arrive with a google.com referrer.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Abuse of the domain&#x27;s reputation. Is there anything beyond that?</div></div></div></div><div class="step"><div class="rail"><div class="num">5</div></div><div class="card">
+<div class="q">Was the server itself compromised?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Application authentication log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>No unexpected logins, users, modules, config changes or PHP errors; only PDFs, no scripts.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Feature abuse, not compromise. Why do the files stay?</div></div></div></div><div class="step"><div class="rail"><div class="num">6</div></div><div class="card">
+<div class="q">Why are uploads from early March still served?</div>
+<div class="row"><div class="lbl">Looked at</div><div><span class="badge">Application authentication log</span></div></div>
+<div class="row"><div class="lbl">Found</div><div>Cron last ran 2026-01-08, so temporary files are never garbage-collected.</div></div>
+<div class="row"><div class="lbl">So</div><div class="so">Fix cron, purge the files, close the public path, then rate-limit the upload endpoint.</div></div></div></div></div>
+<h2>Timeline</h2>
+<div class="tabs" role="group" aria-label="Timeline view"><button aria-pressed="true" data-v="seq">In order</button><button aria-pressed="false" data-v="lanes">By lane</button></div>
+<div data-view="seq" class="card"><ul class="seq"><li><time>2026-01-08T00:00:00Z ≈</time><span class="dot context"></span>
+<div>Cron&#x27;s last run (the summary gives the date only); temporary files stop being cleaned up. <span class="badge">Application authentication log</span></div></li><li><time>2026-03-02T10:26:00Z</time><span class="dot decoy"></span>
+<div>First of 60 POSTs to /user/login from a hosting address; each re-renders the login page. <span class="badge">Linux web server access log (Apache / nginx)</span></div></li><li><time>2026-03-04T14:31:29Z</time><span class="dot actor"></span>
+<div>198.18.9.107 loads /form/contact. <span class="badge">Linux web server access log (Apache / nginx)</span></div></li><li><time>2026-03-04T14:31:34Z</time><span class="dot actor"></span>
+<div>Five seconds later it POSTs the AJAX upload (element_parents=elements/attachment&amp;ajax_form=1) and stops. <span class="badge">Linux web server access log (Apache / nginx)</span></div></li><li><time>2026-03-04T14:31:34Z</time><span class="dot actor"></span>
+<div>free-movies-streaming-2026-222.pdf lands under webform/contact/_sid_/: temporary, no linked submission. <span class="badge">File listing / integrity snapshot</span></div></li><li><time>2026-03-06T04:07:43Z</time><span class="dot context"></span>
+<div>Googlebot fetches that PDF. <span class="badge">Linux web server access log (Apache / nginx)</span></div></li><li><time>2026-03-06T09:03:38Z</time><span class="dot actor"></span>
+<div>A visitor opens it with referrer https://www.google.com/: the PDF now ranks under the institution&#x27;s domain. <span class="badge">Linux web server access log (Apache / nginx)</span></div></li><li><time>2026-03-06T14:34:12Z</time><span class="dot context"></span>
+<div>bingbot fetches it too. <span class="badge">Linux web server access log (Apache / nginx)</span></div></li><li><time>2026-03-15T16:24:25Z</time><span class="dot actor"></span>
+<div>Another &#x27;_sid_&#x27; upload, minutes after the ticket was opened: the abuse is ongoing. <span class="badge">File listing / integrity snapshot</span></div></li><li><time>2026-03-15T23:44:21Z</time><span class="dot actor"></span>
+<div>Last AJAX upload in the window (76th). <span class="badge">Linux web server access log (Apache / nginx)</span></div></li></ul></div>
+<div data-view="lanes" class="lanes" hidden><div class="lane actor"><h3>Activity under investigation</h3><div class="ev actor"><time>2026-03-04T14:31:29Z</time>198.18.9.107 loads /form/contact.</div><div class="ev actor"><time>2026-03-04T14:31:34Z</time>Five seconds later it POSTs the AJAX upload (element_parents=elements/attachment&amp;ajax_form=1) and stops.</div><div class="ev actor"><time>2026-03-04T14:31:34Z</time>free-movies-streaming-2026-222.pdf lands under webform/contact/_sid_/: temporary, no linked submission.</div><div class="ev actor"><time>2026-03-06T09:03:38Z</time>A visitor opens it with referrer https://www.google.com/: the PDF now ranks under the institution&#x27;s domain.</div><div class="ev actor"><time>2026-03-15T16:24:25Z</time>Another &#x27;_sid_&#x27; upload, minutes after the ticket was opened: the abuse is ongoing.</div><div class="ev actor"><time>2026-03-15T23:44:21Z</time>Last AJAX upload in the window (76th).</div></div><div class="lane decoy"><h3>Look-alike</h3><div class="ev decoy"><time>2026-03-02T10:26:00Z</time>First of 60 POSTs to /user/login from a hosting address; each re-renders the login page.</div></div><div class="lane context"><h3>Context</h3><div class="ev context"><time>2026-01-08T00:00:00Z</time>Cron&#x27;s last run (the summary gives the date only); temporary files stop being cleaned up.</div><div class="ev context"><time>2026-03-06T04:07:43Z</time>Googlebot fetches that PDF.</div><div class="ev context"><time>2026-03-06T14:34:12Z</time>bingbot fetches it too.</div></div></div>
+<h2>Evidence map</h2><div class="card" style="overflow-x:auto"><table><tr><th>Claim</th><th>Source</th><th>How to see it</th><th>What it proves</th></tr><tr><td>76 POSTs carry ajax_form=1 on the attachment element; 75 come right after a GET of the form; there is no plain POST to /form/contact at all.</td><td><span class="badge">Linux web server access log (Apache / nginx)</span><br><a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/logs/forms-web/access.log"><code>logs/forms-web/access.log</code></a></td>
+<td>grep &#x27;POST /form/contact&#x27; and split on the query string; look at the line before each.</td><td>Files are uploaded without anyone ever submitting the form.</td></tr><tr><td>All 76 inventory rows are application/pdf, temporary_entity = true, linked_submission = none, under _sid_.</td><td><span class="badge">File listing / integrity snapshot</span><br><a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/logs/forms-web/private-files-inventory.csv"><code>logs/forms-web/private-files-inventory.csv</code></a></td>
+<td>Count by mime_detected, temporary_entity and linked_submission.</td><td>Orphaned uploads; &#x27;_sid_&#x27; is the unresolved submission-ID token.</td></tr><tr><td>Crawlers fetch the PDFs, then visitors arrive with a google.com referrer.</td><td><span class="badge">Linux web server access log (Apache / nginx)</span><br><a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/logs/forms-web/access.log"><code>logs/forms-web/access.log</code></a></td>
+<td>Filter paths under /system/files/webform/contact/_sid_/; group by user agent and referrer.</td><td>The payoff is search placement under the institution&#x27;s domain.</td></tr><tr><td>No logins except the two site admins; no new users, roles, modules or configuration; no new PHP errors; cron last ran 2026-01-08.</td><td><span class="badge">Application authentication log</span><br><a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/logs/forms-web/watchdog-summary.md"><code>logs/forms-web/watchdog-summary.md</code></a></td>
+<td>Read the summary.</td><td>No sign of server compromise; explains why files pile up.</td></tr><tr><td>The 60 POSTs to /user/login all return the 9,120-byte login page.</td><td><span class="badge">Linux web server access log (Apache / nginx)</span><br><a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/logs/forms-web/access.log"><code>logs/forms-web/access.log</code></a></td>
+<td>Filter &#x27;POST /user/login&#x27;; compare status and size.</td><td>A 200 here is the form re-rendered after a failed login: background bot noise.</td></tr><tr><td>The PDF hashes Tier 1 checked are known to VirusTotal with no detections.</td><td><span class="badge">Tier 1 enrichment (reputation, WHOIS, sandbox)</span><br><a href="../../tickets/HV-2603-0218_spam-pdfs-in-search-results/../../enrichment/virustotal-file.csv"><code>../../enrichment/virustotal-file.csv</code></a></td>
+<td>Filter ticket = HV-2603-0218.</td><td>They&#x27;re spam documents, not executable payloads.</td></tr></table></div>
+<h2>The look-alike</h2><div class="card decoy-box"><p><b>The 60 POSTs to /user/login, and the 200 status they return.</b></p>
+<div class="row"><div class="lbl">Misleads because</div><div>Login attempts with status 200 look like successful logins on the web server.</div></div>
+<div class="row"><div class="lbl">Ruled out by</div><div>Every one returns the same 9,120-byte login page, and the CMS summary records no logins except the two admins.</div></div></div>
+<div class="twocol" style="margin-top:12px"><div class="card trap"><b>Traps in this ticket</b><ul><li>&#x27;_sid_&#x27; is the CMS&#x27;s unresolved submission-ID token: the fingerprint of an upload with no submission.</li><li>CAPTCHA and honeypot fields run on submit; an AJAX upload happens before submit.</li><li>A 200 on POST /user/login is the page re-rendered, not a successful login.</li><li>The ticket&#x27;s example filename (…-418.pdf) isn&#x27;t in the logs; work from the files that are there.</li></ul></div>
+<div class="card"><b>Next steps</b><ol style="margin:.3rem 0 0 1.1rem;padding:0"><li>Deny public access to the &#x27;_sid_&#x27; paths and make webform uploads private.</li><li>Fix cron so temporary files are garbage-collected; then purge the 76 files.</li><li>Request removal of the URLs from the search engines.</li><li>Restrict upload types and size, and rate-limit the AJAX upload endpoint.</li><li>Rate it medium: an abuse and hosting problem, not a breach notification.</li></ol></div></div>
+<h2>Lesson</h2><div class="card">An unauthenticated upload that&#x27;s publicly served is free hosting for someone else&#x27;s content. Look at what the request flow allows before assuming a break-in.</div>
+<h2>Where these logs live</h2><div class="card" style="overflow-x:auto"><table><tr><th>Source</th><th>Where to pull it</th><th>Table</th></tr><tr><td><b>Linux web server access log (Apache / nginx)</b></td><td>On the server: /var/log/apache2/ or /var/log/nginx/; collected by Azure Monitor Agent (custom logs / Syslog)</td><td><code>Sentinel: custom table (e.g. via a DCR) or Syslog</code></td></tr><tr><td><b>File listing / integrity snapshot</b></td><td>Taken on the server by the admins (dir / find listing, FIM tool output)</td><td><code>Not in Sentinel unless FIM forwards it</code></td></tr><tr><td><b>Application authentication log</b></td><td>The application&#x27;s own log (file, database or its admin page)</td><td><code>Usually custom; sometimes forwarded to Sentinel</code></td></tr><tr><td><b>Tier 1 enrichment (reputation, WHOIS, sandbox)</b></td><td>The analyst&#x27;s lookups in reputation services, saved to the ticket</td><td><code>Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket</code></td></tr></table></div>
+</main><script>
+document.querySelectorAll('.tabs button').forEach(function(b){b.addEventListener('click',function(){
+document.querySelectorAll('.tabs button').forEach(function(x){x.setAttribute('aria-pressed',x===b?'true':'false')});
+document.querySelectorAll('[data-view]').forEach(function(v){v.hidden=v.getAttribute('data-view')!==b.getAttribute('data-v')});})});
+</script></body></html>

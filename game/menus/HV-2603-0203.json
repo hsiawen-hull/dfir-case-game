@@ -1,0 +1,55 @@
+{
+ "ticket": "HV-2603-0203",
+ "folder": "tickets/HV-2603-0203_possible-token-theft-escalation",
+ "title": "Escalation: possible token theft on `amoreau41@learn.harborview.example`",
+ "sources": [
+  {
+   "id": "entra-signins-interactive",
+   "name": "Entra ID sign-in logs (interactive)",
+   "files": [
+    "logs/entra-signins-interactive.csv"
+   ],
+   "here": "27 interactive sign-ins for amoreau41, 03-02 to 03-15. Read AuthenticationRequirement, AuthenticationDetails, IncomingTokenType and SessionId."
+  },
+  {
+   "id": "entra-signins-noninteractive",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "files": [
+    "logs/entra-signins-noninteractive.csv"
+   ],
+   "here": "33 non-interactive sign-ins for the same user and window."
+  },
+  {
+   "id": "idp-federated",
+   "name": "Federated IdP authentication log (third-party identity provider)",
+   "files": [
+    "logs/gatekeep-auth.csv"
+   ],
+   "here": "27 GateKeep logins for amoreau41, server local time (America/Los_Angeles). Method shows how each login was authenticated."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-09 18:27 UTC: 1 external address and 1 user agent. Filter on ticket = HV-2603-0203."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "mfa-sms-gateway",
+   "name": "SMS / voice MFA delivery log",
+   "why": "The SMS provider's delivery log wasn't requested; GateKeep's own Method column records how each login was satisfied."
+  },
+  {
+   "id": "intune-devices",
+   "name": "Intune device inventory",
+   "why": "Learner devices are personal and not enrolled, so there's no device record to compare."
+  }
+ ]
+}

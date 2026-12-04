@@ -1,0 +1,382 @@
+{
+ "families": [
+  "Identity",
+  "Email & collaboration",
+  "Endpoint",
+  "Servers & web apps",
+  "Network",
+  "Azure & cloud apps",
+  "Context"
+ ],
+ "sources": {
+  "entra-signins-interactive": {
+   "family": "Identity",
+   "name": "Entra ID sign-in logs (interactive)",
+   "where": "Entra admin center > Identity > Monitoring & health > Sign-in logs > User sign-ins (interactive)",
+   "table": "Sentinel: SigninLogs; Defender XDR: EntraIdSignInEvents (formerly AADSignInEventsBeta)",
+   "expect": "One row per sign-in where a person typed or approved something: user, app, IP, location, device, result code, MFA detail, Conditional Access outcome, SessionId and correlation IDs.",
+   "why": "Start here for 'who signed in, from where, and did it work'. ResultType and the MFA columns separate a password guess from a completed sign-in.",
+   "watch": "ResultType 0 = success; most other codes are interrupts or failures and need looking up (50140, 50074 are normal flow). Location is IP geolocation, not GPS. Portal retention is short (about 30 days with P1/P2), so export to Sentinel for anything older."
+  },
+  "entra-signins-noninteractive": {
+   "family": "Identity",
+   "name": "Entra ID sign-in logs (non-interactive)",
+   "where": "Entra admin center > Sign-in logs > User sign-ins (non-interactive)",
+   "table": "Sentinel: AADNonInteractiveUserSignInLogs",
+   "expect": "Token refreshes and silent sign-ins made by apps on the user's behalf: same columns as interactive, far more rows.",
+   "why": "Shows a session being USED after the sign-in: a stolen token or cookie replayed from a new IP shows up here, often without any interactive row.",
+   "watch": "Huge volume and aggregated rows. Microsoft's own services refresh tokens from Microsoft IPs, so a Microsoft address here is usually the service acting for the user, not a second location."
+  },
+  "entra-signins-serviceprincipal": {
+   "family": "Identity",
+   "name": "Entra ID sign-in logs (service principals)",
+   "where": "Entra admin center > Sign-in logs > Service principal sign-ins",
+   "table": "Sentinel: AADServicePrincipalSignInLogs (managed identities: AADManagedIdentitySignInLogs)",
+   "expect": "Apps signing in as themselves with a client secret or certificate: app ID, credential key ID, IP, resource, result.",
+   "why": "The only place an app registration's own sign-ins appear. Use it when an app or its credentials might be misused; the key ID ties each sign-in to one specific secret or certificate.",
+   "watch": "No user and no MFA: a valid secret is all it takes. Not shown in user sign-in views; must be enabled in diagnostic settings to reach Sentinel."
+  },
+  "entra-audit": {
+   "family": "Identity",
+   "name": "Entra ID audit logs",
+   "where": "Entra admin center > Identity > Monitoring & health > Audit logs",
+   "table": "Sentinel: AuditLogs; Defender XDR: CloudAppEvents (partly)",
+   "expect": "Directory changes: who changed what object and when. Users, groups, roles, app registrations, credentials, consent grants, MFA method registration, password resets.",
+   "why": "Answers 'what changed' after access: a new MFA method, a role assignment, a secret added to an app, an admin consent. Persistence usually leaves a row here.",
+   "watch": "The actor can be a person, an app or a sync service; read InitiatedBy carefully. Changes made by a federated IdP or directory sync show the service, not the human behind it."
+  },
+  "graph-activity": {
+   "family": "Identity",
+   "name": "Microsoft Graph activity logs",
+   "where": "Entra admin center > Diagnostic settings > MicrosoftGraphActivityLogs (send to Log Analytics)",
+   "table": "Sentinel: MicrosoftGraphActivityLogs",
+   "expect": "Every Graph API request: app ID, user or service principal, IP, method, request URI, response code, size.",
+   "why": "Shows what an app or token actually DID through Graph: read mail, listed users, downloaded files. Pairs with service-principal sign-ins to go from 'it signed in' to 'it read these mailboxes'.",
+   "watch": "Off by default and only from when it's turned on; no backfill. Volume is high, so filter by app ID first."
+  },
+  "idp-federated": {
+   "family": "Identity",
+   "name": "Federated IdP authentication log (third-party identity provider)",
+   "where": "The IdP's own admin console export (here: GateKeep), or its connector into Sentinel",
+   "table": "Sentinel: custom table or CommonSecurityLog, depending on the connector",
+   "expect": "The logins, MFA prompts, password changes and remembered-device decisions made BEFORE Entra sees anything.",
+   "why": "With a federated domain, the password and MFA happen at the IdP. Entra only sees the result, so the IdP log is where the credential and MFA evidence actually is.",
+   "watch": "Check the export's time zone: IdP exports are often local time with daylight saving. Remembered-device trust at the IdP survives an Entra password reset."
+  },
+  "mfa-sms-gateway": {
+   "family": "Identity",
+   "name": "SMS / voice MFA delivery log",
+   "where": "The MFA or SMS provider's delivery report (IdP admin console or telecom gateway portal)",
+   "table": "Usually not in Sentinel; exported on request",
+   "expect": "Each code sent: time, destination number, delivery status.",
+   "why": "Two codes delivered to the account owner's own phone minutes apart, during a sign-in from somewhere else, suggests someone typing codes into a relay page.",
+   "watch": "Proves a code was delivered, not who typed it."
+  },
+  "directory-roster": {
+   "family": "Identity",
+   "name": "Directory / HR account export",
+   "where": "Entra admin center > Users > Download users, or the HR system",
+   "table": "Sentinel: IdentityInfo (with UEBA)",
+   "expect": "Account attributes: status, department, last sign-in, password age, registered methods.",
+   "why": "Context for 'is this account normal': dormant accounts, expired passwords and missing MFA are what attackers pick.",
+   "watch": "A snapshot from export time, not history."
+  },
+  "app-signin-summary": {
+   "family": "Identity",
+   "name": "Enterprise application sign-in summary",
+   "where": "Entra admin center > Enterprise applications > (app) > Sign-in logs / Usage & insights",
+   "table": "Sentinel: SigninLogs summarised by AppDisplayName",
+   "expect": "Which apps the tenant's users sign in to, and how often.",
+   "why": "Tells you whether an app in a sign-in is everyday traffic or something nobody normally uses.",
+   "watch": "A summary: go back to the sign-in rows for anything specific."
+  },
+  "risk-report": {
+   "family": "Identity",
+   "name": "Scheduled hunt or risk report",
+   "where": "A workbook, Identity Protection report or a scheduled hunting query someone exported",
+   "table": "Derived from SigninLogs / AADUserRiskEvents",
+   "expect": "Someone else's summary: accounts and the reason they were flagged.",
+   "why": "It's how the ticket started. Read it to know the claim, then test the claim against raw sign-ins.",
+   "watch": "A report is a lead, not evidence. Its logic can be wrong (for example, counting Microsoft backend IPs as a country)."
+  },
+  "email-events": {
+   "family": "Email & collaboration",
+   "name": "Defender for Office 365 email events",
+   "where": "Defender portal > Hunting > Advanced hunting (or Explorer / Threat Explorer)",
+   "table": "Defender XDR: EmailEvents (+ EmailAttachmentInfo, EmailPostDeliveryEvents)",
+   "expect": "Each message: sender, recipients, subject, sending IP, authentication results (SPF/DKIM/DMARC), delivery action.",
+   "why": "Who received the same message, where it came from, and whether it was delivered, junked or removed later.",
+   "watch": "Subject and sender are attacker-controlled text. Authentication 'pass' only means the sending domain vouched for it, not that it's safe."
+  },
+  "email-urls": {
+   "family": "Email & collaboration",
+   "name": "URLs in email",
+   "where": "Defender portal > Advanced hunting",
+   "table": "Defender XDR: EmailUrlInfo",
+   "expect": "Every URL found in each message, joined to EmailEvents by NetworkMessageId.",
+   "why": "Find every recipient of a link, and every message carrying the same domain.",
+   "watch": "Lists URLs present in mail, not clicks."
+  },
+  "url-clicks": {
+   "family": "Email & collaboration",
+   "name": "Safe Links click events",
+   "where": "Defender portal > Advanced hunting",
+   "table": "Defender XDR: UrlClickEvents",
+   "expect": "Who clicked which wrapped link, when, from what IP, and whether Safe Links allowed or blocked it.",
+   "why": "Turns 'they received it' into 'they clicked it'.",
+   "watch": "Only Safe Links-wrapped clicks appear; a URL copied out of the message by hand doesn't."
+  },
+  "unified-audit": {
+   "family": "Email & collaboration",
+   "name": "Microsoft Purview unified audit log",
+   "where": "Purview portal > Audit > Search (or the Office 365 Management API)",
+   "table": "Sentinel: OfficeActivity; Defender XDR: CloudAppEvents",
+   "expect": "What users and admins did in Exchange, SharePoint, OneDrive and Teams: inbox rules, mailbox access, file downloads, sharing links, sync activity.",
+   "why": "The place to prove actions after sign-in: a new inbox rule, mail read (MailItemsAccessed), files downloaded or synced, sharing links created.",
+   "watch": "Events can arrive minutes to hours late. Some operations (e.g. MailItemsAccessed) depend on licence or audit settings. Retention depends on licence (about 180 days on standard audit)."
+  },
+  "cloud-app-events": {
+   "family": "Email & collaboration",
+   "name": "Defender for Cloud Apps activity and alerts",
+   "where": "Defender portal > Cloud apps > Activity log; alerts in Incidents & alerts",
+   "table": "Defender XDR: CloudAppEvents, AlertInfo / AlertEvidence",
+   "expect": "Normalised activity across connected SaaS apps plus policy alerts such as 'mass download by a single user'.",
+   "why": "Its anomaly alerts often open the ticket; the activity rows let you check the alert's maths.",
+   "watch": "Alert thresholds don't know that a new laptop's first sync downloads everything."
+  },
+  "mde-process": {
+   "family": "Endpoint",
+   "name": "Defender for Endpoint: process events",
+   "where": "Defender portal > Hunting > Advanced hunting (or the device timeline)",
+   "table": "Defender XDR: DeviceProcessEvents",
+   "expect": "Every process start: command line, parent process, account, file hash, integrity level.",
+   "why": "What actually ran, and what launched it. The parent→child chain separates a user double-clicking from a script dropping and running a payload.",
+   "watch": "About 30 days in advanced hunting. Command lines can be obfuscated: decode before judging."
+  },
+  "mde-network": {
+   "family": "Endpoint",
+   "name": "Defender for Endpoint: network events",
+   "where": "Defender portal > Advanced hunting",
+   "table": "Defender XDR: DeviceNetworkEvents",
+   "expect": "Outbound and inbound connections per process: remote IP, port, URL where known.",
+   "why": "Which process talked to which address: ties a suspicious binary to its callback.",
+   "watch": "Not every connection is logged (sampling/deduplication); absence isn't proof."
+  },
+  "mde-file": {
+   "family": "Endpoint",
+   "name": "Defender for Endpoint: file events",
+   "where": "Defender portal > Advanced hunting",
+   "table": "Defender XDR: DeviceFileEvents",
+   "expect": "File creation, modification, renaming and deletion, with hash and the process that did it.",
+   "why": "Where a payload landed and what wrote it; the hash pivots into enrichment.",
+   "watch": "Not every file write is recorded; focus is on executables and interesting locations."
+  },
+  "mde-registry": {
+   "family": "Endpoint",
+   "name": "Defender for Endpoint: registry events",
+   "where": "Defender portal > Advanced hunting",
+   "table": "Defender XDR: DeviceRegistryEvents",
+   "expect": "Registry key and value changes with the process responsible.",
+   "why": "Persistence: Run keys, services, scheduled-task artefacts.",
+   "watch": "Noisy on installers and updates; compare against a known-good deployment."
+  },
+  "mde-device-events": {
+   "family": "Endpoint",
+   "name": "Defender for Endpoint: other device events",
+   "where": "Defender portal > Advanced hunting",
+   "table": "Defender XDR: DeviceEvents",
+   "expect": "Security-relevant events that don't fit elsewhere: AMSI/script detections, exploit protection, Defender antivirus actions, PowerShell commands, named-pipe events.",
+   "why": "Often holds the detection itself and what the antivirus did about it.",
+   "watch": "ActionType decides the meaning of each row; filter on it."
+  },
+  "powershell-scriptblock": {
+   "family": "Endpoint",
+   "name": "PowerShell script block logging (event 4104)",
+   "where": "On the host: Microsoft-Windows-PowerShell/Operational; collected by Azure Monitor Agent",
+   "table": "Sentinel: Event (or WindowsEvent) filtered to EventID 4104",
+   "expect": "The script text PowerShell actually ran, after de-obfuscation, split into blocks for long scripts.",
+   "why": "Reads the payload's real logic even when the command line was encoded.",
+   "watch": "Must be enabled by policy before the incident. Long scripts span several events; reassemble by ScriptBlockId."
+  },
+  "sysmon": {
+   "family": "Endpoint",
+   "name": "Sysmon (System Monitor) events",
+   "where": "On the host: Microsoft-Windows-Sysmon/Operational; collected by Azure Monitor Agent",
+   "table": "Sentinel: Event / SysmonEvent parser (ASim)",
+   "expect": "Process creation (1), network connection (3), file create (11) and more, by configuration.",
+   "why": "Endpoint truth on servers that don't run full EDR, or where the EDR data isn't available.",
+   "watch": "Only logs what its config file asks for. Check the config before you treat a missing event as 'didn't happen'."
+  },
+  "defender-incident": {
+   "family": "Endpoint",
+   "name": "Defender XDR incident / alert export",
+   "where": "Defender portal > Investigation & response > Incidents & alerts",
+   "table": "Defender XDR: AlertInfo, AlertEvidence; Sentinel: SecurityIncident, SecurityAlert",
+   "expect": "The correlated incident: alerts, entities, severity, the detection's own story and evidence list.",
+   "why": "It's how the ticket started. Read the claim and the evidence it cites, then verify in raw tables.",
+   "watch": "The incident title is the detection's hypothesis. Correlation can glue unrelated alerts together."
+  },
+  "iis-logs": {
+   "family": "Servers & web apps",
+   "name": "IIS web server logs (W3C)",
+   "where": "On the server: C:\\inetpub\\logs\\LogFiles\\W3SVC<n>\\; collected by Azure Monitor Agent",
+   "table": "Sentinel: W3CIISLog",
+   "expect": "Every HTTP request: time (UTC), client IP, method, path, query string, status, user agent, bytes, time taken.",
+   "why": "The web app's own record of what a visitor asked for and got back. Uploads, web shell calls and data pulls are all requests.",
+   "watch": "Times are UTC. The #Fields header can differ between files; read it per file. POST bodies are not logged. Behind a proxy or CDN the client IP may be the proxy."
+  },
+  "linux-web-logs": {
+   "family": "Servers & web apps",
+   "name": "Linux web server access log (Apache / nginx)",
+   "where": "On the server: /var/log/apache2/ or /var/log/nginx/; collected by Azure Monitor Agent (custom logs / Syslog)",
+   "table": "Sentinel: custom table (e.g. via a DCR) or Syslog",
+   "expect": "Combined log format: client IP, time with offset, request line, status, bytes, referrer, user agent.",
+   "why": "Same questions as IIS logs, for Linux-hosted apps.",
+   "watch": "The timestamp carries its own UTC offset; normalise before comparing with other sources."
+  },
+  "app-auth-log": {
+   "family": "Servers & web apps",
+   "name": "Application authentication log",
+   "where": "The application's own log (file, database or its admin page)",
+   "table": "Usually custom; sometimes forwarded to Sentinel",
+   "expect": "Logins to the app itself: account, result, source IP, session events.",
+   "why": "Shows whether stolen or guessed credentials worked inside the app, which no Microsoft log can see.",
+   "watch": "Format is whatever the developers chose; confirm field meanings with them."
+  },
+  "file-inventory": {
+   "family": "Servers & web apps",
+   "name": "File listing / integrity snapshot",
+   "where": "Taken on the server by the admins (dir / find listing, FIM tool output)",
+   "table": "Not in Sentinel unless FIM forwards it",
+   "expect": "Files present at one moment, with sizes and times.",
+   "why": "Shows what was planted and where, to match against the requests that wrote or fetched it.",
+   "watch": "File times can be changed (timestomping); trust the web and process logs for when."
+  },
+  "app-service-http": {
+   "family": "Servers & web apps",
+   "name": "Azure App Service HTTP logs",
+   "where": "Azure portal > App Service > Diagnostic settings > AppServiceHTTPLogs (send to Log Analytics)",
+   "table": "Sentinel / Log Analytics: AppServiceHTTPLogs",
+   "expect": "Requests to the app: time, client IP, method, URI, status, user agent, bytes, time taken.",
+   "why": "The App Service equivalent of IIS logs: what was requested from the site.",
+   "watch": "Only exists if diagnostic settings were turned on before the incident. Behind Front Door the client IP may be Front Door's; read the forwarded headers."
+  },
+  "app-service-files": {
+   "family": "Servers & web apps",
+   "name": "Azure App Service file change audit",
+   "where": "Azure portal > App Service > Diagnostic settings > AppServiceFileAuditLogs",
+   "table": "Sentinel / Log Analytics: AppServiceFileAuditLogs",
+   "expect": "Files created, changed or deleted in the site's content, with time and operation.",
+   "why": "The fastest way to find a planted file in the web root and when it appeared.",
+   "watch": "Not available on every plan or OS and must be enabled first; check before relying on its absence."
+  },
+  "app-service-console": {
+   "family": "Servers & web apps",
+   "name": "Azure App Service console and platform logs",
+   "where": "Azure portal > App Service > Diagnostic settings > AppServiceConsoleLogs / AppServicePlatformLogs",
+   "table": "Sentinel / Log Analytics: AppServiceConsoleLogs, AppServicePlatformLogs",
+   "expect": "What the app and its container wrote to stdout/stderr, plus platform events (restarts, deployments).",
+   "why": "Application errors around an exploit, plugin installs and PHP warnings often land here.",
+   "watch": "Content depends on what the app logs; WordPress logs little unless configured."
+  },
+  "waf-logs": {
+   "family": "Servers & web apps",
+   "name": "Web application firewall logs (Front Door / Application Gateway)",
+   "where": "Azure portal > Front Door or Application Gateway > Diagnostic settings",
+   "table": "Sentinel: AzureDiagnostics (FrontDoorWebApplicationFirewallLog / ApplicationGatewayFirewallLog) or the resource-specific tables",
+   "expect": "Requests the WAF matched: rule ID, action (log/block), client IP, URI, matched data.",
+   "why": "Shows exploitation attempts the WAF saw and whether it blocked them or only logged them.",
+   "watch": "Detection mode logs but blocks nothing. A WAF 'match' is a pattern hit, not proof of compromise."
+  },
+  "mysql-audit": {
+   "family": "Servers & web apps",
+   "name": "Azure Database for MySQL audit log",
+   "where": "Azure portal > MySQL flexible server > Server parameters (audit_log_enabled) + Diagnostic settings",
+   "table": "Sentinel / Log Analytics: AzureDiagnostics (MySqlAuditLogs)",
+   "expect": "Connections and queries by event class: user, host, query text, time.",
+   "why": "Shows what the app (or someone with its credentials) did to the database: new admin users, option changes, dumps.",
+   "watch": "Off by default; event classes must be chosen. Queries from the web app all use the app's DB account."
+  },
+  "firewall-traffic": {
+   "family": "Network",
+   "name": "Firewall traffic log",
+   "where": "The firewall's log export (here: FortiGate), forwarded via the CEF/Syslog connector",
+   "table": "Sentinel: CommonSecurityLog",
+   "expect": "Allowed and denied sessions: source, destination, ports, bytes each way, policy.",
+   "why": "Did data leave, how much, and to where; did the edge block the connection?",
+   "watch": "Session logs are written at session end; long sessions appear late. Bytes are approximate."
+  },
+  "firewall-vpn": {
+   "family": "Network",
+   "name": "Firewall VPN / portal log",
+   "where": "The firewall's VPN event log, forwarded via CEF/Syslog",
+   "table": "Sentinel: CommonSecurityLog",
+   "expect": "VPN portal logins: user, source IP, result, reason.",
+   "why": "Password attacks against the VPN, and successful remote access, show up here.",
+   "watch": "Failure reasons differ between versions; read the vendor's field meanings."
+  },
+  "dns-queries": {
+   "family": "Network",
+   "name": "DNS query log",
+   "where": "Windows DNS server analytic log via Azure Monitor Agent, or Defender DNS events",
+   "table": "Sentinel: DnsEvents / ASimDnsActivityLogs; Defender XDR: DeviceNetworkEvents (partly)",
+   "expect": "Which client asked for which name, and the answer.",
+   "why": "Finds every host that looked up a bad domain, even if the connection never happened.",
+   "watch": "DNS over HTTPS bypasses the internal resolver entirely; absence here proves little."
+  },
+  "azure-activity": {
+   "family": "Azure & cloud apps",
+   "name": "Azure activity log (control plane)",
+   "where": "Azure portal > Monitor > Activity log",
+   "table": "Sentinel: AzureActivity",
+   "expect": "Management operations on Azure resources: who created, changed or deleted what, from which IP.",
+   "why": "Answers 'did someone change the cloud resource itself': app settings, deployments, firewall rules, keys.",
+   "watch": "Covers management actions, not what happens inside the app or VM. Retention 90 days unless exported."
+  },
+  "defender-cloud-alerts": {
+   "family": "Azure & cloud apps",
+   "name": "Microsoft Defender for Cloud alerts",
+   "where": "Azure portal > Microsoft Defender for Cloud > Security alerts (also in the Defender portal)",
+   "table": "Sentinel: SecurityAlert (ProductName = Azure Security Center / Defender for Cloud)",
+   "expect": "Detections on Azure resources (for example suspicious PHP execution or web shell activity on App Service), with the entities and evidence the detector used.",
+   "why": "Often the first signal for cloud-hosted apps; tells you which resource and time to look at.",
+   "watch": "Depends on the relevant Defender plan being enabled. An alert is a hypothesis; verify in raw logs."
+  },
+  "intune-devices": {
+   "family": "Azure & cloud apps",
+   "name": "Intune device inventory",
+   "where": "Intune admin center > Devices > All devices (export)",
+   "table": "Sentinel: IntuneDevices (via diagnostic settings)",
+   "expect": "Managed devices: owner, model, OS, enrolment date, compliance state.",
+   "why": "Is the device in the logs a known company laptop, and how new is it?",
+   "watch": "Only managed devices appear; a personal device's absence is itself a finding to check."
+  },
+  "team-notes": {
+   "family": "Context",
+   "name": "Notes from the people involved",
+   "where": "The ticket thread, an email, a chat with the app owner",
+   "table": "n/a",
+   "expect": "What the owners know: planned tests, known IPs, changes, what they already did.",
+   "why": "Context no log has: authorised work, maintenance windows, who is who.",
+   "watch": "Human statements can be wrong or out of date; confirm each one in the logs."
+  },
+  "tier1-enrichment": {
+   "family": "Context",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "where": "The analyst's lookups in reputation services, saved to the ticket",
+   "table": "Sentinel: ThreatIntelligenceIndicator for matched indicators; the rest lives in the ticket",
+   "expect": "What outside services said about the addresses, domains, URLs and files in the ticket.",
+   "why": "Background on infrastructure: hosting provider, age of a domain, how noisy an address is.",
+   "watch": "Reputation describes the address, not your incident. New attacker infrastructure is often clean; shared infrastructure is often noisy."
+  },
+  "artifacts": {
+   "family": "Context",
+   "name": "Original artefacts (emails, documents, letters)",
+   "where": "Collected from the mailbox or the reporter, saved to the ticket",
+   "table": "n/a",
+   "expect": "The actual message or file, as received.",
+   "why": "Headers, links and attachments as they were, not a summary.",
+   "watch": "Hostile content. Inspect as text or with a parser; never open links or render active content."
+  }
+ }
+}

@@ -1,0 +1,27 @@
+{
+  "IncidentId": 41733,
+  "Title": "Possible adversary-in-the-middle (AiTM) attack detected",
+  "Severity": "High",
+  "Status": "Active",
+  "FirstActivity": "2026-03-06T02:00:00.991Z",
+  "LastActivity": "2026-03-13T09:47:00.238Z",
+  "Entities": [
+    {
+      "Type": "Account",
+      "Upn": "silas.winterbourne@harborview.example"
+    },
+    {
+      "Type": "CloudApplication",
+      "Name": "Microsoft Azure CLI",
+      "Note": "suspicious cloud app"
+    },
+    {
+      "Type": "Ip",
+      "Address": "198.18.73.144"
+    },
+    {
+      "Type": "Ip",
+      "Address": "198.18.143.4"
+    }
+  ]
+}

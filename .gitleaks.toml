@@ -1,0 +1,14 @@
+# Secret-scanning config for this repository (picked up automatically by gitleaks). Default rules apply.
+[extend]
+useDefault = true
+
+# Synthetic Entra service-principal sign-in rows carry two identifiers that trip the generic-api-key rule:
+# - UniqueTokenIdentifier, a per-token GUID the logs use to join sign-ins to Graph activity;
+# - ServicePrincipalCredentialThumbprint, the SHA-1 thumbprint of a certificate, which is public by design.
+# Neither is a credential, and every value is generated. Only these exact field shapes are allowed; every
+# other rule still applies to them.
+[allowlist]
+description = "synthetic token GUIDs and certificate thumbprints in generated sign-in logs"
+regexTarget = "match"
+regexes = ['''UniqueTokenIdentifier"\s*:\s*"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}"''',
+           '''ServicePrincipalCredentialThumbprint"\s*:\s*"[0-9A-F]{40}"''']

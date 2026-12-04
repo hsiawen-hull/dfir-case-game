@@ -1,0 +1,306 @@
+ip,asn,as_name,country,city,type,note
+198.18.0.1,13335,CLOUDFLARENET,US,,service,public DNS resolver (also DNS-over-HTTPS)
+10.20.0.15,0,internal,,,enterprise,configuration-management distribution point
+198.18.96.175,136787,TEFINCOM S.A.,SG,,hosting,
+198.18.97.89,62468,VpsQuan L.L.C.,VN,,hosting,
+198.18.98.34,141995,VpsQuan L.L.C.,HK,,vpn,
+198.18.99.30,62468,VpsQuan L.L.C.,SG,,vpn,
+198.18.100.243,62468,VpsQuan L.L.C.,US,,hosting,
+198.18.101.116,136787,VpsQuan L.L.C.,US,,vpn,
+198.18.95.37,24432,BTCL-AS,BD,Dhaka,residential,
+198.18.102.177,13335,CLOUDFLARENET,US,,hosting,CDN front (many sites)
+198.18.103.191,14061,DIGITALOCEAN-ASN,US,"North Bergen, NJ",hosting,cloud VPS
+198.18.111.110,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.113.33,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.112.156,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.114.207,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.116.169,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.115.225,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.117.16,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.118.13,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.120.55,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.119.152,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.121.171,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.122.160,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.123.211,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.124.212,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.105.90,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.106.51,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.107.115,701,UUNET (Verizon),US,"Stockton, CA",residential,
+198.18.108.127,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.109.89,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.110.188,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.104.27,701,UUNET (Verizon),US,"Sacramento, CA",residential,
+198.18.125.209,45899,VNPT-AS-VN,VN,Hanoi,residential,
+198.18.126.40,24560,Bharti Airtel Ltd.,IN,Delhi,residential,
+198.18.127.71,14593,SPACEX-STARLINK,US,"Bayview, CA",satellite,satellite ISP (CGNAT pool)
+198.18.1.12,8068,MICROSOFT-CORP-MSN-AS-BLOCK,US,,service,OneDrive / skyapi.live.net
+198.18.128.119,204428,Tamatiya EOOD,BG,,hosting,internet-wide scanner
+198.18.128.50,211298,Driftnet Ltd,LT,,hosting,internet-wide scanner
+198.18.128.7,211298,SS-Net,BG,,hosting,internet-wide scanner
+198.18.130.67,15169,GOOGLE,US,,service,fonts.gstatic.com
+198.18.129.206,15169,GOOGLE,US,,service,www.youtube.com
+198.18.131.115,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.132.228,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.133.184,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.134.183,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.135.152,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.136.3,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.137.131,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.137.215,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.138.145,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.139.115,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.140.110,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.140.77,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.141.224,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.142.121,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.143.4,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.144.181,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.145.5,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.146.176,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.147.201,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.148.175,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.148.180,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.149.160,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.150.17,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.151.11,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.152.158,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.153.196,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.154.100,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.154.26,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.154.86,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.155.137,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.156.136,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.157.176,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.158.247,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.159.34,9009,M247 Europe SRL,NL,Amsterdam,vpn,consumer VPN exit (shared)
+198.18.160.38,9009,M247 Europe SRL,GB,London,hosting,commercial hosting / VPN exit range
+198.18.164.40,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Azure Front Door backend (service tag AzureFrontDoor.Backend)
+198.18.161.71,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Azure Front Door backend (service tag AzureFrontDoor.Backend)
+198.18.162.204,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Azure Front Door backend (service tag AzureFrontDoor.Backend)
+198.18.163.15,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Azure Front Door backend (service tag AzureFrontDoor.Backend)
+198.18.166.61,9009,M247 Europe SRL,US,"Dallas, TX",vpn,consumer VPN exit (shared)
+198.18.165.14,9009,M247 Europe SRL,US,"Dallas, TX",vpn,consumer VPN exit (shared by many customers)
+198.18.171.30,136787,VpsQuan L.L.C.,US,,vpn,
+198.18.172.32,62468,VpsQuan L.L.C.,HK,,vpn,
+198.18.173.167,62468,Contabo Asia,HK,,hosting,
+198.18.174.112,62468,Contabo Asia,VN,,vpn,
+198.18.175.176,62468,VpsQuan L.L.C.,US,,hosting,
+198.18.176.198,141995,VpsQuan L.L.C.,SG,,hosting,
+198.18.168.131,62468,Contabo Asia,SG,,vpn,
+198.18.167.111,62468,Contabo Asia,VN,,hosting,
+198.18.169.237,141995,TEFINCOM S.A.,SG,,hosting,
+198.18.170.41,136787,TEFINCOM S.A.,US,"Ashburn, VA",vpn,commercial VPN exit (shared by many customers)
+198.18.177.214,14061,DIGITALOCEAN-ASN,US,"North Bergen, NJ",hosting,cloud VPS
+198.18.178.53,46606,UNIFIEDLAYER-AS-1,US,"Provo, UT",hosting,shared web hosting
+198.18.179.201,19318,IS-AS-1,US,"Secaucus, NJ",hosting,hosting provider
+198.18.189.140,14061,DIGITALOCEAN-ASN,DE,Frankfurt,hosting,
+198.18.180.30,11377,SENDGRID,US,,hosting,transactional mail sender
+198.18.185.191,14061,DIGITALOCEAN-ASN,US,"Santa Clara, CA",hosting,
+198.18.186.154,14061,DIGITALOCEAN-ASN,US,"Clifton, NJ",hosting,
+198.18.187.234,14061,DIGITALOCEAN-ASN,US,"Santa Clara, CA",hosting,
+198.18.188.106,14061,DIGITALOCEAN-ASN,US,"Clifton, NJ",hosting,
+198.18.181.238,14061,DIGITALOCEAN-ASN,US,"Santa Clara, CA",hosting,
+198.18.182.103,14061,DIGITALOCEAN-ASN,US,"Clifton, NJ",hosting,
+198.18.183.217,14061,DIGITALOCEAN-ASN,US,"Santa Clara, CA",hosting,
+198.18.184.131,14061,DIGITALOCEAN-ASN,US,"Clifton, NJ",hosting,
+198.18.207.39,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.207.63,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.207.70,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.208.117,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.208.90,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.209.57,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.210.112,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.210.34,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.211.139,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.212.47,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.213.2,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.213.55,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.214.192,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.215.105,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.216.212,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.192.192,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.217.138,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.218.178,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.219.175,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.219.65,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.220.207,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.221.193,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.222.252,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.223.175,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.224.90,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.225.187,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.226.63,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.227.134,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.228.220,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.229.40,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.230.149,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.231.249,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.232.59,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.190.16,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.233.163,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.234.62,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.193.119,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.235.160,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.235.164,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.235.252,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.235.59,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.236.108,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.237.9,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.238.248,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.239.232,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.240.130,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.240.139,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.240.75,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.241.10,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.194.151,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.194.169,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.195.6,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.196.178,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.197.112,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.198.238,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.191.146,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.191.240,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.199.88,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.200.48,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.201.36,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.202.118,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.202.6,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.203.118,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.204.128,21928,T-MOBILE-AS21928,US,"Daly City, CA",mobile,
+198.18.205.217,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.206.244,21928,T-MOBILE-AS21928,US,,mobile,
+198.18.246.133,54113,FASTLY,US,,service,"objects.githubusercontent.com (GitHub release storage, shared CDN)"
+198.18.247.57,49981,WORLDSTREAM,NL,Amsterdam,hosting,hosting provider
+198.18.242.157,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.242.185,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.242.218,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.243.177,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.243.198,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.243.59,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.243.60,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.244.196,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.244.52,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.158,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.186,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.198,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.20,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.222,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.55,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.245.95,39351,31173 Services AB,DK,Copenhagen,vpn,consumer VPN exit (shared)
+198.18.248.77,28403,RadioMovil Dipsa (Telcel),MX,Mexico City,mobile,
+198.18.249.199,1101,SURF B.V.,NL,Amsterdam,tor,Tor exit relay
+198.18.250.22,59711,HZ Hosting Ltd,NL,Amsterdam,hosting,
+198.18.251.44,14303,ROCKETSCIENCE (newsletter platform),US,"Atlanta, GA",hosting,bulk newsletter sender
+198.18.252.18,393402,HARBORVIEW-NET,US,"Bayview, CA",enterprise,Harborview Institute main-site egress
+198.18.252.19,393402,HARBORVIEW-NET,US,"Bayview, CA",enterprise,Harborview Institute main-site egress (secondary)
+198.18.252.30,393402,HARBORVIEW-NET,US,"Bayview, CA",enterprise,directory sync server egress
+198.18.253.16,393402,HARBORVIEW-NET,US,"Bayview, CA",enterprise,public web servers
+198.18.253.17,393402,HARBORVIEW-NET,US,"Bayview, CA",enterprise,learnhub.harborview.example
+198.18.253.40,393402,HARBORVIEW-NET,US,"Bayview, CA",enterprise,remote-access VPN portal
+198.18.2.147,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,"Des Moines, IA",hosting,public cloud tenant address (any customer)
+198.18.3.70,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Microsoft service backend
+198.18.4.212,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Azure App Service outbound address (app-hv-news-prod)
+198.18.5.9,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Azure App Service outbound address (app-hv-news-prod)
+198.18.254.200,8068,MICROSOFT-CORP-MSN-AS-BLOCK,US,,service,www.bing.com
+198.18.255.224,14907,WIKIMEDIA,US,"Ashburn, VA",service,en.wikipedia.org
+198.19.0.47,15169,GOOGLE,US,,hosting,consumer webmail sender
+2001:db8:806:1f2::7,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Exchange Online backend
+198.18.6.201,396982,GOOGLE-CLOUD-PLATFORM,US,"Kansas City, MO",hosting,sendwave-transfer.net mail sender (file-transfer service)
+198.18.10.217,136787,TEFINCOM S.A.,SG,,hosting,
+198.18.7.207,62468,VpsQuan L.L.C.,US,,vpn,
+198.18.8.137,141995,VpsQuan L.L.C.,VN,,hosting,
+198.18.9.107,62468,TEFINCOM S.A.,VN,,vpn,
+198.18.11.120,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,crawler,bingbot
+198.18.11.18,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,crawler,bingbot
+198.18.11.181,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,crawler,bingbot
+198.18.11.195,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,crawler,bingbot
+198.18.15.161,141995,Contabo Asia,VN,,hosting,
+198.18.16.246,141995,VpsQuan L.L.C.,VN,,vpn,
+198.18.14.230,62468,TEFINCOM S.A.,HK,,vpn,
+198.18.17.88,210644,AEZA INTERNATIONAL LTD,DE,Frankfurt am Main,hosting,VPS hosting provider
+198.18.18.83,210644,AEZA INTERNATIONAL LTD,NL,Amsterdam,hosting,
+198.18.12.120,53667,PONYNET (FranTech Solutions),US,"Las Vegas, NV",hosting,
+198.18.13.84,399629,BLNWX,US,"Seattle, WA",hosting,VPS hosting provider
+198.18.19.208,5650,FRONTIER-FRTR,US,"Dallas, TX",residential,
+198.18.20.34,7922,COMCAST-7922,US,"Sacramento, CA",enterprise,"Lanternwick Digital (web agency) office, static business line"
+198.18.22.84,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,microsoft,Microsoft service backend
+198.18.23.132,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,service,teams.microsoft.com
+198.18.21.18,8075,MICROSOFT-CORP-MSN-AS-BLOCK,US,,service,outlook.office.com
+198.18.25.135,14061,DIGITALOCEAN-ASN,US,"Santa Clara, CA",hosting,
+198.18.26.59,14061,DIGITALOCEAN-ASN,US,"Clifton, NJ",hosting,
+198.18.24.52,29802,HVC-AS,US,"Chicago, IL",hosting,
+198.18.27.174,15169,GOOGLE,US,,crawler,Googlebot
+198.18.27.223,15169,GOOGLE,US,,crawler,Googlebot
+198.18.27.242,15169,GOOGLE,US,,crawler,Googlebot
+198.18.27.5,15169,GOOGLE,US,,crawler,Googlebot
+198.18.36.30,7922,COMCAST-7922,US,"Hayward, CA",residential,
+198.18.37.97,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.38.120,7922,COMCAST-7922,US,"Hayward, CA",residential,
+198.18.39.142,7922,COMCAST-7922,US,"Hayward, CA",residential,
+198.18.40.10,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.41.212,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.42.56,7922,COMCAST-7922,US,"San Jose, CA",residential,
+198.18.43.70,7922,COMCAST-7922,US,"San Jose, CA",residential,
+198.18.44.104,7922,COMCAST-7922,US,"Hayward, CA",residential,
+198.18.45.168,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.29.113,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.30.55,7922,COMCAST-7922,US,"Fremont, CA",residential,
+198.18.31.209,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.33.40,7922,COMCAST-7922,US,"Fremont, CA",residential,
+198.18.34.204,7922,COMCAST-7922,US,"Hayward, CA",residential,
+198.18.32.19,7922,COMCAST-7922,US,"Oakland, CA",residential,
+198.18.28.41,7922,COMCAST-7922,US,"Fremont, CA",residential,
+198.18.35.75,7922,COMCAST-7922,US,"San Jose, CA",residential,
+198.18.53.133,20001,TWC-20001-PACWEST,US,"Bayview, CA",residential,
+198.18.47.111,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.54.195,20001,TWC-20001-PACWEST,US,"Bayview, CA",residential,
+198.18.55.215,20001,TWC-20001-PACWEST,US,"Petaluma, CA",residential,
+198.18.56.164,20001,TWC-20001-PACWEST,US,"Bayview, CA",residential,
+198.18.57.143,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.58.48,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.59.197,20001,TWC-20001-PACWEST,US,"Petaluma, CA",residential,
+198.18.60.37,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.48.6,20001,TWC-20001-PACWEST,US,"Petaluma, CA",residential,
+198.18.61.225,20001,TWC-20001-PACWEST,US,"Petaluma, CA",residential,
+198.18.62.251,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.46.98,20001,TWC-20001-PACWEST,US,"Bayview, CA",residential,
+198.18.49.247,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.50.16,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.51.176,20001,TWC-20001-PACWEST,US,"Vallejo, CA",residential,
+198.18.52.30,20001,TWC-20001-PACWEST,US,"Bayview, CA",residential,web team lead's home connection (on file)
+198.18.63.192,50360,SS-Net,LT,,hosting,internet-wide scanner
+198.18.64.112,204428,Driftnet Ltd,BG,,hosting,internet-wide scanner
+198.18.64.180,50360,Driftnet Ltd,LT,,hosting,internet-wide scanner
+198.18.64.232,50360,Tamatiya EOOD,GB,,hosting,internet-wide scanner
+198.18.64.79,204428,Driftnet Ltd,GB,,hosting,internet-wide scanner
+198.18.65.115,394711,LIMENET,NL,Amsterdam,hosting,
+198.18.66.57,208046,SCANWORLD-NET,NL,Amsterdam,hosting,"mass internet scanner, repetitive probes"
+198.18.75.101,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.76.160,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.77.186,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.78.43,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.79.128,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.80.104,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.81.50,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.82.207,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.83.6,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.84.214,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.85.178,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.86.221,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.87.13,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.88.91,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.89.61,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.90.125,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.91.105,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.92.228,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.93.205,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.94.112,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.67.145,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.68.2,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.69.214,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.70.228,7018,ATT-INTERNET4,US,"Richmond, CA",residential,
+198.18.71.198,7018,ATT-INTERNET4,US,"Concord, CA",residential,
+198.18.72.29,7018,ATT-INTERNET4,US,"Walnut Creek, CA",residential,
+198.18.73.144,7018,ATT-INTERNET4,US,"Houston, TX",residential,
+198.18.74.27,7018,ATT-INTERNET4,US,"Richmond, CA",residential,

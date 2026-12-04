@@ -1,0 +1,66 @@
+{
+ "ticket": "HV-2603-0181",
+ "folder": "tickets/HV-2603-0181_unexpected-aspx-files-on-web-server",
+ "title": "Odd .aspx files in the facilities-request app's attachments folder",
+ "sources": [
+  {
+   "id": "team-notes",
+   "name": "Notes from the people involved",
+   "files": [
+    "logs/notes-from-web-team.md"
+   ],
+   "here": "What the web team told us: how attachments are stored, the team lead's home address, the weekly scan, when the firewall team cut internet access, and what they found."
+  },
+  {
+   "id": "iis-logs",
+   "name": "IIS web server logs (W3C)",
+   "files": [
+    "logs/frapp-01/iis/u_ex260310.log",
+    "logs/frapp-01/iis/u_ex260311.log",
+    "logs/frapp-01/iis/u_ex260312.log",
+    "logs/frapp-01/iis/u_ex210501.log"
+   ],
+   "here": "FRAPP-01 IIS logs for 03-10, 03-11 and 03-12 (about 2,500 requests, UTC), plus one 2021 file the team found in the same folder. Read each file's #Fields line; filter on c-ip and cs-uri-stem under /FacReq/Attachments/."
+  },
+  {
+   "id": "sysmon",
+   "name": "Sysmon (System Monitor) events",
+   "files": [
+    "logs/frapp-01/sysmon.jsonl"
+   ],
+   "here": "419 Sysmon events from FRAPP-01, 03-10 to 03-12: process creation (1), network connection (3) and file creation (11). Filter on ParentImage w3wp.exe and on User."
+  },
+  {
+   "id": "app-auth-log",
+   "name": "Application authentication log",
+   "files": [
+    "logs/web-04/app-auth.jsonl"
+   ],
+   "here": "430 sign-in events from the intranet site web-04, 03-10 to 03-13. Filter on source_ip and result."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-12 20:46 UTC: 3 external addresses and 4 user agents. Filter on ticket = HV-2603-0181."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "firewall-traffic",
+   "name": "Firewall traffic log",
+   "why": "The firewall team cut the server's internet access but hasn't exported session logs yet, so there's nothing to confirm what passed before or after 20:41."
+  },
+  {
+   "id": "mde-process",
+   "name": "Defender for Endpoint: process events",
+   "why": "FRAPP-01 isn't onboarded to Defender for Endpoint; Sysmon is the only process telemetry."
+  }
+ ]
+}

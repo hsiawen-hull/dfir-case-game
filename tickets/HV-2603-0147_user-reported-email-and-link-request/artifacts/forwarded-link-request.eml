@@ -1,0 +1,20 @@
+Return-Path: <rowan.ashby.family@mailbox.example>
+Received: from mail-ej1-f47.mailbox.example (198.19.0.47) by mx1.harborview.example with ESMTPS; Thu, 12 Mar 2026 18:31:05 +0000
+Authentication-Results: mx1.harborview.example; spf=pass smtp.mailfrom=mailbox.example; dkim=pass header.d=mailbox.example; dmarc=pass header.from=mailbox.example
+From: Rowan Ashby <rowan.ashby.family@mailbox.example>
+To: rafael.abernathy@harborview.example, priya.ashgrove@harborview.example
+Subject: Free study guides site - could you add a link for learners?
+Date: Thu, 12 Mar 2026 11:31:02 -0700
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+
+Hello,
+
+My nephew put together a free set of study guides while preparing for his own exams, and our family
+helped him turn it into a small website: https://studyharbor-guides.org/
+
+There are no ads and nothing to sign up for. Would you consider adding a link on your learner
+resources page? Happy to answer any questions.
+
+Thank you,
+Rowan Ashby

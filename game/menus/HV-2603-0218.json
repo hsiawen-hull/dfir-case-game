@@ -1,0 +1,56 @@
+{
+ "ticket": "HV-2603-0218",
+ "folder": "tickets/HV-2603-0218_spam-pdfs-in-search-results",
+ "title": "Search results show our forms site hosting \"free streaming\" PDFs",
+ "sources": [
+  {
+   "id": "file-inventory",
+   "name": "File listing / integrity snapshot",
+   "files": [
+    "logs/forms-web/private-files-inventory.csv"
+   ],
+   "here": "76 rows: files in the forms site's private files directory with size, detected type, upload time, whether the file entity is temporary and which submission it belongs to."
+  },
+  {
+   "id": "linux-web-logs",
+   "name": "Linux web server access log (Apache / nginx)",
+   "files": [
+    "logs/forms-web/access.log"
+   ],
+   "here": "3,047 combined-format requests to the forms site, from 02/Mar into late March, times in +0000. Filter on the request line (method, path, query), the referrer and the user agent."
+  },
+  {
+   "id": "app-auth-log",
+   "name": "Application authentication log",
+   "files": [
+    "logs/forms-web/watchdog-summary.md"
+   ],
+   "here": "The site admin's summary of the CMS's own audit log for 03-02 to 03-15: logins, users, modules, configuration, PHP errors, cron and file counts."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/virustotal-file.csv",
+    "../../enrichment/useragent-parse.csv"
+   ],
+   "here": "Tier 1's lookups at 03-15 16:56 UTC: 70 addresses, 3 file hashes and 5 user agents. Filter on ticket = HV-2603-0218."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "app-service-console",
+   "name": "Azure App Service console and platform logs",
+   "why": "The forms site runs on a Linux VM, not App Service; its PHP error log wasn't collected, and the watchdog summary reports no new PHP errors."
+  },
+  {
+   "id": "waf-logs",
+   "name": "Web application firewall logs (Front Door / Application Gateway)",
+   "why": "There's no web application firewall in front of the forms site."
+  }
+ ]
+}

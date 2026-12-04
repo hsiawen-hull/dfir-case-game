@@ -1,0 +1,156 @@
+{
+ "ticket": "HV-2603-0203",
+ "folder": "tickets/HV-2603-0203_possible-token-theft-escalation",
+ "verdict": "Not compromised: the flagged sign-in is the user's own federated login with password and SMS at GateKeep, four seconds earlier.",
+ "summary": "Learner accounts authenticate at GateKeep, so Entra only sees a SAML assertion: every learner sign-in reads single-factor, 'satisfied by claim in the token', saml11, with no MFA method. Those fields can't separate theft from normal use here. GateKeep shows a password + SMS login from the user's home address at 10:14:27 local, which is 17:14:27 UTC once DST is applied.",
+ "timeline": [
+  {
+   "t": "2026-03-02T16:08:55Z",
+   "what": "GateKeep: Password + 2FA (SMS) from on-site 198.18.252.18 (08:08:55 AM PST).",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-02T16:09:00Z",
+   "what": "Entra sign-in five seconds later: single-factor, 'satisfied by claim', saml11, SessionId 0005d650-...",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-08T16:42:56Z",
+   "what": "GateKeep login on the day DST starts: 09:42:56 AM is now UTC-7.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "context"
+  },
+  {
+   "t": "2026-03-08T16:43:00Z",
+   "what": "Matching Entra sign-in, same single-factor pattern.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-09T17:14:27Z",
+   "what": "GateKeep: Password + 2FA (SMS) from home 198.18.88.91 (10:14:27 AM PDT).",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-09T17:14:31Z",
+   "what": "The flagged Entra sign-in to Outlook: single-factor, 'satisfied by claim', unbound, and a new SessionId 000d3c20-...",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "decoy"
+  },
+  {
+   "t": "2026-03-09T17:47:00Z",
+   "what": "The new session refreshes from on-site; same user, same browser.",
+   "source": "entra-signins-noninteractive",
+   "file": "logs/entra-signins-noninteractive.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-09T18:04:56Z",
+   "what": "GateKeep '2FA (Remembered)' from home.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-09T18:05:00Z",
+   "what": "Matching Entra LearnHub sign-in in the same session.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "org"
+  },
+  {
+   "t": "2026-03-15T21:04:00Z",
+   "what": "Last sign-in of the window: still home or on-site only.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "lane": "org"
+  }
+ ],
+ "evidence": [
+  {
+   "claim": "GateKeep records 'Password + 2FA (SMS)' from 198.18.88.91 at 10:14:27 AM local on 03-09.",
+   "source": "idp-federated",
+   "file": "logs/gatekeep-auth.csv",
+   "how": "Filter Username = amoreau41; convert with UTC-7 (DST from 03-08).",
+   "proves": "A fresh, MFA'd login 4 s before the flagged sign-in."
+  },
+  {
+   "claim": "All 60 of the user's Entra rows show singleFactorAuthentication and 'First factor requirement satisfied by claim in the token'; the interactive ones also show saml11.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "how": "Group both logs by AuthenticationRequirement and IncomingTokenType.",
+   "proves": "The escalated fields are a property of federation, not of this event."
+  },
+  {
+   "claim": "Only two SessionIds in two weeks: 0005d650-... until 03-08 and 000d3c20-... from the flagged login onward, from home and on-site only.",
+   "source": "entra-signins-interactive",
+   "file": "logs/entra-signins-interactive.csv",
+   "how": "Group on SessionId and IPAddress.",
+   "proves": "No second device or location shares the session."
+  },
+  {
+   "claim": "198.18.88.91 is a residential line with no abuse reports.",
+   "source": "tier1-enrichment",
+   "file": "../../enrichment/abuseipdb-check.csv",
+   "how": "Filter ticket = HV-2603-0203.",
+   "proves": "Consistent with the user's home."
+  }
+ ],
+ "reasoning": [
+  {
+   "question": "What does the flagged row actually say?",
+   "looked_at": "entra-signins-interactive",
+   "found": "17:14:31, Outlook, single-factor, 'satisfied by claim in the token', saml11, from 198.18.88.91.",
+   "so": "Are those fields unusual for this user? Compare with the rest of the fortnight."
+  },
+  {
+   "question": "Is the pattern unusual?",
+   "looked_at": "entra-signins-noninteractive",
+   "found": "Every row for this user, every day, has the same single-factor/claim pattern.",
+   "so": "The fields describe federation. The identity provider decides it."
+  },
+  {
+   "question": "What did GateKeep see at that moment?",
+   "looked_at": "idp-federated",
+   "found": "10:14:27 AM: Password + 2FA (SMS) from 198.18.88.91.",
+   "so": "Convert with UTC-7 (DST since 03-08): 17:14:27 UTC, 4 s before. A fixed -8 h makes it look missing."
+  },
+  {
+   "question": "Does the session tell a consistent story?",
+   "looked_at": "entra-signins-interactive",
+   "found": "A new SessionId starts at exactly this login and stays on home and on-site addresses.",
+   "so": "No second place or device. Check the address itself."
+  },
+  {
+   "question": "Whose address is 198.18.88.91?",
+   "looked_at": "tier1-enrichment",
+   "found": "Residential, clean, and the user's GateKeep home address since 03-02.",
+   "so": "Normal use. Reply to Tier 1: no action."
+  }
+ ],
+ "decoy": {
+  "what": "The escalation's three fields: single-factor, 'satisfied by claim in the token', unbound token protection.",
+  "why_misleading": "Read alone they look like a replayed token that skipped MFA.",
+  "how_ruled_out": "Every federated learner sign-in carries them; GateKeep shows the user's own password + SMS login 4 s earlier from their home address."
+ },
+ "traps": [
+  "GateKeep is local time and DST started 03-08: subtract 7 hours after that, not 8.",
+  "In a federated tenant, Entra's MFA columns describe the token, not what the user did at the IdP.",
+  "The same 'satisfied by claim' artifact appears in real replay; the test is an IdP login plus a consistent full SessionId."
+ ],
+ "lesson": "For federated users, the identity provider's log decides fresh login versus replay; Entra's single-factor fields can't.",
+ "next_steps": [
+  "Reply to Tier 1: 'Normal federated sign-in; GateKeep shows the user's own password + SMS login from home 4 s earlier. The single-factor/claim/unbound fields appear on every federated sign-in. No action.'",
+  "Don't disable the account.",
+  "Add the GateKeep join (with DST-aware conversion) to the triage runbook for learner sign-ins."
+ ]
+}

@@ -1,0 +1,13 @@
+{"CreationTime":"2026-03-04T15:23:00.305Z","Operation":"MailItemsAccessed","Workload":"OneDrive","UserId":"obelmonte37@learn.harborview.example","ClientIP":"198.18.122.160"}
+{"CreationTime":"2026-03-08T19:43:00.155Z","Operation":"FileAccessed","Workload":"OneDrive","UserId":"obelmonte37@learn.harborview.example","ClientIP":"198.18.122.160"}
+{"CreationTime":"2026-03-08T22:58:00.845Z","Operation":"FileModified","Workload":"Exchange","UserId":"julloa39@learn.harborview.example","ClientIP":"198.18.34.204"}
+{"CreationTime":"2026-03-09T19:16:00.339Z","Operation":"FileModified","Workload":"Exchange","UserId":"obelmonte37@learn.harborview.example","ClientIP":"198.18.122.160"}
+{"CreationTime":"2026-03-09T21:34:00.975Z","Operation":"MailItemsAccessed","Workload":"OneDrive","UserId":"obelmonte37@learn.harborview.example","ClientIP":"198.18.122.160"}
+{"CreationTime":"2026-03-10T15:02:00.980Z","Operation":"MailItemsAccessed","Workload":"OneDrive","UserId":"julloa39@learn.harborview.example","ClientIP":"198.18.34.204"}
+{"CreationTime":"2026-03-11T21:01:00.371Z","Operation":"FileModified","Workload":"Exchange","UserId":"yachterberg36@learn.harborview.example","ClientIP":"198.18.30.55"}
+{"CreationTime":"2026-03-11T22:56:00.022Z","Operation":"FileAccessed","Workload":"OneDrive","UserId":"julloa39@learn.harborview.example","ClientIP":"198.18.34.204"}
+{"CreationTime":"2026-03-12T20:16:00.477Z","Operation":"FileAccessed","Workload":"OneDrive","UserId":"julloa39@learn.harborview.example","ClientIP":"198.18.34.204"}
+{"CreationTime":"2026-03-12T20:56:36.920Z","Operation":"FolderCreated","Workload":"OneDrive","UserId":"roakhurst38@learn.harborview.example","ClientIP":"198.18.3.70","ObjectId":"Documents/Microsoft Copilot Chat Files","UserAgent":"Microsoft Office/16.0"}
+{"CreationTime":"2026-03-12T20:56:58.920Z","Operation":"FileModified","Workload":"OneDrive","UserId":"roakhurst38@learn.harborview.example","ClientIP":"198.18.3.70","ObjectId":"Documents/Microsoft Copilot Chat Files","UserAgent":"Microsoft Office/16.0"}
+{"CreationTime":"2026-03-12T21:06:18.573Z","Operation":"New-InboxRule","Workload":"Exchange","UserId":"roakhurst38@learn.harborview.example","ClientIP":"198.18.166.61","Parameters":[{"Name":"Name","Value":","},{"Name":"DeleteMessage","Value":"True"},{"Name":"StopProcessingRules","Value":"True"},{"Name":"SubjectOrBodyContainsWords","Value":"invoice;payment;password;verify"}]}
+{"CreationTime":"2026-03-12T21:09:02.604Z","Operation":"MailItemsAccessed","Workload":"Exchange","UserId":"roakhurst38@learn.harborview.example","ClientIP":"2001:db8:806:1f2::7","OperationProperties":[{"Name":"MailAccessType","Value":"Bind"}]}

@@ -1,0 +1,49 @@
+{
+ "ticket": "HV-2603-0224",
+ "folder": "tickets/HV-2603-0224_vpn-portal-login-failures",
+ "title": "Repeated VPN-portal login failures from a satellite-ISP address. Block it?",
+ "sources": [
+  {
+   "id": "firewall-vpn",
+   "name": "Firewall VPN / portal log",
+   "files": [
+    "logs/fortigate-vpn-portal.log"
+   ],
+   "here": "1,283 FortiGate events for the VPN portal (198.18.253.40), 03-02 to 03-15, UTC: traffic accept/deny lines plus VPN login, failure and tunnel events. Filter on srcip, type, action, dstport and user."
+  },
+  {
+   "id": "artifacts",
+   "name": "Original artefacts (emails, documents, letters)",
+   "files": [
+    "artifacts/authorization-letter-ventorix.md",
+    "artifacts/email-from-tester.txt"
+   ],
+   "here": "Two documents change management found when asked: a test authorization letter and an email from the tester sent on 03-10."
+  },
+  {
+   "id": "tier1-enrichment",
+   "name": "Tier 1 enrichment (reputation, WHOIS, sandbox)",
+   "files": [
+    "../../enrichment/ip-intel.csv",
+    "../../enrichment/abuseipdb-check.csv",
+    "../../enrichment/greynoise-community.csv",
+    "../../enrichment/virustotal-ip.csv",
+    "../../enrichment/virustotal-domain.csv",
+    "../../enrichment/whois-domains.csv"
+   ],
+   "here": "Tier 1's lookups at 03-10 22:42 UTC: 9 addresses and the tester's domain. Filter on ticket = HV-2603-0224."
+  }
+ ],
+ "not_collected": [
+  {
+   "id": "directory-roster",
+   "name": "Directory / HR account export",
+   "why": "Nobody exported the VPN's local account list, so you can't yet say which of the tried usernames exist."
+  },
+  {
+   "id": "firewall-traffic",
+   "name": "Firewall traffic log",
+   "why": "Only the VPN portal's policy was exported; traffic to other perimeter hosts on 03-10 would need a separate pull."
+  }
+ ]
+}

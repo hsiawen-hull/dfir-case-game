@@ -312,6 +312,7 @@
           { label: "Log guide: what each kind of log is", action: () => push(Guide()) },
           { label: "Switch colours (terminal / paper)", action: () => { toggleTheme(); } },
           { label: "About these cases", action: () => push(TextScreen("ABOUT", about())) },
+          { label: "Play Night Shift (the arcade defence game)", action: () => { location.href = url("arcade/").href; } },
         ]);
         root.append(logo,
           el("p", { class: "dim", text: "Fifteen security tickets from a made-up organisation. Pull the logs, work out what happened, make your call, then see how an analyst would work it." }),

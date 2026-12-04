@@ -3,6 +3,11 @@
 **▶ Play in your browser: [hsiawen-hull.github.io/dfir-case-game/play](https://hsiawen-hull.github.io/dfir-case-game/play/)**
 (no install, no sign-up; works on a phone too)
 
+**▶ New: [Harborview: Night Shift](https://hsiawen-hull.github.io/dfir-case-game/arcade/)**, a retro arcade defence game.
+The attacks are live, you're the night shift: pick your move on the big lit buttons, see what happened and why, and
+take on the final boss, an AI attack console that adapts to everything you do. Less log reading, more defender
+judgement; about 25 minutes.
+
 Practice cases for learning to investigate security incidents (digital forensics and incident response,
 or DFIR). There are fifteen tickets from a made-up organisation, Harborview Institute. Each one has the
 alert or request that started it, the logs an analyst would be given, the lookups a first-line analyst

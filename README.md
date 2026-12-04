@@ -1,12 +1,13 @@
 # dfir-training-logs
 
-**▶ Play in your browser: [hsiawen-hull.github.io/dfir-case-game/play](https://hsiawen-hull.github.io/dfir-case-game/play/)**
-(no install, no sign-up; works on a phone too)
+## ▶ Play: [hsiawen-hull.github.io/arcade](https://hsiawen-hull.github.io/arcade/)
 
-**▶ New: [Harborview: Night Shift](https://hsiawen-hull.github.io/dfir-case-game/arcade/)**, a retro arcade defence game.
-The attacks are live, you're the night shift: pick your move on the big lit buttons, see what happened and why, and
-take on the final boss, an AI attack console that adapts to everything you do. Less log reading, more defender
-judgement; about 25 minutes.
+Two games in your browser, no install or sign-up, on a computer or a phone:
+
+| Game | What it is | Launch |
+|---|---|---|
+| **Night Shift** | Arcade defence. The attacks are live and you're the night shift: pick your move on the big lit buttons, see what happened and why, and take on the final boss, an AI attack console that adapts to everything you do. Less log reading, more defender judgement; about 25 minutes. | [▶ Play Night Shift](https://hsiawen-hull.github.io/arcade/night-shift/) |
+| **Case Terminal** | Investigation practice with the fifteen tickets in this repository: pull the logs, filter the rows, pin the evidence, make your call, then read the debrief. | [▶ Open the Case Terminal](https://hsiawen-hull.github.io/arcade/case-terminal/) |
 
 Practice cases for learning to investigate security incidents (digital forensics and incident response,
 or DFIR). There are fifteen tickets from a made-up organisation, Harborview Institute. Each one has the
@@ -26,15 +27,12 @@ There are three ways to work a ticket.
 
 ### In your browser: the case terminal
 
-Open **https://hsiawen-hull.github.io/dfir-case-game/play/**. It's a full-screen, keyboard-driven text game: arrow keys
+Open **https://hsiawen-hull.github.io/arcade/case-terminal/**. It's a full-screen, keyboard-driven text game: arrow keys
 move a highlighted bar, Enter selects, Esc goes back, and nothing scrolls. Pick a case, pull logs from a menu (each one
 says what it is and when it helps), filter rows with `/`, pin the rows that matter to your case board with `n`, take
 hints one step at a time, make your call, then read the debrief. On a phone, tap the lines and the buttons at the
-bottom. Your notes and pins stay in your browser only. Nothing is sent anywhere.
-
-To run it from your own copy instead: in the repository folder run `python3 -m http.server 8000`, then open
-`http://localhost:8000/play/`. (Opening the file straight from disk doesn't work, because browsers block it from
-reading the case files.)
+bottom. Your notes and pins stay in your browser only. Nothing is sent anywhere. It reads the cases straight from
+this repository's files.
 
 ### With an AI agent, as a guided game
 
@@ -82,7 +80,7 @@ place to start if the log names are new to you.
 ## What's in a ticket
 
 ```
-play/              the browser game (open it through a web server: see "Start here")
+play/              moved: the case terminal is now at hsiawen-hull.github.io/arcade/case-terminal/
 tickets/HV-2603-xxxx_<what-was-reported>/
   README.md        the ticket at a glance: what happened and what you need to find out
   ticket-HV-2603-xxxx.html
